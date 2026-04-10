@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>PLSQL: TRIGGERES - BEFORE, AFTER, ROW LEVEL, STATEMENT LEVEL, CONDITIONAL TRIGGERS</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1></h1>
+<h3>30 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ15()">Q15</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="showQ17()">Q17</button>
+<button onclick="showQ18()">Q18</button>
+<button onclick="showQ19()">Q19</button>
+<button onclick="showQ20()">Q20</button>
+<button onclick="showQ23()">Q23</button>
+<button onclick="showQ24()">Q24</button>
+<button onclick="showQ26()">Q26</button>
+<button onclick="showQ27()">Q27</button>
+
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function showQ1(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Write a trigger to display a message whenever a record is inserted into EMP table.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER INSERT
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Record Inserted');
+END;
+INSERT INTO scott_copy
+VALUES (9001,'RAVI','CLERK',7902,SYSDATE,1500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Record Inserted
+</pre>
+
+`;
+
+}
+
+function showQ2(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p>Write a trigger that fires before inserting data into EMP table.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+BEFORE INSERT
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Before Insert');
+END;
+INSERT INTO scott_copy
+VALUES (9001,'RAVI','CLERK',7902,SYSDATE,1500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+    
+Before Insert
+Record Inserted
+</pre>
+
+`;
+
+}
+
+function showQ3(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p>Write a trigger that fires after deleting a record from EMP table.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER DELETE
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Record Deleted');
+END;
+
+DELETE FROM scott_copy
+WHERE empno = 7369;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+Record Deleted
+
+
+1 row deleted.
+</pre>
+
+`;
+
+}
+
+function showQ4(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+<p>Write a trigger to prevent deletion from EMP table.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+BEFORE DELETE
+ON scott_copy
+
+BEGIN
+RAISE_APPLICATION_ERROR(-20001,'Deletion Not Allowed');
+END;
+DELETE FROM scott_copy
+WHERE empno = 7369;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+Trigger T1 compiled
+Errors for TRIGGER T1:
+</pre>
+
+`;
+
+
+}
+
+function showQ5(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+<p>Write a trigger to display a message when employee salary is updated.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER UPDATE OF sal
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Salary Updated');
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+Salary Updated
+
+1 row updated
+</pre>
+
+`;
+
+}
+
+function showQ6(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Write a row-level trigger to display old and new salary.</p>
+
+<div class="sql-box">
+<pre>
+    CREATE OR REPLACE TRIGGER T1
+BEFORE UPDATE OF sal
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Old Salary : ' || :OLD.sal);
+DBMS_OUTPUT.PUT_LINE('New Salary : ' || :NEW.sal);
+END;
+
+UPDATE scott_copy
+SET sal = sal + 500
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Old Salary : 6734
+New Salary : 7234
+Salary Updated
+
+
+1 row updated.
+</pre>
+
+`;
+
+}
+
+function showQ7(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+<p>Restrict salary update if new salary is less than old salary.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+BEFORE UPDATE
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+
+IF :NEW.sal < :OLD.sal THEN
+RAISE_APPLICATION_ERROR(-20001, 'Salary Decrease Not Allowed');
+END IF;
+
+END;
+
+UPDATE scott_copy
+SET sal = sal - 100
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ORA-20001: Salary Decrease Not Allowed
+</pre>
+
+`;
+
+}
+
+function showQ8(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+<p>Automatically set hiredate while inserting.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER  T1
+BEFORE INSERT
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+:NEW.hiredate := SYSDATE;
+END;
+
+INSERT INTO scott_copy
+(empno, ename, job, mgr, sal, comm, deptno)
+VALUES
+(9002,'RAHUL','CLERK',7902,1500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Before Insert
+Record Inserted
+</pre>
+
+`;
+
+}
+
+function showQ9(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Increase salary by 5% before updating.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+BEFORE UPDATE OF sal
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+:NEW.sal := :NEW.sal * 1.05;
+END;
+
+
+UPDATE scott_copy
+SET sal = 1000
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1 row updated.
+
+</pre>
+
+`;
+
+}
+function showQ11(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+<p>Statement-level trigger for insert.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER T1
+AFTER INSERT
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Insert Occurred');
+END;
+
+
+INSERT INTO scott_copy
+VALUES (9003,'AMIT','CLERK',7902,SYSDATE,1500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Insert Occurred
+1 row inserted.
+</pre>
+
+`;
+
+}
+
+function showQ12(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>Log update operations.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER UPDATE
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Update Logged');
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Update Logged
+</pre>
+
+`;
+
+}
+function showQ13(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>Write a trigger that fires once for DELETE statement regardless of number of rows.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER T1
+AFTER DELETE
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Delete Statement Executed');
+END;
+
+
+DELETE FROM scott_copy
+WHERE deptno = 20;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Delete Statement Executed
+3 rows deleted.
+</pre>
+
+`;
+
+}
+
+function showQ14(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Validate salary before inserting.</p>
+
+<div class="sql-box">
+<pre>
+
+
+CREATE OR REPLACE TRIGGER T1
+BEFORE INSERT
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+
+IF :NEW.sal < 1000 THEN
+RAISE_APPLICATION_ERROR(-20003,'Low Salary');
+END IF;
+
+END;
+
+
+INSERT INTO scott_copy
+VALUES (9004,'RAJ','CLERK',7902,SYSDATE,500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ORA-20003: Low Salary
+ORA-06512: at line 2
+</pre>
+
+`;
+
+}
+function showQ15(){
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+<p>Log inserted employee records.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER INSERT
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Record Inserted');
+END;
+
+
+INSERT INTO scott_copy
+VALUES (9005,'AMIT','CLERK',7902,SYSDATE,1500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Record Inserted
+1 row inserted.
+</pre>
+
+`;
+}
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>Write both BEFORE and AFTER triggers for UPDATE.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER T1
+BEFORE UPDATE ON scott_copy
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Before Update');
+END;
+
+
+CREATE OR REPLACE TRIGGER T2
+AFTER UPDATE ON scott_copy
+BEGIN
+DBMS_OUTPUT.PUT_LINE('After Update');
+END;
+
+
+UPDATE scott_copy
+SET sal = sal + 100
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Before Update
+After Update
+1 row updated.
+</pre>
+
+`;
+
+}
+
+function showQ17(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+<p>Trigger fires only when salary > 5000.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER  T1
+AFTER UPDATE OF sal
+ON scott_copy
+FOR EACH ROW
+WHEN (:NEW.sal > 5000)
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('High Salary');
+END;
+
+
+UPDATE scott_copy
+SET sal = 6000
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+High Salary
+1 row updated.
+</pre>
+
+`;
+
+}
+function showQ18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p>Allow insert only during working hours.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER T1
+BEFORE INSERT
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+
+IF TO_CHAR(SYSDATE,'HH24') NOT BETWEEN 9 AND 18 THEN
+RAISE_APPLICATION_ERROR(-20004,'Outside Working Hours');
+END IF;
+
+END;
+
+
+INSERT INTO scott_copy
+VALUES (9006,'RAHUL','CLERK',7902,SYSDATE,1500,NULL,20);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ORA-20004: Outside Working Hours
+ORA-06512: at line 2
+</pre>
+
+`;
+}
+function showQ19(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+<p>Prevent update on weekends.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER T1
+BEFORE UPDATE
+ON scott_copy
+
+BEGIN
+
+IF TRIM(TO_CHAR(SYSDATE,'DAY')) IN ('SATURDAY','SUNDAY') THEN
+RAISE_APPLICATION_ERROR(-20005,'Weekend Update Not Allowed');
+END IF;
+
+END;
+
+
+UPDATE scott_copy
+SET sal = sal + 100
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ORA-20005: Weekend Update Not Allowed
+ORA-06512: at line 2
+</pre>
+
+`;
+}
+function showQ20(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+<p>Maintain audit table for INSERT, UPDATE, DELETE.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER INSERT OR UPDATE OR DELETE
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Audit Trigger Fired');
+END;
+
+
+INSERT INTO scott_copy
+VALUES (9007,'RAJ','CLERK',7902,SYSDATE,1500,NULL,20);
+
+UPDATE scott_copy
+SET sal = sal + 100
+WHERE empno = 9007;
+
+DELETE FROM scott_copy
+WHERE empno = 9007;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Audit Trigger Fired
+Audit Trigger Fired
+Audit Trigger Fired
+</pre>
+
+`;
+}
+function showQ23(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+<p>Calculate bonus after salary update.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER  T1
+AFTER UPDATE OF sal
+ON scott_copy
+FOR EACH ROW
+
+DECLARE
+bonus NUMBER;
+
+BEGIN
+
+bonus := :NEW.sal * 0.10;
+
+DBMS_OUTPUT.PUT_LINE('Bonus = ' || bonus);
+
+END;
+
+UPDATE scott_copy
+SET sal = 5000
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Bonus = 500
+1 row updated.
+</pre>
+
+`;
+}
+function showQ24(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+<p>Track number of rows affected.</p>
+
+<div class="sql-box">
+<pre>
+
+CREATE OR REPLACE TRIGGER T1
+AFTER UPDATE
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Row Updated');
+END;
+
+UPDATE scott_copy
+SET sal = sal + 100
+WHERE deptno = 20;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Row Updated
+Row Updated
+Row Updated
+3 rows updated.
+</pre>
+
+`;
+}
+function showQ26(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 26</h2>
+<p>Log user activity.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+AFTER UPDATE
+ON scott_copy
+
+BEGIN
+DBMS_OUTPUT.PUT_LINE(USER || ' Updated ' || SYSDATE);
+END;
+
+
+UPDATE scott_copy
+SET sal = sal + 100
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+SYSTEM Updated 08-APR-26
+1 row updated.
+</pre>
+
+`;
+}
+function showQ27(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 27</h2>
+<p>Restrict salary update beyond 20%.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE TRIGGER T1
+BEFORE UPDATE OF sal
+ON scott_copy
+FOR EACH ROW
+
+BEGIN
+
+IF :NEW.sal > :OLD.sal*1.20 THEN
+RAISE_APPLICATION_ERROR(-20006,'Limit Exceeded');
+END IF;
+
+END;
+
+
+UPDATE scott_copy
+SET sal = sal * 2
+WHERE empno = 7839;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ORA-20006: Limit Exceeded
+</pre>
+
+`;
+}
+
+
+</script>
+
+</body>
+</html>
+

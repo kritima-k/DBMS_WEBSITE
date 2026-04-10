@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PL/SQL Programs</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>PLSQL: OUTPUT STATEMENT, DATATYPES, VARIABLES, CONSTANTS
+</h1>
+<h3>22 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ15()">Q15</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="showQ17()">Q17</button>
+<button onclick="showQ18()">Q18</button>
+
+
+
+</div>
+
+<div class="content" id="output">
+<h2>Select a Question</h2>
+</div>
+
+</div>
+
+<script>
+
+
+function showQ1(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Write a PL/SQL block to print your name and city in two separate lines</p>
+
+<div class="sql-box">
+    <PRE>
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Kritima');
+DBMS_OUTPUT.PUT_LINE('Chandigarh');
+END;
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Kritima
+Chandigarh
+</pre>
+`;
+}
+
+
+function showQ2(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p> Write a PL/SQL block to display numbers from 1 to 5 using DBMS_OUTPUT.PUT_LINE.</p>
+
+<div class="sql-box">
+    <PRE>
+BEGIN
+DBMS_OUTPUT.PUT_LINE('1');
+DBMS_OUTPUT.PUT_LINE('2');
+DBMS_OUTPUT.PUT_LINE('3');
+DBMS_OUTPUT.PUT_LINE('4');
+DBMS_OUTPUT.PUT_LINE('5');
+END;
+
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+</pre>
+`;
+}
+
+function showQ3(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p> Write a PL/SQL block to print the current system date.</p>
+<div class="sql-box">
+    <PRE>
+BEGIN
+DBMS_OUTPUT.PUT_LINE(SYSDATE);
+END;
+
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Current System Date
+</pre>
+`;
+}
+
+
+function showQ4(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+<p>Write a PL/SQL block to display employee name and salary </p>
+<div class="sql-box">
+<PRE>    
+DECLARE
+ename VARCHAR2(20):='RAHUL';
+sal NUMBER:=5000;
+BEGIN
+DBMS_OUTPUT.PUT_LINE(ename);
+DBMS_OUTPUT.PUT_LINE(sal);
+END;
+
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+RAHUL
+5000
+</pre>
+`;
+}
+
+function showQ5(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+<p>Write a PL/SQL block to declare a variable and assign your age, then display it.</p>
+<div class="sql-box">
+    <PRE>
+DECLARE
+age NUMBER:=19;
+BEGIN
+DBMS_OUTPUT.PUT_LINE(age);
+END;
+
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+20
+</pre>
+`;
+}
+
+
+function showQ6(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Write a PL/SQL block to declare two variables and print their sum.</p>
+<div class="sql-box">
+    <PRE>
+DECLARE
+a NUMBER:=10;
+b NUMBER:=20;
+c NUMBER;
+BEGIN
+c:=a+b;
+DBMS_OUTPUT.PUT_LINE(c);
+END;
+
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+30
+</pre>
+`;
+}
+
+
+function showQ7(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+<p>Write a PL/SQL block to store employee name and salary in variables and display them.</p>
+<div class="sql-box">
+    <PRE>
+DECLARE
+name VARCHAR2(20):='ANITA';
+salary NUMBER:=8000;
+BEGIN
+DBMS_OUTPUT.PUT_LINE(name||' '||salary);
+END;
+
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+ANITA 8000
+</pre>
+`;
+}
+
+
+function showQ8(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+<p>Write a PL/SQL block to swap two numbers using variables.</p>
+<div class="sql-box">
+     <PRE>
+DECLARE
+a NUMBER:=5;
+b NUMBER:=10;
+temp NUMBER;
+BEGIN
+temp:=a;
+a:=b;
+b:=temp;
+DBMS_OUTPUT.PUT_LINE(a);
+DBMS_OUTPUT.PUT_LINE(b);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+10
+5
+</pre>
+`;
+}
+
+
+function showQ9(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Write a PL/SQL block to calculate area of a rectangle using variables.</p>
+
+<div class="sql-box">
+     <PRE>
+DECLARE
+l NUMBER:=10;
+b NUMBER:=5;
+area NUMBER;
+BEGIN
+area:=l*b;
+DBMS_OUTPUT.PUT_LINE(area);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+50
+</pre>
+`;
+}
+
+
+function showQ10(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+<p>Write a PL/SQL block to calculate area of a circle using variables.</p>
+<div class="sql-box">
+     <PRE>
+DECLARE
+pi CONSTANT NUMBER:=3.14;
+r NUMBER:=5;
+area NUMBER;
+BEGIN
+area:=pi*r*r;
+DBMS_OUTPUT.PUT_LINE(area);
+END;
+
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+78.5
+</pre>
+`;
+}
+
+
+function showQ11(){
+document.getElementById("output").innerHTML=`
+<p>Write a PL/SQL block to calculate simple interest.</p>
+<h2>Question 11</h2>
+
+<div class="sql-box">
+     <PRE>
+DECLARE
+tax CONSTANT NUMBER:=0.10;
+salary NUMBER:=10000;
+total NUMBER;
+BEGIN
+total:=salary-(salary*tax);
+DBMS_OUTPUT.PUT_LINE(total);
+END;
+ <PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+9000
+</pre>
+`;
+}
+
+function showQ12(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>Write a PL/SQL block where constant value cannot be changed (try modifying and observe error).</p>
+<div class="sql-box">
+     <PRE>
+
+DECLARE
+    pi CONSTANT NUMBER := 3.14;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Value of PI is : ' || pi);
+    
+    -- Trying to modify constant value
+    pi := 3.14159;
+    
+    DBMS_OUTPUT.PUT_LINE('Modified value of PI is : ' || pi);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Error at line 8:
+PLS-00363: expression 'PI' cannot be used as an assignment target
+</pre>
+`;
+}
+
+function showQ13(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>Write a PL/SQL block to calculate simple interest using constant rate of interest.</p>
+
+<div class="sql-box">
+     <PRE>
+DECLARE
+p NUMBER:=1000;
+r CONSTANT NUMBER:=5;
+t NUMBER:=2;
+si NUMBER;
+BEGIN
+si:=(p*r*t)/100;
+DBMS_OUTPUT.PUT_LINE(si);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+100
+</pre>
+`;
+}
+
+
+
+function showQ14(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Write a PL/SQL block using different datatypes: NUMBER, VARCHAR2, DATE.</p>
+<div class="sql-box">
+     <PRE>
+DECLARE
+num NUMBER:=10;
+name VARCHAR2(20):='RAHUL';
+d DATE:=SYSDATE;
+BEGIN
+DBMS_OUTPUT.PUT_LINE(num);
+DBMS_OUTPUT.PUT_LINE(name);
+DBMS_OUTPUT.PUT_LINE(d);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+10
+RAHUL
+Current Date
+</pre>
+`;
+}
+
+
+
+function showQ15(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+<p>
+Write a PL/SQL block to declare a variable using %TYPE from EMP table salary column.</p>
+<div class="sql-box">
+     <PRE>
+DECLARE
+    v_salary EMP.SAL%TYPE;
+BEGIN
+    SELECT SAL 
+    INTO v_salary
+    FROM EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Salary is : ' || v_salary);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+   salary is : 2000
+</pre>
+`;
+}
+
+
+
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>
+Write a PL/SQL block to declare a record using %ROWTYPE and display employee details.
+<div class="sql-box">
+     <PRE>
+DECLARE
+    v_emp EMP%ROWTYPE;
+BEGIN
+    SELECT *
+    INTO v_emp
+    FROM EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Number : ' || v_emp.EMPNO);
+    DBMS_OUTPUT.PUT_LINE('Employee Name   : ' || v_emp.ENAME);
+    DBMS_OUTPUT.PUT_LINE('Job             : ' || v_emp.JOB);
+    DBMS_OUTPUT.PUT_LINE('Salary          : ' || v_emp.SAL);
+    DBMS_OUTPUT.PUT_LINE('Department No   : ' || v_emp.DEPTNO);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Number : 7369
+Employee Name   : SMITH
+Job             : CLERK
+Salary          : 800
+Department No   : 20
+</pre>
+`;
+}
+
+
+function showQ17(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+<p>
+Write a PL/SQL block to store and display current date using DATE datatype.
+<div class="sql-box">
+     <PRE>
+DECLARE
+d DATE:=SYSDATE;
+BEGIN
+DBMS_OUTPUT.PUT_LINE(d);
+END;
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+06-04-2026
+</pre>
+`;
+}
+
+
+
+function showQ18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p> Write a PL/SQL block to convert number to string and display it.</p>
+<div class="sql-box">
+     <PRE>
+DECLARE
+v_number NUMBER := 100;
+ v_string VARCHAR2(20);
+BEGIN
+ v_string := TO_CHAR(v_number);
+ DBMS_OUTPUT.PUT_LINE('Number Value : ' || v_number);
+  DBMS_OUTPUT.PUT_LINE('Converted String : ' || v_string);
+END;
+
+ </PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Number Value : 100
+Converted String : 100
+</pre>
+`;
+}
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

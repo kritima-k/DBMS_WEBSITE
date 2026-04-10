@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>SET OPERATORS</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>SET OPERATORS</h1>
+<h3>25 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+
+for(let i=1;i<=25;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+function showQ1(){
+
+const data = [
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:40}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 1</h2>
+
+<p>Display department numbers using UNION</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+UNION
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ2(){
+
+const data = [
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:30},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:30},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:40}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 2</h2>
+
+<p>Display department numbers using UNION ALL</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+UNION ALL
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ3(){
+
+const data = [
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 3</h2>
+
+<p>Display department numbers that are present in both EMP and DEPT using INTERSECT.
+
+</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+INTERSECT
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ4(){
+
+const data = [
+{result:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>Display department numbers that are present in EMP but not in DEPT using MINUS.</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+MINUS
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ5(){
+
+const data = [
+{DEPTNO:40}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 5</h2>
+
+<p>Display department numbers that are present in DEPT but not assigned to any employee</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.DEPT
+MINUS
+SELECT DEPTNO FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ6(){
+
+const data = [
+{NAME:"SMITH"},
+{NAME:"ALLEN"},
+{NAME:"WARD"},
+{NAME:"JONES"},
+{NAME:"MARTIN"},
+{NAME:"BLAKE"},
+{NAME:"CLARK"},
+{NAME:"SCOTT"},
+{NAME:"KING"},
+{NAME:"TURNER"},
+{NAME:"ADAMS"},
+{NAME:"JAMES"},
+{NAME:"FORD"},
+{NAME:"MILLER"},
+{NAME:"ACCOUNTING"},
+{NAME:"RESEARCH"},
+{NAME:"SALES"},
+{NAME:"OPERATIONS"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 6</h2>
+
+<p>Display employee names and department names in a single column using UNION.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+UNION
+SELECT DNAME FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ7(){
+
+const data = [
+{NAME:"SMITH"},
+{NAME:"ALLEN"},
+{NAME:"WARD"},
+{NAME:"JONES"},
+{NAME:"MARTIN"},
+{NAME:"BLAKE"},
+{NAME:"CLARK"},
+{NAME:"SCOTT"},
+{NAME:"KING"},
+{NAME:"TURNER"},
+{NAME:"ADAMS"},
+{NAME:"JAMES"},
+{NAME:"FORD"},
+{NAME:"MILLER"},
+{NAME:"ACCOUNTING"},
+{NAME:"RESEARCH"},
+{NAME:"SALES"},
+{NAME:"OPERATIONS"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 7</h2>
+
+<p>Display all employee names and department names, including duplicates</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+UNION ALL
+SELECT DNAME FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ8(){
+
+const data = [
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 8</h2>
+
+<p>Display jobs that exist in EMP table and also exist as department names in DEPT table (use INTERSECT).</p>
+
+<div class="sql-box">
+SELECT JOB FROM SCOTT.EMP
+INTERSECT
+SELECT DNAME FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ9(){
+
+const data = [
+{ENAME:"KING"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"FORD"},
+{ENAME:"SMITH"},
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"},
+{ENAME:"ADAMS"},
+{ENAME:"JAMES"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 9</h2>
+
+<p>Display employee names that are not department names.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+MINUS
+SELECT DNAME FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ10(){
+
+const data = [
+{LOC:"BOSTON"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 10</h2>
+
+<p>Display department locations that are not used by any employee</p>
+
+<div class="sql-box">
+SELECT LOC FROM SCOTT.DEPT
+MINUS
+SELECT LOC FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ11(){
+
+const data = [
+{ENAME:"CLARK"},
+{ENAME:"KING"},
+{ENAME:"MILLER"},
+{ENAME:"SMITH"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"ADAMS"},
+{ENAME:"FORD"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 11</h2>
+
+<p>Display employee names from department 10 and department 20 using UNION.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=10
+UNION
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=20;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ12(){
+
+const data = [
+{ENAME:"CLARK"},
+{ENAME:"KING"},
+{ENAME:"MILLER"},
+{ENAME:"SMITH"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"ADAMS"},
+{ENAME:"FORD"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 12</h2>
+
+<p>Display employee names from department 10 and department 20 including duplicates</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=10
+UNION ALL
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=20;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ13(){
+
+const data = [
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 13</h2>
+
+<p>Display employees who work in departments that exist in DEPT table using INTERSECT.</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+INTERSECT
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ14(){
+
+const data = [
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 14</h2>
+
+<p>Display employees whose department does not exist in DEPT table using MINUS.</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+MINUS
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ15(){
+
+const data = [
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 15</h2>
+
+<p>Display department numbers that have employees and also exist in DEPT table.</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+INTERSECT
+SELECT DEPTNO FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ16(){
+
+const data = [
+{VALUE:"CLERK"},
+{VALUE:"SALESMAN"},
+{VALUE:"MANAGER"},
+{VALUE:"ANALYST"},
+{VALUE:"PRESIDENT"},
+{VALUE:"ACCOUNTING"},
+{VALUE:"RESEARCH"},
+{VALUE:"SALES"},
+{VALUE:"OPERATIONS"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 16</h2>
+
+<p>Display all unique job roles from EMP and all unique department names from DEPT in one result.</p>
+
+<div class="sql-box">
+SELECT JOB FROM SCOTT.EMP
+UNION
+SELECT DNAME FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ17(){
+
+const data = [
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 17</h2>
+
+<p>Display common values between employee job and department location.</p>
+
+<div class="sql-box">
+SELECT JOB FROM SCOTT.EMP
+INTERSECT
+SELECT LOC FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ18(){
+
+const data = [
+{result:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 18</h2>
+
+<p>Display employee names who are not assigned to any valid department</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO NOT IN
+(
+SELECT DEPTNO FROM SCOTT.DEPT
+);
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ19(){
+
+const data = [
+{ENAME:"JONES"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"FORD"},
+{ENAME:"MILLER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 19</h2>
+
+<p>Combine:
+* Employees earning more than 2000
+* Employees from department 10
+using UNION.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE SAL>2000
+UNION
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=10;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ20(){
+
+const data = [
+{ENAME:"CLARK"},
+{ENAME:"KING"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 20</h2>
+
+<p>Display employees who:
+* Work in department 10
+but
+* Not in department 20 using MINUS.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=10
+MINUS
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO=20;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ21(){
+
+const data = [
+{DEPTNO:20},
+{DEPTNO:30}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 21</h2>
+
+<p>Display department numbers that:
+* Exist in EMP
+* Exist in DEPT
+* But exclude department 10</p>
+
+<div class="sql-box">
+SELECT DEPTNO FROM SCOTT.EMP
+INTERSECT
+SELECT DEPTNO FROM SCOTT.DEPT
+MINUS
+SELECT 10 FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ22(){
+
+const data = [
+{NAME:"ACCOUNTING"},
+{NAME:"ADAMS"},
+{NAME:"ALLEN"},
+{NAME:"BLAKE"},
+{NAME:"CLARK"},
+{NAME:"FORD"},
+{NAME:"JAMES"},
+{NAME:"JONES"},
+{NAME:"KING"},
+{NAME:"MARTIN"},
+{NAME:"MILLER"},
+{NAME:"OPERATIONS"},
+{NAME:"RESEARCH"},
+{NAME:"SALES"},
+{NAME:"SCOTT"},
+{NAME:"SMITH"},
+{NAME:"TURNER"},
+{NAME:"WARD"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 22</h2>
+
+<p>Display all employee names and department names in a single result sorted alphabetically.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+UNION
+SELECT DNAME FROM SCOTT.DEPT
+ORDER BY 1;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ23(){
+
+const data = [
+{DEPTNO:10},
+{DEPTNO:20},
+{DEPTNO:30}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 23</h2>
+
+<p>Display department numbers that appear in EMP more than once using UNION ALL.</p>
+
+<div class="sql-box">
+SELECT DEPTNO
+FROM SCOTT.EMP
+GROUP BY DEPTNO
+HAVING COUNT(*)>1;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ24(){
+
+const data = [
+{ENAME:"CLARK"},
+{ENAME:"KING"},
+{ENAME:"MILLER"},
+{ENAME:"SMITH"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"ADAMS"},
+{ENAME:"FORD"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 24</h2>
+
+<p>Display employees from departments located in NEW YORK and DALLAS using UNION</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO IN
+(SELECT DEPTNO FROM SCOTT.DEPT WHERE LOC='NEW YORK')
+
+UNION
+
+SELECT ENAME FROM SCOTT.EMP
+WHERE DEPTNO IN
+(SELECT DEPTNO FROM SCOTT.DEPT WHERE LOC='DALLAS');
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ25(){
+
+const data = [
+{ENAME:"KING"},
+{ENAME:"JONES"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 25</h2>
+
+<p>
+EMP (EMPNO, ENAME, JOB, MGR, HIREDATE, SAL, COMM, DEPTNO)DEPT (DEPTNO, DNAME, LOC)
+Combine results of:
+* Employees with salary > 3000
+* Employees with job = 'MANAGER'
+Remove duplicates.</p>
+
+<div class="sql-box">
+SELECT ENAME FROM SCOTT.EMP
+WHERE SAL>3000
+
+UNION
+
+SELECT ENAME FROM SCOTT.EMP
+WHERE JOB='MANAGER';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+
+</script>
+
+</body>
+</html>

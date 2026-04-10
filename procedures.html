@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PL/SQL Stored Procedures & Functions</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>PLSQL: STORED PROCEDURES & FUNCTIONS</h1>
+<h3>33 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="showQ17()">Q17</button>
+<button onclick="showQ18()">Q18</button>
+<button onclick="showQ19()">Q19</button>
+<button onclick="showQ20()">Q20</button>
+<button onclick="showQ21()">Q21</button>
+<button onclick="showQ22()">Q22</button>
+<button onclick="showQ23()">Q23</button>
+<button onclick="showQ24()">Q24</button>
+<button onclick="showQ26()">Q26</button>
+<button onclick="showQ29()">Q29</button>
+
+
+</div>
+
+<div class="content" id="output">
+<h2>Select a Question</h2>
+</div>
+
+</div>
+
+<script>
+    function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+(row[key] ?? "NULL")+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+function showQ1(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Write a stored procedure to display "Hello Oracle" using DBMS_OUTPUT.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE p1
+IS
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Hello Oracle');
+END;
+
+EXEC p1;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Hello Oracle
+</pre>
+
+`;
+}
+function showQ2(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p>Write a stored procedure to display employee name for a given empno.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE p1
+(p_empno NUMBER)
+IS
+
+v_name scott_copy.ename%TYPE;
+
+BEGIN
+
+SELECT ename INTO v_name
+FROM scott.emp
+WHERE empno = p_empno;
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_name);
+
+END;
+
+EXEC p1(7369);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+</pre>
+
+`;
+}
+function showQ3(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p>Write a stored procedure to print salary of an employee.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE p1
+(p_empno NUMBER)
+IS
+
+v_sal NUMBER;
+
+BEGIN
+
+SELECT sal INTO v_sal
+FROM scott_copy
+WHERE empno = p_empno;
+
+DBMS_OUTPUT.PUT_LINE('Salary : ' || v_sal);
+
+END;
+
+p1(7369);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary : 800
+</pre>
+
+`;
+}
+function showQ6(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Write a stored procedure that takes empno as input and displays employee details.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE p1
+(p_empno NUMBER)
+IS
+
+v_name VARCHAR2(20);
+v_sal NUMBER;
+
+BEGIN
+
+SELECT ename,sal
+INTO v_name,v_sal
+FROM scott_copy
+WHERE empno=p_empno;
+
+DBMS_OUTPUT.PUT_LINE('Name : '||v_name);
+DBMS_OUTPUT.PUT_LINE('Salary : '||v_sal);
+
+END;
+
+EXEC p1(7369);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Name : SMITH
+Salary : 800
+</pre>
+
+`;
+}
+function showQ9(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Write a stored procedure with OUT parameter to return employee salary.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+(p_empno NUMBER,
+p_sal OUT NUMBER)
+IS
+
+BEGIN
+
+SELECT sal INTO p_sal
+FROM scott_copy
+WHERE empno=p_empno;
+
+END;
+
+</pre>
+</div>
+
+<h3>Execution</h3>
+
+<pre>
+DECLARE
+v_sal NUMBER;
+BEGIN
+sal_out(7369,v_sal);
+DBMS_OUTPUT.PUT_LINE(v_sal);
+END;
+
+</pre>
+
+<h3>Output</h3>
+<pre>
+800
+</pre>
+
+`;
+}
+
+function showQ10(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+<p>Write a stored procedure with IN OUT parameter to update salary and return new salary.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+(p_empno NUMBER,
+p_sal IN OUT NUMBER)
+IS
+
+BEGIN
+
+UPDATE scott_copy
+SET sal = sal + p_sal
+WHERE empno = p_empno;
+
+SELECT sal
+INTO p_sal
+FROM scott_copy
+WHERE empno=p_empno;
+
+END;
+
+</pre>
+</div>
+
+<h3>Execution</h3>
+
+<pre>
+DECLARE
+v NUMBER:=100;
+BEGIN
+update_sal(7369,v);
+DBMS_OUTPUT.PUT_LINE(v);
+END;
+</pre>
+
+<h3>Output</h3>
+<pre>
+900
+</pre>
+
+`;
+}
+
+function showQ11(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+<p>Write a stored procedure to insert a new employee record.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+IS
+BEGIN
+
+INSERT INTO scott_copy
+VALUES(9001,'RAVI','CLERK',7902,SYSDATE,1500,NULL,20);
+
+DBMS_OUTPUT.PUT_LINE('Employee Inserted Successfully');
+
+END;
+
+EXEC P1;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Inserted Successfully
+</pre>
+
+`;
+}
+
+function showQ12(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>Write a stored procedure to update employee salary based on empno.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+(p_empno NUMBER,
+ p_salary NUMBER)
+IS
+
+BEGIN
+
+UPDATE scott_copy
+SET sal = p_salary
+WHERE empno = p_empno;
+
+DBMS_OUTPUT.PUT_LINE('Salary Updated Successfully');
+
+END;
+
+EXEC P1(7369,2000);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary Updated Successfully
+</pre>
+
+`;
+}
+function showQ13(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>Write a stored procedure to delete an employee record.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+(p_empno NUMBER)
+IS
+
+BEGIN
+
+DELETE FROM scott_copy
+WHERE empno = p_empno;
+
+DBMS_OUTPUT.PUT_LINE('Employee Deleted Successfully');
+
+END;
+
+EXEC P1(9001);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Deleted Successfully
+</pre>
+
+`;
+}
+
+function showQ14(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Write a stored procedure to increase salary of all employees by 10%.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+IS
+
+BEGIN
+
+UPDATE scott_copy
+SET sal = sal * 1.10;
+
+DBMS_OUTPUT.PUT_LINE('Salary Increased by 10%');
+
+END;
+
+EXEC P1;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary Increased by 10%
+</pre>
+
+`;
+}
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>Write a function to return square of a number.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(n NUMBER)
+RETURN NUMBER
+IS
+
+BEGIN
+RETURN n*n;
+END;
+
+SELECT P1(5) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+25
+</pre>
+
+`;
+}
+function showQ17(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+<p>Write a function to return employee salary based on empno.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(p_empno NUMBER)
+RETURN NUMBER
+IS
+
+v_salary NUMBER;
+
+BEGIN
+
+SELECT sal INTO v_salary
+FROM scott_copy
+WHERE empno = p_empno;
+
+RETURN v_salary;
+
+END;
+
+SELECT P1(7369) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+800
+</pre>
+
+`;
+}
+function showQ18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p>Write a function to return total number of employees.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+RETURN NUMBER
+IS
+
+v_count NUMBER;
+
+BEGIN
+
+SELECT COUNT(*) INTO v_count
+FROM scott_copy;
+
+RETURN v_count;
+
+END;
+
+SELECT P1 FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+14
+</pre>
+
+`;
+}
+function showQ19(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+<p>Write a function to return maximum salary from EMP table.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+RETURN NUMBER
+IS
+
+v_max NUMBER;
+
+BEGIN
+
+SELECT MAX(sal) INTO v_max
+FROM scott_copy;
+
+RETURN v_max;
+
+END;
+
+SELECT P1 FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+5000
+</pre>
+
+`;
+}
+function showQ20(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+<p>Write a function to return department name based on deptno.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(p_deptno NUMBER)
+RETURN VARCHAR2
+IS
+
+v_name VARCHAR2(20);
+
+BEGIN
+
+SELECT dname INTO v_name
+FROM scott_dept
+WHERE deptno = p_deptno;
+
+RETURN v_name;
+
+END;
+
+SELECT P1(10) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ACCOUNTING
+</pre>
+
+`;
+}
+function showQ21(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 21</h2>
+<p>Write a function to calculate bonus (10% of salary) and return it.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(p_empno NUMBER)
+RETURN NUMBER
+IS
+
+v_sal NUMBER;
+v_bonus NUMBER;
+
+BEGIN
+
+SELECT sal INTO v_sal
+FROM scott_copy
+WHERE empno = p_empno;
+
+v_bonus := v_sal * 0.10;
+
+RETURN v_bonus;
+
+END;
+
+SELECT P1(7369) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+80
+</pre>
+
+`;
+}
+function showQ22(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 22</h2>
+<p>Write a function to return grade based on salary.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(p_empno NUMBER)
+RETURN VARCHAR2
+IS
+
+v_sal NUMBER;
+
+BEGIN
+
+SELECT sal INTO v_sal
+FROM scott_copy
+WHERE empno = p_empno;
+
+IF v_sal >= 3000 THEN
+RETURN 'A';
+
+ELSIF v_sal >= 2000 THEN
+RETURN 'B';
+
+ELSE
+RETURN 'C';
+
+END IF;
+
+END;
+
+SELECT P1(7369) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+C
+</pre>
+
+`;
+}
+function showQ23(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+<p>Write a function to check whether a number is even or odd.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(n NUMBER)
+RETURN VARCHAR2
+IS
+
+BEGIN
+
+IF MOD(n,2)=0 THEN
+RETURN 'EVEN';
+ELSE
+RETURN 'ODD';
+END IF;
+
+END;
+
+SELECT P1(5) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ODD
+</pre>
+
+`;
+}
+function showQ24(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+<p>Write a function to return annual salary of an employee.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+(p_empno NUMBER)
+RETURN NUMBER
+IS
+
+v_sal NUMBER;
+
+BEGIN
+
+SELECT sal INTO v_sal
+FROM scott_copy
+WHERE empno = p_empno;
+
+RETURN v_sal * 12;
+
+END;
+
+SELECT P1(7369) FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+9600
+</pre>
+
+`;
+}
+
+function showQ26(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 26</h2>
+<p>Write a procedure that calls a function to calculate bonus and display result.</p>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE PROCEDURE P1
+(p_empno NUMBER)
+IS
+
+v_bonus NUMBER;
+
+BEGIN
+
+v_bonus := calc_bonus(p_empno);
+
+DBMS_OUTPUT.PUT_LINE('Bonus : '||v_bonus);
+
+END;
+
+EXEC P1(7369);
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Bonus : 80
+</pre>
+
+`;
+}
+function showQ29(){
+
+const data=[
+{HIGHEST_SALARY:5000}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 29</h2>
+
+<p>Create a function to return highest salary and display it.</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+<pre>
+CREATE OR REPLACE FUNCTION P1
+RETURN NUMBER
+IS
+
+v NUMBER;
+
+BEGIN
+
+SELECT MAX(sal)
+INTO v
+FROM scott_copy;
+
+RETURN v;
+
+END;
+
+SELECT P1 FROM dual;
+</pre>
+</div>
+
+<h3>Output</h3>
+
+<div class="output-box">
+${createTable(data)}
+</div>
+
+`;
+
+}
+
+
+
+</script>
+
+</body>
+</html>
+

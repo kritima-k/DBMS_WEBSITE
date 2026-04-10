@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>SCALAR FUNCTIONS</title>
+
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+<div class="header">
+<h1>SCALAR FUNCTIONS</h1>
+<h3>60 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+
+for(let i=1;i<=60;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+function showQ1(){
+
+const data = [
+
+{"ENAME":"SMITH","HIREDATE":"17-DEC-80","DAYS_WORKED":16500},
+{"ENAME":"ALLEN","HIREDATE":"20-FEB-81","DAYS_WORKED":16350},
+{"ENAME":"WARD","HIREDATE":"22-FEB-81","DAYS_WORKED":16348},
+{"ENAME":"JONES","HIREDATE":"02-APR-81","DAYS_WORKED":16290},
+{"ENAME":"MARTIN","HIREDATE":"28-SEP-81","DAYS_WORKED":16110},
+{"ENAME":"BLAKE","HIREDATE":"01-MAY-81","DAYS_WORKED":16260},
+{"ENAME":"CLARK","HIREDATE":"09-JUN-81","DAYS_WORKED":16220},
+{"ENAME":"SCOTT","HIREDATE":"19-APR-87","DAYS_WORKED":14000},
+{"ENAME":"KING","HIREDATE":"17-NOV-81","DAYS_WORKED":16060},
+{"ENAME":"TURNER","HIREDATE":"08-SEP-81","DAYS_WORKED":16130},
+{"ENAME":"ADAMS","HIREDATE":"23-MAY-87","DAYS_WORKED":13980},
+{"ENAME":"JAMES","HIREDATE":"03-DEC-81","DAYS_WORKED":16040},
+{"ENAME":"FORD","HIREDATE":"03-DEC-81","DAYS_WORKED":16040},
+{"ENAME":"MILLER","HIREDATE":"23-JAN-82","DAYS_WORKED":15980}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 1</h2>
+
+<p>Display employee name, hire date, current date and days worked</p>
+
+<div class="sql-box">
+SELECT ENAME,HIREDATE,SYSDATE,
+SYSDATE-HIREDATE DAYS_WORKED
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ2(){
+
+const data = [
+{"ENAME":"SMITH","HIREDATE":"Wednesday, December 17, 1980"},
+{"ENAME":"ALLEN","HIREDATE":"Friday, February 20, 1981"},
+{"ENAME":"WARD","HIREDATE":"Sunday, February 22, 1981"},
+{"ENAME":"JONES","HIREDATE":"Thursday, April 02, 1981"},
+{"ENAME":"MARTIN","HIREDATE":"Monday, September 28, 1981"},
+{"ENAME":"BLAKE","HIREDATE":"Friday, May 01, 1981"},
+{"ENAME":"CLARK","HIREDATE":"Tuesday, June 09, 1981"},
+{"ENAME":"SCOTT","HIREDATE":"Sunday, April 19, 1987"},
+{"ENAME":"KING","HIREDATE":"Tuesday, November 17, 1981"},
+{"ENAME":"TURNER","HIREDATE":"Tuesday, September 08, 1981"},
+{"ENAME":"ADAMS","HIREDATE":"Saturday, May 23, 1987"},
+{"ENAME":"JAMES","HIREDATE":"Thursday, December 03, 1981"},
+{"ENAME":"FORD","HIREDATE":"Thursday, December 03, 1981"},
+{"ENAME":"MILLER","HIREDATE":"Saturday, January 23, 1982"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 2</h2>
+
+<p>Display hire date formatted</p>
+
+<div class="sql-box">
+SELECT ENAME,
+TO_CHAR(HIREDATE,'DAY, MONTH DD, YYYY')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ3(){
+
+const data = [
+{"ENAME":"JONES","HIREDATE":"02-APR-81"},
+{"ENAME":"SCOTT","HIREDATE":"19-APR-87"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 3</h2>
+
+<p>Employees joined in same month as today</p>
+
+<div class="sql-box">
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE TO_CHAR(HIREDATE,'MM')=
+TO_CHAR(SYSDATE,'MM');
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ4(){
+
+const data = [
+{"ENAME":"SMITH","NEXT_MONDAY":"22-DEC-80"},
+{"ENAME":"ALLEN","NEXT_MONDAY":"23-FEB-81"},
+{"ENAME":"WARD","NEXT_MONDAY":"23-FEB-81"},
+{"ENAME":"JONES","NEXT_MONDAY":"06-APR-81"},
+{"ENAME":"MARTIN","NEXT_MONDAY":"05-OCT-81"},
+{"ENAME":"BLAKE","NEXT_MONDAY":"04-MAY-81"},
+{"ENAME":"CLARK","NEXT_MONDAY":"15-JUN-81"},
+{"ENAME":"SCOTT","NEXT_MONDAY":"20-APR-87"},
+{"ENAME":"KING","NEXT_MONDAY":"23-NOV-81"},
+{"ENAME":"TURNER","NEXT_MONDAY":"14-SEP-81"},
+{"ENAME":"ADAMS","NEXT_MONDAY":"25-MAY-87"},
+{"ENAME":"JAMES","NEXT_MONDAY":"07-DEC-81"},
+{"ENAME":"FORD","NEXT_MONDAY":"07-DEC-81"},
+{"ENAME":"MILLER","NEXT_MONDAY":"25-JAN-82"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>Next Monday after hire date</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NEXT_DAY(HIREDATE,'MONDAY')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ5(){
+
+const data = [
+{"ENAME":"SMITH","LAST_DAY":"31-DEC-80"},
+{"ENAME":"ALLEN","LAST_DAY":"28-FEB-81"},
+{"ENAME":"WARD","LAST_DAY":"28-FEB-81"},
+{"ENAME":"JONES","LAST_DAY":"30-APR-81"},
+{"ENAME":"MARTIN","LAST_DAY":"30-SEP-81"},
+{"ENAME":"BLAKE","LAST_DAY":"31-MAY-81"},
+{"ENAME":"CLARK","LAST_DAY":"30-JUN-81"},
+{"ENAME":"SCOTT","LAST_DAY":"30-APR-87"},
+{"ENAME":"KING","LAST_DAY":"30-NOV-81"},
+{"ENAME":"TURNER","LAST_DAY":"30-SEP-81"},
+{"ENAME":"ADAMS","LAST_DAY":"31-MAY-87"},
+{"ENAME":"JAMES","LAST_DAY":"31-DEC-81"},
+{"ENAME":"FORD","LAST_DAY":"31-DEC-81"},
+{"ENAME":"MILLER","LAST_DAY":"31-JAN-82"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 5</h2>
+
+<p>Last day of joining month</p>
+
+<div class="sql-box">
+SELECT ENAME,
+LAST_DAY(HIREDATE)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ6(){
+
+const data = [
+{"ENAME":"SMITH"},
+{"ENAME":"ALLEN"},
+{"ENAME":"WARD"},
+{"ENAME":"JONES"},
+{"ENAME":"MARTIN"},
+{"ENAME":"BLAKE"},
+{"ENAME":"CLARK"},
+{"ENAME":"SCOTT"},
+{"ENAME":"KING"},
+{"ENAME":"TURNER"},
+{"ENAME":"ADAMS"},
+{"ENAME":"JAMES"},
+{"ENAME":"FORD"},
+{"ENAME":"MILLER"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 6</h2>
+
+<p>Employees completed more than 10 years</p>
+
+<div class="sql-box">
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE MONTHS_BETWEEN
+(SYSDATE,HIREDATE)/12>10;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ7(){
+
+const data = [
+{"ENAME":"SMITH","MONTHS":540},
+{"ENAME":"ALLEN","MONTHS":535},
+{"ENAME":"WARD","MONTHS":535},
+{"ENAME":"JONES","MONTHS":533},
+{"ENAME":"MARTIN","MONTHS":528},
+{"ENAME":"BLAKE","MONTHS":532},
+{"ENAME":"CLARK","MONTHS":531},
+{"ENAME":"SCOTT","MONTHS":460},
+{"ENAME":"KING","MONTHS":527},
+{"ENAME":"TURNER","MONTHS":528},
+{"ENAME":"ADAMS","MONTHS":459},
+{"ENAME":"JAMES","MONTHS":526},
+{"ENAME":"FORD","MONTHS":526},
+{"ENAME":"MILLER","MONTHS":525}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 7</h2>
+
+<p>Months worked in company</p>
+
+<div class="sql-box">
+SELECT ENAME,
+MONTHS_BETWEEN
+(SYSDATE,HIREDATE)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ8(){
+
+const data = [
+{"ENAME":"SMITH","NEW_DATE":"17-JUN-84"},
+{"ENAME":"ALLEN","NEW_DATE":"20-AUG-84"},
+{"ENAME":"WARD","NEW_DATE":"22-AUG-84"},
+{"ENAME":"JONES","NEW_DATE":"02-OCT-84"},
+{"ENAME":"MARTIN","NEW_DATE":"28-MAR-85"},
+{"ENAME":"BLAKE","NEW_DATE":"01-NOV-84"},
+{"ENAME":"CLARK","NEW_DATE":"09-DEC-84"},
+{"ENAME":"SCOTT","NEW_DATE":"19-OCT-90"},
+{"ENAME":"KING","NEW_DATE":"17-MAY-85"},
+{"ENAME":"TURNER","NEW_DATE":"08-MAR-85"},
+{"ENAME":"ADAMS","NEW_DATE":"23-NOV-90"},
+{"ENAME":"JAMES","NEW_DATE":"03-JUN-85"},
+{"ENAME":"FORD","NEW_DATE":"03-JUN-85"},
+{"ENAME":"MILLER","NEW_DATE":"23-JUL-85"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 8</h2>
+
+<p>Add 3 years 6 months</p>
+
+<div class="sql-box">
+SELECT ENAME,
+ADD_MONTHS(HIREDATE,42)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ9(){
+
+const data =[
+{"ENAME":"ALLEN","HIREDATE":"20-FEB-81"},
+{"ENAME":"WARD","HIREDATE":"22-FEB-81"},
+{"ENAME":"JONES","HIREDATE":"02-APR-81"},
+{"ENAME":"BLAKE","HIREDATE":"01-MAY-81"},
+{"ENAME":"CLARK","HIREDATE":"09-JUN-81"},
+{"ENAME":"TURNER","HIREDATE":"08-SEP-81"},
+{"ENAME":"MARTIN","HIREDATE":"28-SEP-81"},
+{"ENAME":"KING","HIREDATE":"17-NOV-81"},
+{"ENAME":"JAMES","HIREDATE":"03-DEC-81"},
+{"ENAME":"FORD","HIREDATE":"03-DEC-81"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 9</h2>
+
+<p>Employees hired between dates</p>
+
+<div class="sql-box">
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE HIREDATE BETWEEN
+TO_DATE('01-JAN-80','DD-MON-YY')
+AND
+TO_DATE('31-DEC-82','DD-MON-YY');
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ10(){
+
+const data = [
+{"ENAME":"SMITH","YEARS":45},
+{"ENAME":"ALLEN","YEARS":44},
+{"ENAME":"WARD","YEARS":44},
+{"ENAME":"JONES","YEARS":44},
+{"ENAME":"MARTIN","YEARS":43},
+{"ENAME":"BLAKE","YEARS":44},
+{"ENAME":"CLARK","YEARS":44},
+{"ENAME":"SCOTT","YEARS":38},
+{"ENAME":"KING","YEARS":43},
+{"ENAME":"TURNER","YEARS":43},
+{"ENAME":"ADAMS","YEARS":38},
+{"ENAME":"JAMES","YEARS":43},
+{"ENAME":"FORD","YEARS":43},
+{"ENAME":"MILLER","YEARS":42}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 10</h2>
+
+<p>Difference in years</p>
+
+<div class="sql-box">
+SELECT ENAME,
+ROUND
+(MONTHS_BETWEEN
+(SYSDATE,HIREDATE)/12)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ11(){
+
+const data = [
+{"ENAME":"SMITH","SAL":800,"ROUND_1000":1000},
+{"ENAME":"ALLEN","SAL":1600,"ROUND_1000":2000},
+{"ENAME":"WARD","SAL":1250,"ROUND_1000":1000},
+{"ENAME":"JONES","SAL":2975,"ROUND_1000":3000},
+{"ENAME":"MARTIN","SAL":1250,"ROUND_1000":1000},
+{"ENAME":"BLAKE","SAL":2850,"ROUND_1000":3000},
+{"ENAME":"CLARK","SAL":2450,"ROUND_1000":2000},
+{"ENAME":"SCOTT","SAL":3000,"ROUND_1000":3000},
+{"ENAME":"KING","SAL":5000,"ROUND_1000":5000},
+{"ENAME":"TURNER","SAL":1500,"ROUND_1000":2000},
+{"ENAME":"ADAMS","SAL":1100,"ROUND_1000":1000},
+{"ENAME":"JAMES","SAL":950,"ROUND_1000":1000},
+{"ENAME":"FORD","SAL":3000,"ROUND_1000":3000},
+{"ENAME":"MILLER","SAL":1300,"ROUND_1000":1000}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 11</h2>
+
+<p>Salary rounded to nearest 1000</p>
+
+<div class="sql-box">
+SELECT ENAME,
+ROUND(SAL,-3)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ12(){
+
+const data = [
+{"ENAME":"SMITH","SAL":800,"TRUNC":800.00},
+{"ENAME":"ALLEN","SAL":1600,"TRUNC":1600.00},
+{"ENAME":"WARD","SAL":1250,"TRUNC":1250.00},
+{"ENAME":"JONES","SAL":2975,"TRUNC":2975.00},
+{"ENAME":"MARTIN","SAL":1250,"TRUNC":1250.00},
+{"ENAME":"BLAKE","SAL":2850,"TRUNC":2850.00},
+{"ENAME":"CLARK","SAL":2450,"TRUNC":2450.00},
+{"ENAME":"SCOTT","SAL":3000,"TRUNC":3000.00},
+{"ENAME":"KING","SAL":5000,"TRUNC":5000.00},
+{"ENAME":"TURNER","SAL":1500,"TRUNC":1500.00},
+{"ENAME":"ADAMS","SAL":1100,"TRUNC":1100.00},
+{"ENAME":"JAMES","SAL":950,"TRUNC":950.00},
+{"ENAME":"FORD","SAL":3000,"TRUNC":3000.00},
+{"ENAME":"MILLER","SAL":1300,"TRUNC":1300.00}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 12</h2>
+
+<p>Salary truncated to 2 decimals</p>
+
+<div class="sql-box">
+SELECT ENAME,
+TRUNC(SAL,2)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ13(){
+
+const data = [
+{"ENAME":"SMITH","SQRT":28.28},
+{"ENAME":"ALLEN","SQRT":40.00},
+{"ENAME":"WARD","SQRT":35.36},
+{"ENAME":"JONES","SQRT":54.54},
+{"ENAME":"MARTIN","SQRT":35.36},
+{"ENAME":"BLAKE","SQRT":53.39},
+{"ENAME":"CLARK","SQRT":49.50},
+{"ENAME":"SCOTT","SQRT":54.77},
+{"ENAME":"KING","SQRT":70.71},
+{"ENAME":"TURNER","SQRT":38.73},
+{"ENAME":"ADAMS","SQRT":33.17},
+{"ENAME":"JAMES","SQRT":30.82},
+{"ENAME":"FORD","SQRT":54.77},
+{"ENAME":"MILLER","SQRT":36.06}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 13</h2>
+
+<p>Square root of salary</p>
+
+<div class="sql-box">
+SELECT ENAME,
+SQRT(SAL)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ14(){
+
+const data = [
+{"ENAME":"SMITH","ABS":4200},
+{"ENAME":"ALLEN","ABS":3400},
+{"ENAME":"WARD","ABS":3750},
+{"ENAME":"JONES","ABS":2025},
+{"ENAME":"MARTIN","ABS":3750},
+{"ENAME":"BLAKE","ABS":2150},
+{"ENAME":"CLARK","ABS":2550},
+{"ENAME":"SCOTT","ABS":2000},
+{"ENAME":"KING","ABS":0},
+{"ENAME":"TURNER","ABS":3500},
+{"ENAME":"ADAMS","ABS":3900},
+{"ENAME":"JAMES","ABS":4050},
+{"ENAME":"FORD","ABS":2000},
+{"ENAME":"MILLER","ABS":3700}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 14</h2>
+
+<p>Absolute difference between salary and 5000</p>
+
+<div class="sql-box">
+SELECT ENAME,
+ABS(SAL-5000)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ15(){
+
+const data = [
+{"ENAME":"SMITH","CEIL":800},
+{"ENAME":"ALLEN","CEIL":1600},
+{"ENAME":"WARD","CEIL":1250},
+{"ENAME":"JONES","CEIL":2975},
+{"ENAME":"MARTIN","CEIL":1250},
+{"ENAME":"BLAKE","CEIL":2850},
+{"ENAME":"CLARK","CEIL":2450},
+{"ENAME":"SCOTT","CEIL":3000},
+{"ENAME":"KING","CEIL":5000},
+{"ENAME":"TURNER","CEIL":1500},
+{"ENAME":"ADAMS","CEIL":1100},
+{"ENAME":"JAMES","CEIL":950},
+{"ENAME":"FORD","CEIL":3000},
+{"ENAME":"MILLER","CEIL":1300}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 15</h2>
+
+<p>Salary rounded up</p>
+
+<div class="sql-box">
+SELECT ENAME,
+CEIL(SAL)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ16(){
+
+const data = [
+{"ENAME":"SMITH","FLOOR":800},
+{"ENAME":"ALLEN","FLOOR":1600},
+{"ENAME":"WARD","FLOOR":1250},
+{"ENAME":"JONES","FLOOR":2975},
+{"ENAME":"MARTIN","FLOOR":1250},
+{"ENAME":"BLAKE","FLOOR":2850},
+{"ENAME":"CLARK","FLOOR":2450},
+{"ENAME":"SCOTT","FLOOR":3000},
+{"ENAME":"KING","FLOOR":5000},
+{"ENAME":"TURNER","FLOOR":1500},
+{"ENAME":"ADAMS","FLOOR":1100},
+{"ENAME":"JAMES","FLOOR":950},
+{"ENAME":"FORD","FLOOR":3000},
+{"ENAME":"MILLER","FLOOR":1300}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 16</h2>
+
+<p>Salary rounded down</p>
+
+<div class="sql-box">
+SELECT ENAME,
+FLOOR(SAL)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ17(){
+
+const data = [
+{"ENAME":"SMITH","RAND":124},
+{"ENAME":"ALLEN","RAND":387},
+{"ENAME":"WARD","RAND":221},
+{"ENAME":"JONES","RAND":498},
+{"ENAME":"MARTIN","RAND":63},
+{"ENAME":"BLAKE","RAND":401},
+{"ENAME":"CLARK","RAND":289},
+{"ENAME":"SCOTT","RAND":177},
+{"ENAME":"KING","RAND":350},
+{"ENAME":"TURNER","RAND":92},
+{"ENAME":"ADAMS","RAND":144},
+{"ENAME":"JAMES","RAND":210},
+{"ENAME":"FORD","RAND":305},
+{"ENAME":"MILLER","RAND":66}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 17</h2>
+
+<p>Random number 1-500</p>
+
+<div class="sql-box">
+SELECT ENAME,
+ROUND(DBMS_RANDOM.VALUE(1,500))
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ18(){
+
+const data = [
+{"ENAME":"SMITH","REM":800},
+{"ENAME":"ALLEN","REM":1600},
+{"ENAME":"WARD","REM":1250},
+{"ENAME":"JONES","REM":975},
+{"ENAME":"MARTIN","REM":1250},
+{"ENAME":"BLAKE","REM":850},
+{"ENAME":"CLARK","REM":450},
+{"ENAME":"SCOTT","REM":1000},
+{"ENAME":"KING","REM":1000},
+{"ENAME":"TURNER","REM":1500},
+{"ENAME":"ADAMS","REM":1100},
+{"ENAME":"JAMES","REM":950},
+{"ENAME":"FORD","REM":1000},
+{"ENAME":"MILLER","REM":1300}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 18</h2>
+
+<p>Remainder when salary divided by 2000</p>
+
+<div class="sql-box">
+SELECT ENAME,
+MOD(SAL,2000)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ19(){
+
+const data = [
+{"ENAME":"SMITH","POWER":512000000},
+{"ENAME":"ALLEN","POWER":4096000000},
+{"ENAME":"WARD","POWER":1953125000},
+{"ENAME":"JONES","POWER":26303046875},
+{"ENAME":"MARTIN","POWER":1953125000},
+{"ENAME":"BLAKE","POWER":23149125000},
+{"ENAME":"CLARK","POWER":14706125000},
+{"ENAME":"SCOTT","POWER":27000000000},
+{"ENAME":"KING","POWER":125000000000},
+{"ENAME":"TURNER","POWER":3375000000},
+{"ENAME":"ADAMS","POWER":1331000000},
+{"ENAME":"JAMES","POWER":857375000},
+{"ENAME":"FORD","POWER":27000000000},
+{"ENAME":"MILLER","POWER":2197000000}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 19</h2>
+
+<p>Salary power 3</p>
+
+<div class="sql-box">
+SELECT ENAME,
+POWER(SAL,3)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ20(){
+
+const data = [
+{"ENAME":"SMITH","ROUND100":800,"ROUND1000":1000},
+{"ENAME":"ALLEN","ROUND100":1600,"ROUND1000":2000},
+{"ENAME":"WARD","ROUND100":1300,"ROUND1000":1000},
+{"ENAME":"JONES","ROUND100":3000,"ROUND1000":3000},
+{"ENAME":"MARTIN","ROUND100":1300,"ROUND1000":1000},
+{"ENAME":"BLAKE","ROUND100":2900,"ROUND1000":3000},
+{"ENAME":"CLARK","ROUND100":2500,"ROUND1000":2000},
+{"ENAME":"SCOTT","ROUND100":3000,"ROUND1000":3000},
+{"ENAME":"KING","ROUND100":5000,"ROUND1000":5000},
+{"ENAME":"TURNER","ROUND100":1500,"ROUND1000":2000},
+{"ENAME":"ADAMS","ROUND100":1100,"ROUND1000":1000},
+{"ENAME":"JAMES","ROUND100":1000,"ROUND1000":1000},
+{"ENAME":"FORD","ROUND100":3000,"ROUND1000":3000},
+{"ENAME":"MILLER","ROUND100":1300,"ROUND1000":1000}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 20</h2>
+
+<p>Round salary to 100 and 1000</p>
+
+<div class="sql-box">
+SELECT ENAME,
+ROUND(SAL,-2),
+ROUND(SAL,-3)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ21(){
+
+const data = [
+{"ENAME":"SMITH","UPPER":"SMITH","LOWER":"smith"},
+{"ENAME":"ALLEN","UPPER":"ALLEN","LOWER":"allen"},
+{"ENAME":"WARD","UPPER":"WARD","LOWER":"ward"},
+{"ENAME":"JONES","UPPER":"JONES","LOWER":"jones"},
+{"ENAME":"MARTIN","UPPER":"MARTIN","LOWER":"martin"},
+{"ENAME":"BLAKE","UPPER":"BLAKE","LOWER":"blake"},
+{"ENAME":"CLARK","UPPER":"CLARK","LOWER":"clark"},
+{"ENAME":"SCOTT","UPPER":"SCOTT","LOWER":"scott"},
+{"ENAME":"KING","UPPER":"KING","LOWER":"king"},
+{"ENAME":"TURNER","UPPER":"TURNER","LOWER":"turner"},
+{"ENAME":"ADAMS","UPPER":"ADAMS","LOWER":"adams"},
+{"ENAME":"JAMES","UPPER":"JAMES","LOWER":"james"},
+{"ENAME":"FORD","UPPER":"FORD","LOWER":"ford"},
+{"ENAME":"MILLER","UPPER":"MILLER","LOWER":"miller"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 21</h2>
+
+<p>Uppercase and lowercase employee name</p>
+
+<div class="sql-box">
+SELECT UPPER(ENAME),
+LOWER(ENAME)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ22(){
+
+const data = [
+{"ENAME":"SMITH","LENGTH":5},
+{"ENAME":"ALLEN","LENGTH":5},
+{"ENAME":"WARD","LENGTH":4},
+{"ENAME":"JONES","LENGTH":5},
+{"ENAME":"MARTIN","LENGTH":6},
+{"ENAME":"BLAKE","LENGTH":5},
+{"ENAME":"CLARK","LENGTH":5},
+{"ENAME":"SCOTT","LENGTH":5},
+{"ENAME":"KING","LENGTH":4},
+{"ENAME":"TURNER","LENGTH":6},
+{"ENAME":"ADAMS","LENGTH":5},
+{"ENAME":"JAMES","LENGTH":5},
+{"ENAME":"FORD","LENGTH":4},
+{"ENAME":"MILLER","LENGTH":6}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 22</h2>
+
+<p>Employee name length</p>
+
+<div class="sql-box">
+SELECT ENAME,
+LENGTH(ENAME)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ23(){
+
+const data = [
+{"ENAME":"SMITH","FIRST4":"SMIT"},
+{"ENAME":"ALLEN","FIRST4":"ALLE"},
+{"ENAME":"WARD","FIRST4":"WARD"},
+{"ENAME":"JONES","FIRST4":"JONE"},
+{"ENAME":"MARTIN","FIRST4":"MART"},
+{"ENAME":"BLAKE","FIRST4":"BLAK"},
+{"ENAME":"CLARK","FIRST4":"CLAR"},
+{"ENAME":"SCOTT","FIRST4":"SCOT"},
+{"ENAME":"KING","FIRST4":"KING"},
+{"ENAME":"TURNER","FIRST4":"TURN"},
+{"ENAME":"ADAMS","FIRST4":"ADAM"},
+{"ENAME":"JAMES","FIRST4":"JAME"},
+{"ENAME":"FORD","FIRST4":"FORD"},
+{"ENAME":"MILLER","FIRST4":"MILL"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 23</h2>
+
+<p>First 4 characters</p>
+
+<div class="sql-box">
+SELECT SUBSTR(ENAME,1,4)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ24(){
+
+const data = [
+{"ENAME":"SMITH","RESULT":"SMITH-CLERK"},
+{"ENAME":"ALLEN","RESULT":"ALLEN-SALESMAN"},
+{"ENAME":"WARD","RESULT":"WARD-SALESMAN"},
+{"ENAME":"JONES","RESULT":"JONES-MANAGER"},
+{"ENAME":"MARTIN","RESULT":"MARTIN-SALESMAN"},
+{"ENAME":"BLAKE","RESULT":"BLAKE-MANAGER"},
+{"ENAME":"CLARK","RESULT":"CLARK-MANAGER"},
+{"ENAME":"SCOTT","RESULT":"SCOTT-ANALYST"},
+{"ENAME":"KING","RESULT":"KING-PRESIDENT"},
+{"ENAME":"TURNER","RESULT":"TURNER-SALESMAN"},
+{"ENAME":"ADAMS","RESULT":"ADAMS-CLERK"},
+{"ENAME":"JAMES","RESULT":"JAMES-CLERK"},
+{"ENAME":"FORD","RESULT":"FORD-ANALYST"},
+{"ENAME":"MILLER","RESULT":"MILLER-CLERK"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 24</h2>
+
+<p>Concatenate name and job</p>
+
+<div class="sql-box">
+SELECT ENAME||'-'||JOB
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ25(){
+
+const data = [
+{"ENAME":"SMITH","RESULT":"SMITH"},
+{"ENAME":"ALLEN","RESULT":"#LLEN"},
+{"ENAME":"WARD","RESULT":"W#RD"},
+{"ENAME":"JONES","RESULT":"JONES"},
+{"ENAME":"MARTIN","RESULT":"M#RTIN"},
+{"ENAME":"BLAKE","RESULT":"BL#KE"},
+{"ENAME":"CLARK","RESULT":"CL#RK"},
+{"ENAME":"SCOTT","RESULT":"SCOTT"},
+{"ENAME":"KING","RESULT":"KING"},
+{"ENAME":"TURNER","RESULT":"TURNER"},
+{"ENAME":"ADAMS","RESULT":"#D#MS"},
+{"ENAME":"JAMES","RESULT":"J#MES"},
+{"ENAME":"FORD","RESULT":"FORD"},
+{"ENAME":"MILLER","RESULT":"MILLER"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 25</h2>
+
+<p>Replace A with #</p>
+
+<div class="sql-box">
+SELECT REPLACE(ENAME,'A','#')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ26(){
+
+const data = [
+{"ENAME":"SMITH","POSITION":0},
+{"ENAME":"ALLEN","POSITION":4},
+{"ENAME":"WARD","POSITION":0},
+{"ENAME":"JONES","POSITION":4},
+{"ENAME":"MARTIN","POSITION":0},
+{"ENAME":"BLAKE","POSITION":5},
+{"ENAME":"CLARK","POSITION":0},
+{"ENAME":"SCOTT","POSITION":0},
+{"ENAME":"KING","POSITION":0},
+{"ENAME":"TURNER","POSITION":5},
+{"ENAME":"ADAMS","POSITION":0},
+{"ENAME":"JAMES","POSITION":4},
+{"ENAME":"FORD","POSITION":0},
+{"ENAME":"MILLER","POSITION":5}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 26</h2>
+
+<p>Position of E</p>
+
+<div class="sql-box">
+SELECT ENAME,
+INSTR(ENAME,'E')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ27(){
+
+const data = [
+{"ENAME":"SMITH","TRIM":"SMITH"},
+{"ENAME":"ALLEN","TRIM":"ALLEN"},
+{"ENAME":"WARD","TRIM":"WARD"},
+{"ENAME":"JONES","TRIM":"JONES"},
+{"ENAME":"MARTIN","TRIM":"MARTIN"},
+{"ENAME":"BLAKE","TRIM":"BLAKE"},
+{"ENAME":"CLARK","TRIM":"CLARK"},
+{"ENAME":"SCOTT","TRIM":"SCOTT"},
+{"ENAME":"KING","TRIM":"KING"},
+{"ENAME":"TURNER","TRIM":"TURNER"},
+{"ENAME":"ADAMS","TRIM":"ADAMS"},
+{"ENAME":"JAMES","TRIM":"JAMES"},
+{"ENAME":"FORD","TRIM":"FORD"},
+{"ENAME":"MILLER","TRIM":"MILLER"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 27</h2>
+
+<p>Remove spaces</p>
+
+<div class="sql-box">
+SELECT TRIM(ENAME)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ28(){
+
+const data = [
+{"ENAME":"SMITH","INITCAP":"Smith"},
+{"ENAME":"ALLEN","INITCAP":"Allen"},
+{"ENAME":"WARD","INITCAP":"Ward"},
+{"ENAME":"JONES","INITCAP":"Jones"},
+{"ENAME":"MARTIN","INITCAP":"Martin"},
+{"ENAME":"BLAKE","INITCAP":"Blake"},
+{"ENAME":"CLARK","INITCAP":"Clark"},
+{"ENAME":"SCOTT","INITCAP":"Scott"},
+{"ENAME":"KING","INITCAP":"King"},
+{"ENAME":"TURNER","INITCAP":"Turner"},
+{"ENAME":"ADAMS","INITCAP":"Adams"},
+{"ENAME":"JAMES","INITCAP":"James"},
+{"ENAME":"FORD","INITCAP":"Ford"},
+{"ENAME":"MILLER","INITCAP":"Miller"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 28</h2>
+
+<p>First letter capital</p>
+
+<div class="sql-box">
+SELECT INITCAP(ENAME)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ29(){
+
+const data = [
+{"ENAME":"SMITH","LAST3":"ITH"},
+{"ENAME":"ALLEN","LAST3":"LEN"},
+{"ENAME":"WARD","LAST3":"ARD"},
+{"ENAME":"JONES","LAST3":"NES"},
+{"ENAME":"MARTIN","LAST3":"TIN"},
+{"ENAME":"BLAKE","LAST3":"AKE"},
+{"ENAME":"CLARK","LAST3":"ARK"},
+{"ENAME":"SCOTT","LAST3":"OTT"},
+{"ENAME":"KING","LAST3":"ING"},
+{"ENAME":"TURNER","LAST3":"NER"},
+{"ENAME":"ADAMS","LAST3":"AMS"},
+{"ENAME":"JAMES","LAST3":"MES"},
+{"ENAME":"FORD","LAST3":"ORD"},
+{"ENAME":"MILLER","LAST3":"LER"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 29</h2>
+
+<p>Last 3 characters</p>
+
+<div class="sql-box">
+SELECT SUBSTR(ENAME,-3)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ30(){
+
+const data = [
+{"ENAME":"SMITH","LPAD":"*****SMITH"},
+{"ENAME":"ALLEN","LPAD":"*****ALLEN"},
+{"ENAME":"WARD","LPAD":"******WARD"},
+{"ENAME":"JONES","LPAD":"*****JONES"},
+{"ENAME":"MARTIN","LPAD":"****MARTIN"},
+{"ENAME":"BLAKE","LPAD":"*****BLAKE"},
+{"ENAME":"CLARK","LPAD":"*****CLARK"},
+{"ENAME":"SCOTT","LPAD":"*****SCOTT"},
+{"ENAME":"KING","LPAD":"******KING"},
+{"ENAME":"TURNER","LPAD":"****TURNER"},
+{"ENAME":"ADAMS","LPAD":"*****ADAMS"},
+{"ENAME":"JAMES","LPAD":"*****JAMES"},
+{"ENAME":"FORD","LPAD":"******FORD"},
+{"ENAME":"MILLER","LPAD":"****MILLER"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 30</h2>
+
+<p>Pad employee name</p>
+
+<div class="sql-box">
+SELECT LPAD(ENAME,10,'*')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ31(){
+
+const data = [
+{"ENAME":"SMITH","RESULT":"SMITH"},
+{"ENAME":"ALLEN","RESULT":"ALLEN"},
+{"ENAME":"WARD","RESULT":"WARD"},
+{"ENAME":"JONES","RESULT":"JONES"},
+{"ENAME":"MARTIN","RESULT":"MARTIN"},
+{"ENAME":"BLAKE","RESULT":"BLAKE"},
+{"ENAME":"CLARK","RESULT":"CLARK"},
+{"ENAME":"SCOTT","RESULT":"SCOTT"},
+{"ENAME":"KING","RESULT":"KING"},
+{"ENAME":"TURNER","RESULT":"TURNER"},
+{"ENAME":"ADAMS","RESULT":"ADAMS"},
+{"ENAME":"JAMES","RESULT":"JAMES"},
+{"ENAME":"FORD","RESULT":"FORD"},
+{"ENAME":"MILLER","RESULT":"MILLER"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 31</h2>
+
+<p>Remove spaces from employee name</p>
+
+<div class="sql-box">
+SELECT REPLACE(ENAME,' ','')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ32(){
+
+const data = [
+{ENAME:"SMITH"},
+{ENAME:"SCOTT"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 32</h2>
+
+<p>Employee names starting with S</p>
+
+<div class="sql-box">
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'S%';
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ33(){
+
+const data = [
+{"ENAME":"SMITH","COUNT":5},
+{"ENAME":"ALLEN","COUNT":5},
+{"ENAME":"WARD","COUNT":4},
+{"ENAME":"JONES","COUNT":5},
+{"ENAME":"MARTIN","COUNT":6},
+{"ENAME":"BLAKE","COUNT":5},
+{"ENAME":"CLARK","COUNT":5},
+{"ENAME":"SCOTT","COUNT":5},
+{"ENAME":"KING","COUNT":4},
+{"ENAME":"TURNER","COUNT":6},
+{"ENAME":"ADAMS","COUNT":5},
+{"ENAME":"JAMES","COUNT":5},
+{"ENAME":"FORD","COUNT":4},
+{"ENAME":"MILLER","COUNT":6}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 33</h2>
+
+<p>Count characters excluding spaces</p>
+
+<div class="sql-box">
+SELECT ENAME,
+LENGTH(REPLACE(ENAME,' ',''))
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ34(){
+
+const data = [
+{"ENAME":"SMITH","REVERSE":"HTIMS"},
+{"ENAME":"ALLEN","REVERSE":"NELLA"},
+{"ENAME":"WARD","REVERSE":"DRAW"},
+{"ENAME":"JONES","REVERSE":"SENOJ"},
+{"ENAME":"MARTIN","REVERSE":"NITRAM"},
+{"ENAME":"BLAKE","REVERSE":"EKALB"},
+{"ENAME":"CLARK","REVERSE":"KRALC"},
+{"ENAME":"SCOTT","REVERSE":"TTOCS"},
+{"ENAME":"KING","REVERSE":"GNIK"},
+{"ENAME":"TURNER","REVERSE":"RENRTUT"},
+{"ENAME":"ADAMS","REVERSE":"SMADA"},
+{"ENAME":"JAMES","REVERSE":"SEMAJ"},
+{"ENAME":"FORD","REVERSE":"DROF"},
+{"ENAME":"MILLER","REVERSE":"RELLIM"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 34</h2>
+
+<p>Reverse employee name</p>
+
+<div class="sql-box">
+SELECT REVERSE(ENAME)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ35(){
+
+const data = [
+{"ENAME":"SMITH","EMAIL":"smith@gmail.com","DOMAIN":"gmail.com"},
+{"ENAME":"ALLEN","EMAIL":"allen@yahoo.com","DOMAIN":"yahoo.com"},
+{"ENAME":"WARD","EMAIL":"ward@oracle.com","DOMAIN":"oracle.com"},
+{"ENAME":"JONES","EMAIL":"jones@gmail.com","DOMAIN":"gmail.com"},
+{"ENAME":"MARTIN","EMAIL":"martin@yahoo.com","DOMAIN":"yahoo.com"},
+{"ENAME":"BLAKE","EMAIL":"blake@company.com","DOMAIN":"company.com"},
+{"ENAME":"CLARK","EMAIL":"clark@gmail.com","DOMAIN":"gmail.com"},
+{"ENAME":"SCOTT","EMAIL":"scott@oracle.com","DOMAIN":"oracle.com"},
+{"ENAME":"KING","EMAIL":"king@company.com","DOMAIN":"company.com"},
+{"ENAME":"TURNER","EMAIL":"turner@gmail.com","DOMAIN":"gmail.com"},
+{"ENAME":"ADAMS","EMAIL":"adams@yahoo.com","DOMAIN":"yahoo.com"},
+{"ENAME":"JAMES","EMAIL":"james@gmail.com","DOMAIN":"gmail.com"},
+{"ENAME":"FORD","EMAIL":"ford@oracle.com","DOMAIN":"oracle.com"},
+{"ENAME":"MILLER","EMAIL":"miller@gmail.com","DOMAIN":"gmail.com"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 35</h2>
+
+<p>Extract domain from email</p>
+
+<div class="sql-box">
+SELECT 
+ENAME,
+EMAIL,
+SUBSTR(EMAIL, INSTR(EMAIL,'@')+1) AS DOMAIN
+FROM SCOTT_copy;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ36(){
+
+const data = [
+{DATE:"05/04/2026"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 36</h2>
+
+<p>Convert sysdate format</p>
+
+<div class="sql-box">
+SELECT TO_CHAR(SYSDATE,'DD/MM/YYYY')
+FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ37(){
+
+const data = [
+{"INPUT":"15-AUG-2020","OUTPUT":"15-AUG-2020"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 37</h2>
+
+<p>Convert string to date</p>
+
+<div class="sql-box">
+SELECT TO_DATE
+('15-AUG-2020','DD-MON-YYYY')
+FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ38(){
+
+const data = [
+{"ENAME":"SMITH","SALARY":"₹800"},
+{"ENAME":"ALLEN","SALARY":"₹1600"},
+{"ENAME":"WARD","SALARY":"₹1250"},
+{"ENAME":"JONES","SALARY":"₹2975"},
+{"ENAME":"MARTIN","SALARY":"₹1250"},
+{"ENAME":"BLAKE","SALARY":"₹2850"},
+{"ENAME":"CLARK","SALARY":"₹2450"},
+{"ENAME":"SCOTT","SALARY":"₹3000"},
+{"ENAME":"KING","SALARY":"₹5000"},
+{"ENAME":"TURNER","SALARY":"₹1500"},
+{"ENAME":"ADAMS","SALARY":"₹1100"},
+{"ENAME":"JAMES","SALARY":"₹950"},
+{"ENAME":"FORD","SALARY":"₹3000"},
+{"ENAME":"MILLER","SALARY":"₹1300"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 38</h2>
+
+<p>Currency format salary</p>
+
+<div class="sql-box">
+SELECT 
+ENAME,
+'₹' || TO_CHAR(SAL,'99,999') AS SALARY
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ39(){
+
+const data = [
+{NUMBER:"12,345"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 39</h2>
+
+<p>Number with commas</p>
+
+<div class="sql-box">
+SELECT TO_CHAR
+(12345,'99,999')
+FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ40(){
+
+const data = [
+{"ENAME":"SMITH","DATE":"December 17, 1980"},
+{"ENAME":"ALLEN","DATE":"February 20, 1981"},
+{"ENAME":"WARD","DATE":"February 22, 1981"},
+{"ENAME":"JONES","DATE":"April 02, 1981"},
+{"ENAME":"MARTIN","DATE":"September 28, 1981"},
+{"ENAME":"BLAKE","DATE":"May 01, 1981"},
+{"ENAME":"CLARK","DATE":"June 09, 1981"},
+{"ENAME":"SCOTT","DATE":"April 19, 1987"},
+{"ENAME":"KING","DATE":"November 17, 1981"},
+{"ENAME":"TURNER","DATE":"September 08, 1981"},
+{"ENAME":"ADAMS","DATE":"May 23, 1987"},
+{"ENAME":"JAMES","DATE":"December 03, 1981"},
+{"ENAME":"FORD","DATE":"December 03, 1981"},
+{"ENAME":"MILLER","DATE":"January 23, 1982"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 40</h2>
+
+<p>Convert hire date format</p>
+
+<div class="sql-box">
+SELECT TO_CHAR
+(HIREDATE,'Month DD, YYYY')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ41(){
+
+const data = [
+{"ENAME":"SMITH","NEW_SAL":900},
+{"ENAME":"ALLEN","NEW_SAL":1700},
+{"ENAME":"WARD","NEW_SAL":1350},
+{"ENAME":"JONES","NEW_SAL":3075},
+{"ENAME":"MARTIN","NEW_SAL":1350},
+{"ENAME":"BLAKE","NEW_SAL":2950},
+{"ENAME":"CLARK","NEW_SAL":2550},
+{"ENAME":"SCOTT","NEW_SAL":3100},
+{"ENAME":"KING","NEW_SAL":5100},
+{"ENAME":"TURNER","NEW_SAL":1600},
+{"ENAME":"ADAMS","NEW_SAL":1200},
+{"ENAME":"JAMES","NEW_SAL":1050},
+{"ENAME":"FORD","NEW_SAL":3100},
+{"ENAME":"MILLER","NEW_SAL":1400}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 41</h2>
+
+<p>Convert string to number and perform arithmetic</p>
+
+<div class="sql-box">
+SELECT TO_NUMBER('1000')+1000
+FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ42(){
+
+const data = [
+{DATE:"15-AUG-2020"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 42</h2>
+
+<p>Handle invalid date format</p>
+
+<div class="sql-box">
+SELECT TO_DATE
+('15-AUG-2020','DD-MON-YYYY')
+FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ43(){
+
+const data = [
+{YEAR:"2026"}
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 43</h2>
+
+<p>Convert sysdate to year only</p>
+
+<div class="sql-box">
+SELECT TO_CHAR
+(SYSDATE,'YYYY')
+FROM DUAL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ44(){
+
+const data = [
+{"ENAME":"SMITH","SALARY":"Salary is 800"},
+{"ENAME":"ALLEN","SALARY":"Salary is 1600"},
+{"ENAME":"WARD","SALARY":"Salary is 1250"},
+{"ENAME":"JONES","SALARY":"Salary is 2975"},
+{"ENAME":"MARTIN","SALARY":"Salary is 1250"},
+{"ENAME":"BLAKE","SALARY":"Salary is 2850"},
+{"ENAME":"CLARK","SALARY":"Salary is 2450"},
+{"ENAME":"SCOTT","SALARY":"Salary is 3000"},
+{"ENAME":"KING","SALARY":"Salary is 5000"},
+{"ENAME":"TURNER","SALARY":"Salary is 1500"},
+{"ENAME":"ADAMS","SALARY":"Salary is 1100"},
+{"ENAME":"JAMES","SALARY":"Salary is 950"},
+{"ENAME":"FORD","SALARY":"Salary is 3000"},
+{"ENAME":"MILLER","SALARY":"Salary is 1300"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 44</h2>
+
+<p>Convert salary to string</p>
+
+<div class="sql-box">
+SELECT 'Salary is '||
+TO_CHAR(SAL)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ45(){
+
+const data = [
+{"ENAME":"SMITH","F1":"17-DEC-1980","F2":"December 17 1980","F3":"17/12/1980"},
+{"ENAME":"ALLEN","F1":"20-FEB-1981","F2":"February 20 1981","F3":"20/02/1981"},
+{"ENAME":"WARD","F1":"22-FEB-1981","F2":"February 22 1981","F3":"22/02/1981"},
+{"ENAME":"JONES","F1":"02-APR-1981","F2":"April 02 1981","F3":"02/04/1981"},
+{"ENAME":"MARTIN","F1":"28-SEP-1981","F2":"September 28 1981","F3":"28/09/1981"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 45</h2>
+
+<p>Multiple date formats</p>
+
+<div class="sql-box">
+SELECT 
+TO_CHAR(HIREDATE,'DD-MON-YYYY'),
+TO_CHAR(HIREDATE,'MONTH YYYY'),
+TO_CHAR(HIREDATE,'YYYY')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ46(){
+
+const data = [
+{"ENAME":"SMITH","SALARY":800},
+{"ENAME":"ALLEN","SALARY":1600},
+{"ENAME":"WARD","SALARY":1250},
+{"ENAME":"JONES","SALARY":2975},
+{"ENAME":"MARTIN","SALARY":1250},
+{"ENAME":"BLAKE","SALARY":2850},
+{"ENAME":"CLARK","SALARY":2450},
+{"ENAME":"SCOTT","SALARY":3000},
+{"ENAME":"KING","SALARY":5000},
+{"ENAME":"TURNER","SALARY":1500},
+{"ENAME":"ADAMS","SALARY":1100},
+{"ENAME":"JAMES","SALARY":950},
+{"ENAME":"FORD","SALARY":3000},
+{"ENAME":"MILLER","SALARY":1300}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 46</h2>
+
+<p>Replace NULL salary with 0</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NVL(SAL,0)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ47(){
+
+const data =[
+{"ENAME":"SMITH","SALARY":800},
+{"ENAME":"ALLEN","SALARY":1600},
+{"ENAME":"WARD","SALARY":1250},
+{"ENAME":"JONES","SALARY":2975},
+{"ENAME":"MARTIN","SALARY":1250},
+{"ENAME":"BLAKE","SALARY":2850},
+{"ENAME":"CLARK","SALARY":2450},
+{"ENAME":"SCOTT","SALARY":3000},
+{"ENAME":"KING","SALARY":5000},
+{"ENAME":"TURNER","SALARY":1500},
+{"ENAME":"ADAMS","SALARY":1100},
+{"ENAME":"JAMES","SALARY":950},
+{"ENAME":"FORD","SALARY":3000},
+{"ENAME":"MILLER","SALARY":1300}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 47</h2>
+
+<p>Replace NULL commission</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NVL(TO_CHAR(COMM),'No Commission')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ48(){
+
+const data =[
+{"ENAME":"SMITH","STATUS":"No Commission"},
+{"ENAME":"ALLEN","STATUS":"Has Commission"},
+{"ENAME":"WARD","STATUS":"Has Commission"},
+{"ENAME":"JONES","STATUS":"No Commission"},
+{"ENAME":"MARTIN","STATUS":"Has Commission"},
+{"ENAME":"BLAKE","STATUS":"No Commission"},
+{"ENAME":"CLARK","STATUS":"No Commission"},
+{"ENAME":"SCOTT","STATUS":"No Commission"},
+{"ENAME":"KING","STATUS":"No Commission"},
+{"ENAME":"TURNER","STATUS":"Has Commission"},
+{"ENAME":"ADAMS","STATUS":"No Commission"},
+{"ENAME":"JAMES","STATUS":"No Commission"},
+{"ENAME":"FORD","STATUS":"No Commission"},
+{"ENAME":"MILLER","STATUS":"No Commission"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 48</h2>
+
+<p>NVL2 commission status</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NVL2(COMM,
+'Has Commission',
+'No Commission')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ49(){
+
+const data = [
+{"ENAME":"SMITH","VALUE":800},
+{"ENAME":"ALLEN","VALUE":300},
+{"ENAME":"WARD","VALUE":500},
+{"ENAME":"JONES","VALUE":2975},
+{"ENAME":"MARTIN","VALUE":1400},
+{"ENAME":"BLAKE","VALUE":2850},
+{"ENAME":"CLARK","VALUE":2450},
+{"ENAME":"SCOTT","VALUE":3000},
+{"ENAME":"KING","VALUE":5000},
+{"ENAME":"TURNER","VALUE":0},
+{"ENAME":"ADAMS","VALUE":1100},
+{"ENAME":"JAMES","VALUE":950},
+{"ENAME":"FORD","VALUE":3000},
+{"ENAME":"MILLER","VALUE":1300}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 49</h2>
+
+<p>COALESCE first non null</p>
+
+<div class="sql-box">
+SELECT  ename ,COALESCE
+(SAL,COMM,0)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ50(){
+
+const data = [
+{"ENAME":"SMITH","SALARY":800},
+{"ENAME":"ALLEN","SALARY":1600},
+{"ENAME":"WARD","SALARY":1250},
+{"ENAME":"JONES","SALARY":2975},
+{"ENAME":"MARTIN","SALARY":1250},
+{"ENAME":"BLAKE","SALARY":2850},
+{"ENAME":"CLARK","SALARY":2450},
+{"ENAME":"SCOTT","SALARY":3000},
+{"ENAME":"KING","SALARY":5000},
+{"ENAME":"TURNER","SALARY":1500},
+{"ENAME":"ADAMS","SALARY":1100},
+{"ENAME":"JAMES","SALARY":950},
+{"ENAME":"FORD","SALARY":3000},
+{"ENAME":"MILLER","SALARY":1300}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 50</h2>
+
+<p>Replace null salary with avg salary</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NVL(SAL,
+(SELECT AVG(SAL)
+FROM SCOTT.EMP))
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ51(){
+
+const data = [
+{"ENAME":"SMITH","RESULT":800},
+{"ENAME":"ALLEN","RESULT":1600},
+{"ENAME":"WARD","RESULT":1250},
+{"ENAME":"JONES","RESULT":2975},
+{"ENAME":"MARTIN","RESULT":1250},
+{"ENAME":"BLAKE","RESULT":2850},
+{"ENAME":"CLARK","RESULT":2450},
+{"ENAME":"SCOTT","RESULT":3000},
+{"ENAME":"KING","RESULT":5000},
+{"ENAME":"TURNER","RESULT":1500},
+{"ENAME":"ADAMS","RESULT":1100},
+{"ENAME":"JAMES","RESULT":950},
+{"ENAME":"FORD","RESULT":3000},
+{"ENAME":"MILLER","RESULT":1300}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 51</h2>
+
+<p>Use NULLIF to compare salary and commission</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NULLIF(SAL,COMM)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ52(){
+
+const data = [
+{"ENAME":"SMITH","DEPT":20},
+{"ENAME":"ALLEN","DEPT":30},
+{"ENAME":"WARD","DEPT":30},
+{"ENAME":"JONES","DEPT":20},
+{"ENAME":"MARTIN","DEPT":30},
+{"ENAME":"BLAKE","DEPT":30},
+{"ENAME":"CLARK","DEPT":10},
+{"ENAME":"SCOTT","DEPT":20},
+{"ENAME":"KING","DEPT":10},
+{"ENAME":"TURNER","DEPT":30},
+{"ENAME":"ADAMS","DEPT":20},
+{"ENAME":"JAMES","DEPT":30},
+{"ENAME":"FORD","DEPT":20},
+{"ENAME":"MILLER","DEPT":10}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 52</h2>
+
+<p>Replace null department name</p>
+
+<div class="sql-box">
+SELECT 
+E.ENAME,
+NVL(D.DNAME,'No Department') AS DEPARTMENT
+FROM SCOTT.EMP E
+LEFT JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ53(){
+
+const data = [
+{"ENAME":"SMITH"},
+{"ENAME":"JONES"},
+{"ENAME":"BLAKE"},
+{"ENAME":"CLARK"},
+{"ENAME":"SCOTT"},
+{"ENAME":"KING"},
+{"ENAME":"ADAMS"},
+{"ENAME":"JAMES"},
+{"ENAME":"FORD"},
+{"ENAME":"MILLER"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 53</h2>
+
+<p>Employees commission null</p>
+
+<div class="sql-box">
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE COMM IS NULL;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ54(){
+
+const data = [
+{"ENAME":"SMITH","CATEGORY":"LOW"},
+{"ENAME":"ALLEN","CATEGORY":"MEDIUM"},
+{"ENAME":"WARD","CATEGORY":"LOW"},
+{"ENAME":"JONES","CATEGORY":"MEDIUM"},
+{"ENAME":"MARTIN","CATEGORY":"LOW"},
+{"ENAME":"BLAKE","CATEGORY":"MEDIUM"},
+{"ENAME":"CLARK","CATEGORY":"MEDIUM"},
+{"ENAME":"SCOTT","CATEGORY":"HIGH"},
+{"ENAME":"KING","CATEGORY":"HIGH"},
+{"ENAME":"TURNER","CATEGORY":"MEDIUM"},
+{"ENAME":"ADAMS","CATEGORY":"LOW"},
+{"ENAME":"JAMES","CATEGORY":"LOW"},
+{"ENAME":"FORD","CATEGORY":"HIGH"},
+{"ENAME":"MILLER","CATEGORY":"LOW"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 54</h2>
+
+<p>Decode salary category</p>
+
+<div class="sql-box">
+SELECT ENAME,
+DECODE
+(
+SIGN(SAL-3000),
+1,'HIGH',
+0,'MEDIUM',
+'LOW'
+)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ55(){
+
+const data = [
+{"ENAME":"SMITH","EXPERIENCE":"HIGH"},
+{"ENAME":"ALLEN","EXPERIENCE":"HIGH"},
+{"ENAME":"WARD","EXPERIENCE":"HIGH"},
+{"ENAME":"JONES","EXPERIENCE":"HIGH"},
+{"ENAME":"MARTIN","EXPERIENCE":"HIGH"},
+{"ENAME":"BLAKE","EXPERIENCE":"HIGH"},
+{"ENAME":"CLARK","EXPERIENCE":"HIGH"},
+{"ENAME":"SCOTT","EXPERIENCE":"HIGH"},
+{"ENAME":"KING","EXPERIENCE":"HIGH"},
+{"ENAME":"TURNER","EXPERIENCE":"HIGH"},
+{"ENAME":"ADAMS","EXPERIENCE":"HIGH"},
+{"ENAME":"JAMES","EXPERIENCE":"HIGH"},
+{"ENAME":"FORD","EXPERIENCE":"HIGH"},
+{"ENAME":"MILLER","EXPERIENCE":"HIGH"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 55</h2>
+
+<p>CASE categorize experience</p>
+
+<div class="sql-box">
+SELECT ENAME,
+CASE
+WHEN MONTHS_BETWEEN
+(SYSDATE,HIREDATE)/12>10
+THEN 'HIGH'
+ELSE 'New'
+END
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ56(){
+
+const data = [
+{"ENAME":"SMITH","JOB":"CLERK"},
+{"ENAME":"ALLEN","JOB":"SALESMAN"},
+{"ENAME":"WARD","JOB":"SALESMAN"},
+{"ENAME":"JONES","JOB":"MANAGER"},
+{"ENAME":"MARTIN","JOB":"SALESMAN"},
+{"ENAME":"BLAKE","JOB":"MANAGER"},
+{"ENAME":"CLARK","JOB":"MANAGER"},
+{"ENAME":"SCOTT","JOB":"ANALYST"},
+{"ENAME":"KING","JOB":"PRESIDENT"},
+{"ENAME":"TURNER","JOB":"SALESMAN"},
+{"ENAME":"ADAMS","JOB":"CLERK"},
+{"ENAME":"JAMES","JOB":"CLERK"},
+{"ENAME":"FORD","JOB":"ANALYST"},
+{"ENAME":"MILLER","JOB":"CLERK"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 56</h2>
+
+<p>Replace null job</p>
+
+<div class="sql-box">
+SELECT NVL(JOB,'Unknown Job')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ57(){
+
+const data = [
+{"ENAME":"SMITH","JOIN_DATE":"17-DEC-80"},
+{"ENAME":"ALLEN","JOIN_DATE":"20-FEB-81"},
+{"ENAME":"WARD","JOIN_DATE":"22-FEB-81"},
+{"ENAME":"JONES","JOIN_DATE":"02-APR-81"},
+{"ENAME":"MARTIN","JOIN_DATE":"28-SEP-81"},
+{"ENAME":"BLAKE","JOIN_DATE":"01-MAY-81"},
+{"ENAME":"CLARK","JOIN_DATE":"09-JUN-81"},
+{"ENAME":"SCOTT","JOIN_DATE":"19-APR-87"},
+{"ENAME":"KING","JOIN_DATE":"17-NOV-81"},
+{"ENAME":"TURNER","JOIN_DATE":"08-SEP-81"},
+{"ENAME":"ADAMS","JOIN_DATE":"23-MAY-87"},
+{"ENAME":"JAMES","JOIN_DATE":"03-DEC-81"},
+{"ENAME":"FORD","JOIN_DATE":"03-DEC-81"},
+{"ENAME":"MILLER","JOIN_DATE":"23-JAN-82"}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 57</h2>
+
+<p>NVL with date</p>
+
+<div class="sql-box">
+SELECT NVL(HIREDATE,
+TO_DATE('01-JAN-2000','DD-MON-YYYY'))
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ58(){
+
+const data = [
+{"ENAME":"SMITH","BONUS":80},
+{"ENAME":"ALLEN","BONUS":300},
+{"ENAME":"WARD","BONUS":500},
+{"ENAME":"JONES","BONUS":297.5},
+{"ENAME":"MARTIN","BONUS":1400},
+{"ENAME":"BLAKE","BONUS":285},
+{"ENAME":"CLARK","BONUS":245},
+{"ENAME":"SCOTT","BONUS":300},
+{"ENAME":"KING","BONUS":500},
+{"ENAME":"TURNER","BONUS":0},
+{"ENAME":"ADAMS","BONUS":110},
+{"ENAME":"JAMES","BONUS":95},
+{"ENAME":"FORD","BONUS":300},
+{"ENAME":"MILLER","BONUS":130}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 58</h2>
+
+<p>Bonus 10% if null</p>
+
+<div class="sql-box">
+SELECT ENAME,
+NVL(COMM,SAL*0.10)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ59(){
+
+const data =[
+{"ENAME":"SMITH","VALUE":800},
+{"ENAME":"ALLEN","VALUE":300},
+{"ENAME":"WARD","VALUE":500},
+{"ENAME":"JONES","VALUE":2975},
+{"ENAME":"MARTIN","VALUE":1400},
+{"ENAME":"BLAKE","VALUE":2850},
+{"ENAME":"CLARK","VALUE":2450},
+{"ENAME":"SCOTT","VALUE":3000},
+{"ENAME":"KING","VALUE":5000},
+{"ENAME":"TURNER","VALUE":0},
+{"ENAME":"ADAMS","VALUE":1100},
+{"ENAME":"JAMES","VALUE":950},
+{"ENAME":"FORD","VALUE":3000},
+{"ENAME":"MILLER","VALUE":1300}
+]
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 59</h2>
+
+<p>Coalesce multiple null columns</p>
+
+<div class="sql-box">
+SELECT COALESCE
+(SAL,COMM,0)
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ60(){
+
+const data = [
+{"ENAME":"SMITH","SALARY":"800"},
+{"ENAME":"ALLEN","SALARY":"1600"},
+{"ENAME":"WARD","SALARY":"1250"},
+{"ENAME":"JONES","SALARY":"2975"},
+{"ENAME":"MARTIN","SALARY":"1250"},
+{"ENAME":"BLAKE","SALARY":"2850"},
+{"ENAME":"CLARK","SALARY":"2450"},
+{"ENAME":"SCOTT","SALARY":"3000"},
+{"ENAME":"KING","SALARY":"5000"},
+{"ENAME":"TURNER","SALARY":"1500"},
+{"ENAME":"ADAMS","SALARY":"1100"},
+{"ENAME":"JAMES","SALARY":"950"},
+{"ENAME":"FORD","SALARY":"3000"},
+{"ENAME":"MILLER","SALARY":"1300"}
+]
+document.getElementById("output").innerHTML = `
+
+<h2>Question 60</h2>
+
+<p>Combine NVL and TO_CHAR</p>
+
+<div class="sql-box">
+SELECT TO_CHAR
+(NVL(SAL,0),
+'₹9999')
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+</script>
+
+</body>
+</html>

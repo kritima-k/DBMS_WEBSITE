@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>DQL Queries</title>
+<link rel="stylesheet" href="pages.css">
+
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+</div>
+
+<div class="header">
+<h1>DQL (SELECT Queries)</h1>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select a Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+
+/* Q1 */
+
+function showQ1(){
+
+const data=[
+
+{EMPNO:7369,ENAME:"SMITH",JOB:"CLERK",MGR:7902,HIREDATE:"17-DEC-80",SAL:800,COMM:null,DEPTNO:20},
+{EMPNO:7499,ENAME:"ALLEN",JOB:"SALESMAN",MGR:7698,HIREDATE:"20-FEB-81",SAL:1600,COMM:300,DEPTNO:30},
+{EMPNO:7521,ENAME:"WARD",JOB:"SALESMAN",MGR:7698,HIREDATE:"22-FEB-81",SAL:1250,COMM:500,DEPTNO:30},
+{EMPNO:7566,ENAME:"JONES",JOB:"MANAGER",MGR:7839,HIREDATE:"02-APR-81",SAL:2975,COMM:null,DEPTNO:20},
+{EMPNO:7654,ENAME:"MARTIN",JOB:"SALESMAN",MGR:7698,HIREDATE:"28-SEP-81",SAL:1250,COMM:1400,DEPTNO:30},
+{EMPNO:7698,ENAME:"BLAKE",JOB:"MANAGER",MGR:7839,HIREDATE:"01-MAY-81",SAL:2850,COMM:null,DEPTNO:30},
+{EMPNO:7782,ENAME:"CLARK",JOB:"MANAGER",MGR:7839,HIREDATE:"09-JUN-81",SAL:2450,COMM:null,DEPTNO:10},
+{EMPNO:7788,ENAME:"SCOTT",JOB:"ANALYST",MGR:7566,HIREDATE:"19-APR-87",SAL:3000,COMM:null,DEPTNO:20},
+{EMPNO:7839,ENAME:"KING",JOB:"PRESIDENT",MGR:null,HIREDATE:"17-NOV-81",SAL:5000,COMM:null,DEPTNO:10},
+{EMPNO:7844,ENAME:"TURNER",JOB:"SALESMAN",MGR:7698,HIREDATE:"08-SEP-81",SAL:1500,COMM:0,DEPTNO:30},
+{EMPNO:7876,ENAME:"ADAMS",JOB:"CLERK",MGR:7788,HIREDATE:"23-MAY-87",SAL:1100,COMM:null,DEPTNO:20},
+{EMPNO:7900,ENAME:"JAMES",JOB:"CLERK",MGR:7698,HIREDATE:"03-DEC-81",SAL:950,COMM:null,DEPTNO:30},
+{EMPNO:7902,ENAME:"FORD",JOB:"ANALYST",MGR:7566,HIREDATE:"03-DEC-81",SAL:3000,COMM:null,DEPTNO:20},
+{EMPNO:7934,ENAME:"MILLER",JOB:"CLERK",MGR:7782,HIREDATE:"23-JAN-82",SAL:1300,COMM:null,DEPTNO:10}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 1</h2>
+
+<p>Display all columns of EMP table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT * FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+/* Q2 */
+function showQ2(){
+
+const data=[
+
+{EMPNO:7369,ENAME:"SMITH",SAL:800},
+{EMPNO:7499,ENAME:"ALLEN",SAL:1600},
+{EMPNO:7521,ENAME:"WARD",SAL:1250},
+{EMPNO:7566,ENAME:"JONES",SAL:2975},
+{EMPNO:7654,ENAME:"MARTIN",SAL:1250},
+{EMPNO:7698,ENAME:"BLAKE",SAL:2850},
+{EMPNO:7782,ENAME:"CLARK",SAL:2450},
+{EMPNO:7788,ENAME:"SCOTT",SAL:3000},
+{EMPNO:7839,ENAME:"KING",SAL:5000},
+{EMPNO:7844,ENAME:"TURNER",SAL:1500},
+{EMPNO:7876,ENAME:"ADAMS",SAL:1100},
+{EMPNO:7900,ENAME:"JAMES",SAL:950},
+{EMPNO:7902,ENAME:"FORD",SAL:3000},
+{EMPNO:7934,ENAME:"MILLER",SAL:1300}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 2</h2>
+
+<p>Display EMPNO, ENAME and SAL of all employees</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT EMPNO, ENAME, SAL
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+/* Q3 */
+function showQ3(){
+
+const data=[
+
+{JOB:"CLERK"},
+{JOB:"SALESMAN"},
+{JOB:"MANAGER"},
+{JOB:"ANALYST"},
+{JOB:"PRESIDENT"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 3</h2>
+
+<p>Display unique job titles from EMP table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT DISTINCT JOB
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+/* Q4 */
+function showQ4(){
+
+const data=[
+
+{ENAME:"SMITH",DEPTNO:20},
+{ENAME:"ALLEN",DEPTNO:30},
+{ENAME:"WARD",DEPTNO:30},
+{ENAME:"JONES",DEPTNO:20},
+{ENAME:"MARTIN",DEPTNO:30},
+{ENAME:"BLAKE",DEPTNO:30},
+{ENAME:"CLARK",DEPTNO:10},
+{ENAME:"SCOTT",DEPTNO:20},
+{ENAME:"KING",DEPTNO:10},
+{ENAME:"TURNER",DEPTNO:30},
+{ENAME:"ADAMS",DEPTNO:20},
+{ENAME:"JAMES",DEPTNO:30},
+{ENAME:"FORD",DEPTNO:20},
+{ENAME:"MILLER",DEPTNO:10}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>Display employee names along with their department numbers</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT ENAME, DEPTNO
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+/* Q5 */
+
+function showQ5(){
+
+const data=[
+
+{DEPTNO:10,DNAME:"ACCOUNTING",LOC:"NEW YORK"},
+{DEPTNO:20,DNAME:"RESEARCH",LOC:"DALLAS"},
+{DEPTNO:30,DNAME:"SALES",LOC:"CHICAGO"},
+{DEPTNO:40,DNAME:"OPERATIONS",LOC:"BOSTON"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 5</h2>
+
+<p>Display all department details from DEPT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT * 
+FROM SCOTT.DEPT;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+/* Q6 */
+
+function showQ6(){
+
+const data=[
+
+{DEPTNO:20},
+{DEPTNO:30},
+{DEPTNO:10}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 6</h2>
+
+<p>Display distinct department numbers from EMP table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT DISTINCT DEPTNO
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+/* Q7 */
+
+function showQ7(){
+
+const data=[
+
+{ENAME:"SMITH",ANNUAL_SAL:9600},
+{ENAME:"ALLEN",ANNUAL_SAL:19200},
+{ENAME:"WARD",ANNUAL_SAL:15000},
+{ENAME:"JONES",ANNUAL_SAL:35700},
+{ENAME:"MARTIN",ANNUAL_SAL:15000},
+{ENAME:"BLAKE",ANNUAL_SAL:34200},
+{ENAME:"CLARK",ANNUAL_SAL:29400},
+{ENAME:"SCOTT",ANNUAL_SAL:36000},
+{ENAME:"KING",ANNUAL_SAL:60000},
+{ENAME:"TURNER",ANNUAL_SAL:18000},
+{ENAME:"ADAMS",ANNUAL_SAL:13200},
+{ENAME:"JAMES",ANNUAL_SAL:11400},
+{ENAME:"FORD",ANNUAL_SAL:36000},
+{ENAME:"MILLER",ANNUAL_SAL:15600}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 7</h2>
+
+<p>Display employee name and annual salary (SAL × 12)</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT ENAME, SAL*12 AS ANNUAL_SAL
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+/* Q8 */
+
+function showQ8(){
+
+const data=[
+
+{ENAME:"SMITH",SAL:800,COMM:null},
+{ENAME:"ALLEN",SAL:1600,COMM:300},
+{ENAME:"WARD",SAL:1250,COMM:500},
+{ENAME:"JONES",SAL:2975,COMM:null},
+{ENAME:"MARTIN",SAL:1250,COMM:1400},
+{ENAME:"BLAKE",SAL:2850,COMM:null},
+{ENAME:"CLARK",SAL:2450,COMM:null},
+{ENAME:"SCOTT",SAL:3000,COMM:null},
+{ENAME:"KING",SAL:5000,COMM:null},
+{ENAME:"TURNER",SAL:1500,COMM:0},
+{ENAME:"ADAMS",SAL:1100,COMM:null},
+{ENAME:"JAMES",SAL:950,COMM:null},
+{ENAME:"FORD",SAL:3000,COMM:null},
+{ENAME:"MILLER",SAL:1300,COMM:null}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 8</h2>
+
+<p>Display employee name, salary and commission</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT ENAME, SAL, COMM
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+/* Q9 */
+
+function showQ9(){
+
+const data=[
+
+{JOB:"CLERK",SAL:800},
+{JOB:"SALESMAN",SAL:1600},
+{JOB:"SALESMAN",SAL:1250},
+{JOB:"MANAGER",SAL:2975},
+{JOB:"SALESMAN",SAL:1250},
+{JOB:"MANAGER",SAL:2850},
+{JOB:"MANAGER",SAL:2450},
+{JOB:"ANALYST",SAL:3000},
+{JOB:"PRESIDENT",SAL:5000},
+{JOB:"SALESMAN",SAL:1500},
+{JOB:"CLERK",SAL:1100},
+{JOB:"CLERK",SAL:950},
+{JOB:"ANALYST",SAL:3000},
+{JOB:"CLERK",SAL:1300}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 9</h2>
+
+<p>Display job and salary of all employees</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT JOB, SAL
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+/* Q10 */
+
+function showQ10(){
+
+const data=[
+
+{ENAME:"SMITH",MGR:7902},
+{ENAME:"ALLEN",MGR:7698},
+{ENAME:"WARD",MGR:7698},
+{ENAME:"JONES",MGR:7839},
+{ENAME:"MARTIN",MGR:7698},
+{ENAME:"BLAKE",MGR:7839},
+{ENAME:"CLARK",MGR:7839},
+{ENAME:"SCOTT",MGR:7566},
+{ENAME:"KING",MGR:null},
+{ENAME:"TURNER",MGR:7698},
+{ENAME:"ADAMS",MGR:7788},
+{ENAME:"JAMES",MGR:7698},
+{ENAME:"FORD",MGR:7566},
+{ENAME:"MILLER",MGR:7782}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 10</h2>
+
+<p>Display employees along with their manager numbers</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+SELECT ENAME, MGR
+FROM SCOTT.EMP;
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>

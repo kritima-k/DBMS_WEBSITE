@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PL/SQL Programs</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>PLSQL: CURSORS, WITH FOR LOOP, PARAMETERISED CURSORS, UPDATABLE CURSORS
+</h1>
+<h3>30 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ15()">Q15</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="showQ17()">Q17</button>
+<button onclick="showQ18()">Q18</button>
+<button onclick="showQ19()">Q19</button>
+<button onclick="showQ20()">Q20</button>
+<button onclick="showQ22()">Q22</button>
+<button onclick="showQ23()">Q23</button>
+
+
+
+
+</div>
+
+<div class="content" id="output">
+<h2>Select a Question</h2>
+</div>
+
+</div>
+
+<script>
+
+
+function showQ1(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Write a PL/SQL block to declare a cursor to fetch all employees from EMP table and display their names.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+CURSOR C1 IS
+SELECT ename FROM scott.emp;
+
+v_name scott.emp.ename%TYPE;
+
+BEGIN
+
+OPEN C1;
+
+LOOP
+FETCH C1 INTO v_name;
+EXIT WHEN emp_cursor%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_name);
+
+END LOOP;
+
+CLOSE C1;
+
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+ Employee Name : SMITH
+Employee Name : ALLEN
+Employee Name : WARD
+Employee Name : JONES
+Employee Name : MARTIN
+Employee Name : BLAKE
+Employee Name : CLARK
+Employee Name : SCOTT
+Employee Name : KING
+Employee Name : TURNER
+Employee Name : ADAMS
+Employee Name : JAMES
+Employee Name : FORD
+Employee Name : MILLER
+
+
+
+</pre>
+
+`;
+}
+
+
+function showQ2(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p>Write a PL/SQL block to fetch employee name and salary using cursor and display them.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT ename, sal FROM scott.emp;
+
+v_name scott.emp.ename%TYPE;
+v_sal scott.emp.sal%TYPE;
+
+BEGIN
+
+OPEN C1;
+
+LOOP
+FETCH C1 INTO v_name, v_sal;
+EXIT WHEN C1%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_name);
+DBMS_OUTPUT.PUT_LINE('Salary        : ' || v_sal);
+
+END LOOP;
+
+CLOSE C1;
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Salary        : 800
+
+Employee Name : ALLEN
+Salary        : 1600
+
+Employee Name : WARD
+Salary        : 1250
+
+Employee Name : JONES
+Salary        : 2975
+
+Employee Name : MARTIN
+Salary        : 1250
+
+Employee Name : BLAKE
+Salary        : 2850
+
+Employee Name : CLARK
+Salary        : 2450
+
+Employee Name : SCOTT
+Salary        : 3000
+
+Employee Name : KING
+Salary        : 5000
+
+Employee Name : TURNER
+Salary        : 1500
+
+Employee Name : ADAMS
+Salary        : 1100
+
+Employee Name : JAMES
+Salary        : 950
+
+Employee Name : FORD
+Salary        : 3000
+
+Employee Name : MILLER
+Salary        : 1300
+</pre>
+
+`;
+}
+
+
+function showQ3(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p>Write a PL/SQL block to display employees whose salary is greater than 3000 using cursor.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT ename, sal 
+FROM scott.emp
+WHERE sal > 3000;
+
+v_name scott.emp.ename%TYPE;
+v_sal scott.emp.sal%TYPE;
+
+BEGIN
+
+OPEN C1;
+
+LOOP
+FETCH C1 INTO v_name, v_sal;
+EXIT WHEN C1%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_name);
+DBMS_OUTPUT.PUT_LINE('Salary        : ' || v_sal);
+
+END LOOP;
+
+CLOSE C1;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Name : KING
+Salary        : 5000
+</pre>
+
+`;
+}
+
+
+function showQ4(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+<p>Write a PL/SQL block to count number of employees using cursor</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT empno FROM scott.emp;
+
+v_emp scott.emp.empno%TYPE;
+count_emp NUMBER := 0;
+
+BEGIN
+
+OPEN C1;
+
+LOOP
+FETCH C1 INTO v_emp;
+EXIT WHEN C1%NOTFOUND;
+
+count_emp := count_emp + 1;
+
+END LOOP;
+
+CLOSE C1;
+
+DBMS_OUTPUT.PUT_LINE('Total Employees : ' || count_emp);
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Total Employees : 14
+</pre>
+
+`;
+}
+
+
+function showQ5(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+<p>
+Write a PL/SQL block to calculate total salary of all employees using cursor.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT sal FROM scott.emp;
+
+v_sal scott.emp.sal%TYPE;
+total NUMBER := 0;
+
+BEGIN
+
+OPEN C1;
+
+LOOP
+FETCH C1 INTO v_sal;
+EXIT WHEN C1%NOTFOUND;
+
+total := total + v_sal;
+
+END LOOP;
+
+CLOSE C1;
+
+DBMS_OUTPUT.PUT_LINE('Total Salary : ' || total);
+
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Total Salary : 29025
+</pre>
+
+
+`;
+}
+
+
+
+function showQ6(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Write a PL/SQL block to fetch records one by one using OPEN, FETCH, and CLOSE.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT ename FROM scott.emp;
+
+v_name scott.emp.ename%TYPE;
+
+BEGIN
+
+OPEN C1;
+
+FETCH C1 INTO v_name;
+
+WHILE C1%FOUND LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_name);
+
+FETCH C1 INTO v_name;
+
+END LOOP;
+
+CLOSE C1;
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Employee Name : ALLEN
+Employee Name : WARD
+Employee Name : JONES
+Employee Name : MARTIN
+Employee Name : BLAKE
+Employee Name : CLARK
+Employee Name : SCOTT
+Employee Name : KING
+Employee Name : TURNER
+Employee Name : ADAMS
+Employee Name : JAMES
+Employee Name : FORD
+Employee Name : MILLER
+
+</pre>
+
+`;
+}
+
+
+function showQ7(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+<p>Write a PL/SQL block to display all employee records using cursor FOR LOOP.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT ename, sal FROM scott.emp;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Salary        : ' || emp_rec.sal);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+    Employee Name : SMITH
+Salary        : 800
+
+Employee Name : ALLEN
+Salary        : 1600
+
+Employee Name : WARD
+Salary        : 1250
+
+Employee Name : JONES
+Salary        : 2975
+
+Employee Name : MARTIN
+Salary        : 1250
+
+Employee Name : BLAKE
+Salary        : 2850
+
+Employee Name : CLARK
+Salary        : 2450
+
+Employee Name : SCOTT
+Salary        : 3000
+
+Employee Name : KING
+Salary        : 5000
+
+Employee Name : TURNER
+Salary        : 1500
+
+Employee Name : ADAMS
+Salary        : 1100
+
+Employee Name : JAMES
+Salary        : 950
+
+Employee Name : FORD
+Salary        : 3000
+
+Employee Name : MILLER
+Salary        : 1300
+
+</pre>
+
+`;
+}
+
+
+function showQ8(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+<p>Write a PL/SQL block to display employee names and jobs using cursor FOR LOOP..</p>
+<div class="sql-box">
+<pre>
+    DECLARE
+
+CURSOR C1 IS
+SELECT ename, job FROM scott.emp;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Job           : ' || emp_rec.job);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+    
+Employee Name : SMITH
+Job           : CLERK
+
+Employee Name : ALLEN
+Job           : SALESMAN
+
+Employee Name : WARD
+Job           : SALESMAN
+
+Employee Name : JONES
+Job           : MANAGER
+
+Employee Name : MARTIN
+Job           : SALESMAN
+
+Employee Name : BLAKE
+Job           : MANAGER
+
+Employee Name : CLARK
+Job           : MANAGER
+
+Employee Name : SCOTT
+Job           : ANALYST
+
+Employee Name : KING
+Job           : PRESIDENT
+
+Employee Name : TURNER
+Job           : SALESMAN
+
+Employee Name : ADAMS
+Job           : CLERK
+
+Employee Name : JAMES
+Job           : CLERK
+
+Employee Name : FORD
+Job           : ANALYST
+
+Employee Name : MILLER
+Job           : CLERK
+</pre>
+
+`;
+}
+
+
+function showQ9(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Write a PL/SQL block to display employees from department 10 using cursor FOR LOOP.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+
+CURSOR C1 IS
+SELECT ename, deptno 
+FROM scott.emp
+WHERE deptno = 10;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Department    : ' || emp_rec.deptno);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : KING
+Department    : 10
+
+Employee Name : CLARK
+Department    : 10
+
+Employee Name : MILLER
+Department    : 10
+</pre>
+`;
+}
+
+
+function showQ10(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+<p>Write a PL/SQL block to calculate total salary using cursor FOR LOOP.</p>
+<div class="sql-box">
+<pre>
+    DECLARE
+
+CURSOR C1 IS
+SELECT sal FROM scott.emp;
+
+total NUMBER := 0;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+total := total + emp_rec.sal;
+
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Total Salary : ' || total);
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Total Salary : 29025
+</pre>
+
+`;
+}
+
+
+function showQ11(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+<p>Write a PL/SQL block to display employees with salary greater than average using cursor FOR LOOP.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT ename, sal 
+FROM scott.emp
+WHERE sal > (SELECT AVG(sal) FROM scott.emp);
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Salary        : ' || emp_rec.sal);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : JONES
+Salary        : 2975
+
+Employee Name : BLAKE
+Salary        : 2850
+
+Employee Name : CLARK
+Salary        : 2450
+
+Employee Name : SCOTT
+Salary        : 3000
+
+Employee Name : KING
+Salary        : 5000
+
+Employee Name : FORD
+Salary        : 3000
+</pre>
+
+
+`;
+}
+
+
+function showQ12(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>Write a PL/SQL block to declare a parameterized cursor that takes department number and displays employees of that department.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1(dno NUMBER) IS
+SELECT ename, deptno 
+FROM scott.emp
+WHERE deptno = dno;
+
+BEGIN
+
+FOR emp_rec IN C1(20) LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Department    : ' || emp_rec.deptno);
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Department    : 20
+
+Employee Name : JONES
+Department    : 20
+
+Employee Name : SCOTT
+Department    : 20
+
+Employee Name : ADAMS
+Department    : 20
+
+Employee Name : FORD
+Department    : 20
+</pre>
+
+
+`;
+}
+
+
+function showQ13(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>Write a PL/SQL block to fetch employees whose salary is greater than a given value using parameterized cursor.
+(Parameterized Cursor)</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1(salary NUMBER) IS
+SELECT ename, sal 
+FROM scott.emp
+WHERE sal > salary;
+
+BEGIN
+
+FOR emp_rec IN C1(2000) LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Salary        : ' || emp_rec.sal);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : JONES
+Salary        : 2975
+
+Employee Name : BLAKE
+Salary        : 2850
+
+Employee Name : CLARK
+Salary        : 2450
+
+Employee Name : SCOTT
+Salary        : 3000
+
+Employee Name : KING
+Salary        : 5000
+
+Employee Name : FORD
+Salary        : 3000
+</pre>
+`;
+}
+
+
+function showQ14(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Write a PL/SQL block to display employees based on job role using parameterized cursor.
+(Parameterized Cursor)</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1(job_role VARCHAR2(20)) IS
+SELECT ename, job 
+FROM scott.emp
+WHERE job = job_role;
+
+BEGIN
+
+FOR emp_rec IN C1('CLERK') LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Job           : ' || emp_rec.job);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Job           : CLERK
+
+Employee Name : ADAMS
+Job           : CLERK
+
+Employee Name : JAMES
+Job           : CLERK
+
+Employee Name : MILLER
+Job           : CLERK
+</pre>
+`;
+}
+
+
+function showQ15(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+<p>Write a PL/SQL block to calculate total salary of a given department using parameterized cursor.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1(dno NUMBER) IS
+SELECT sal 
+FROM scott.emp
+WHERE deptno = dno;
+
+total NUMBER := 0;
+
+BEGIN
+
+FOR emp_rec IN C1(30) LOOP
+
+total := total + emp_rec.sal;
+
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Total Salary : ' || total);
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Total Salary : 9400
+</pre>
+`;
+}
+
+
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>Write a PL/SQL block to pass multiple parameters (deptno, job) to cursor and display matching records</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1(dno NUMBER, job_role VARCHAR2(20)) IS
+SELECT ename, deptno, job 
+FROM scott.emp
+WHERE deptno = dno
+AND job = job_role;
+
+BEGIN
+
+FOR emp_rec IN C1(30,'SALESMAN') LOOP
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Department    : ' || emp_rec.deptno);
+DBMS_OUTPUT.PUT_LINE('Job           : ' || emp_rec.job);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : ALLEN
+Department    : 30
+Job           : SALESMAN
+
+Employee Name : WARD
+Department    : 30
+Job           : SALESMAN
+
+Employee Name : MARTIN
+Department    : 30
+Job           : SALESMAN
+
+Employee Name : TURNER
+Department    : 30
+Job           : SALESMAN
+</pre>
+`;
+}
+
+
+function showQ17(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+<p>Write a PL/SQL block to update salary of employees using cursor with FOR UPDATE.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT empno, sal 
+FROM scott_copy
+FOR UPDATE;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+UPDATE scott_copy
+SET sal = sal + 500
+WHERE CURRENT OF C1;
+
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Salary Updated Successfully');
+
+END;
+</pre>
+
+</div>
+<h3>Output</h3>
+<pre>
+Salary Updated Successfully
+</pre>
+`;
+}
+
+function showQ18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p>Write a PL/SQL block to increase salary by 10% for employees using WHERE CURRENT OF</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT empno, sal 
+FROM scott_copy
+FOR UPDATE;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+UPDATE scott_copy
+SET sal = sal * 1.10
+WHERE CURRENT OF C1;
+
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Salary Increased by 10%');
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary Increased by 10%
+</pre>
+
+`;
+}
+
+function showQ19(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+<p>Write a PL/SQL block to delete employees with salary less than 2000 using cursor.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT empno, sal 
+FROM scott_copy
+WHERE sal < 2000
+FOR UPDATE;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+DELETE FROM scott_copy
+WHERE CURRENT OF C1;
+
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Employees Deleted Successfully');
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employees Deleted Successfully
+</pre>
+
+`;
+}
+function showQ20(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+<p>Write a PL/SQL block to update job of employees using updatable cursor.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT empno, job 
+FROM scott_copy
+FOR UPDATE;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+UPDATE scott_copy
+SET job = 'EMPLOYEE'
+WHERE CURRENT OF C1;
+
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Job Updated Successfully');
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+    Job Updated Successfully
+
+</pre>
+
+`;
+}
+function showQ23(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+<p>Write a PL/SQL block using cursor FOR LOOP and calculate bonus (10% of salary).</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+
+CURSOR C1 IS
+SELECT ename, sal FROM scott_copy;
+
+bonus NUMBER;
+
+BEGIN
+
+FOR emp_rec IN C1 LOOP
+
+bonus := emp_rec.sal * 0.10;
+
+DBMS_OUTPUT.PUT_LINE('Employee Name : ' || emp_rec.ename);
+DBMS_OUTPUT.PUT_LINE('Salary        : ' || emp_rec.sal);
+DBMS_OUTPUT.PUT_LINE('Bonus         : ' || bonus);
+
+END LOOP;
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Salary        : 800
+Bonus         : 80
+
+Employee Name : ALLEN
+Salary        : 1600
+Bonus         : 160
+</pre>
+
+`;
+}
+
+</script>
+
+</body>
+</html>

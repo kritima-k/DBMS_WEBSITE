@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PL/SQL %ROWTYPE</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>PLSQL: SELECT, %TYPE AND %ROWTYPE</h1>
+<h3>28 Questions</h3>
+</div>
+
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ15()">Q15</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="show18()">Q18</button>
+<button onclick="show19()">Q19</button>
+<button onclick="show20()">Q20</button>
+<button onclick="show21()">Q21</button>
+
+
+</div>
+
+<div class="content" id="output">
+<h2>Select a Question</h2>
+</div>
+
+</div>
+
+<script>
+
+function showQ1(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Write a PL/SQL block to fetch employee name from EMP table for empno = 7369 and display it.</p>
+<p>(SELECT INTO Statement)</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+v_name scott.emp.ename%TYPE;
+
+BEGIN
+
+SELECT ename INTO v_name
+FROM scott.emp
+WHERE empno = 7369;
+
+DBMS_OUTPUT.PUT_LINE(v_name);
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+SMITH
+</pre>
+
+`;
+}
+
+
+function showQ2(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p>Write a PL/SQL block to retrieve salary of an employee and print it.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+v_sal scott.emp.sal%TYPE;
+
+BEGIN
+
+SELECT sal INTO v_sal
+FROM scott.emp
+WHERE empno=7369;
+
+DBMS_OUTPUT.PUT_LINE(v_sal);
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+800
+</pre>
+
+`;
+}
+
+
+function showQ3(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p>Write a PL/SQL block to fetch employee name and job</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_ename SCOTT.EMP.ENAME%TYPE;
+    v_job   SCOTT.EMP.JOB%TYPE;
+BEGIN
+    SELECT ENAME, JOB
+    INTO v_ename, v_job
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_ename);
+    DBMS_OUTPUT.PUT_LINE('Job           : ' || v_job);
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+Employee Name : SMITH
+Job           : CLERK
+</pre>
+
+`;
+}
+
+
+function showQ4(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+<p>Display department number using SELECT INTO</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+    v_deptno SCOTT.EMP.DEPTNO%TYPE;
+BEGIN
+    SELECT DEPTNO
+    INTO v_deptno
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Department Number : ' || v_deptno);
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+Department Number : 20
+</pre>
+
+`;
+}
+
+
+function showQ5(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+<p>Write a PL/SQL block to fetch hiredate of an employee and display it.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+v_date scott.emp.hiredate%TYPE;
+
+BEGIN
+
+SELECT hiredate INTO v_date
+FROM scott.emp
+WHERE empno=7369;
+
+DBMS_OUTPUT.PUT_LINE(v_date);
+
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+
+17-DEC-80
+</pre>
+
+
+`;
+}
+
+
+
+function showQ6(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Write a PL/SQL block to count total number of employees using SELECT INTO</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+    v_total NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO v_total
+    FROM SCOTT.EMP;
+
+    DBMS_OUTPUT.PUT_LINE('Total Number of Employees : ' || v_total);
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Total Number of Employees : 14
+
+</pre>
+
+`;
+}
+
+
+function showQ7(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+<p>
+Write a PL/SQL block to declare a variable using %TYPE based on EMP.SAL and display salary.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+    v_sal SCOTT.EMP.SAL%TYPE;
+BEGIN
+    SELECT SAL
+    INTO v_sal
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Salary : ' || v_sal);
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary : 800
+</pre>
+
+`;
+}
+
+
+function showQ8(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+<p>Write a PL/SQL block to declare variables for employee name and job using %TYPE.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+    v_ename SCOTT.EMP.ENAME%TYPE;
+    v_job   SCOTT.EMP.JOB%TYPE;
+BEGIN
+    SELECT ENAME, JOB
+    INTO v_ename, v_job
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_ename);
+    DBMS_OUTPUT.PUT_LINE('Job           : ' || v_job);
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+    
+Employee Name : SMITH
+Job           : CLERK
+
+</pre>
+
+`;
+}
+
+
+function showQ9(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Write a PL/SQL block to fetch salary using %TYPE variable and display it.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_sal SCOTT.EMP.SAL%TYPE;
+BEGIN
+    SELECT SAL
+    INTO v_sal
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Salary : ' || v_sal);
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+
+Employee Salary : 800
+</pre>
+`;
+}
+
+
+function showQ10(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+<p>Write a PL/SQL block to calculate annual salary of an employee.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+    v_sal SCOTT.EMP.SAL%TYPE;
+    v_annual_sal NUMBER;
+BEGIN
+    SELECT SAL
+    INTO v_sal
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    v_annual_sal := v_sal * 12;
+
+    DBMS_OUTPUT.PUT_LINE('Monthly Salary : ' || v_sal);
+    DBMS_OUTPUT.PUT_LINE('Annual Salary  : ' || v_annual_sal);
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Monthly Salary : 800
+Annual Salary  : 9600
+</pre>
+
+`;
+}
+
+
+function showQ11(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+<p>write a PL/SQL block to update salary using %TYPE variable.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+    v_sal SCOTT_COPY.SAL%TYPE;
+BEGIN
+    v_sal := 3000;
+
+    UPDATE SCOTT_COPY.EMP_COPY
+    SET SAL = v_sal
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Salary Updated Successfully');
+
+    COMMIT;
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Salary Updated Successfully
+</pre>
+
+
+`;
+}
+
+
+function showQ12(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>
+Write a PL/SQL block to declare a variable using %TYPE from DEPT table.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_dname SCOTT.DEPT.DNAME%TYPE;
+BEGIN
+    SELECT DNAME
+    INTO v_dname
+    FROM SCOTT.DEPT
+    WHERE DEPTNO = 10;
+
+    DBMS_OUTPUT.PUT_LINE('Department Name : ' || v_dname);
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Department Name : ACCOUNTING
+</pre>
+
+
+`;
+}
+
+
+function showQ13(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>
+Write a PL/SQL block to declare a record using %ROWTYPE for EMP table</p>
+<div class="sql-box">
+<pre>
+DECLARE
+    v_emp SCOTT.EMP%ROWTYPE;
+BEGIN
+    SELECT *
+    INTO v_emp
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_emp.ENAME);
+    DBMS_OUTPUT.PUT_LINE('Job           : ' || v_emp.JOB);
+    DBMS_OUTPUT.PUT_LINE('Salary        : ' || v_emp.SAL);
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Job           : CLERK
+Salary        : 800
+</pre>
+`;
+}
+
+
+function showQ14(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Write a PL/SQL block to fetch complete employee record using %ROWTYPE and display fields.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+    v_emp SCOTT.EMP%ROWTYPE;
+BEGIN
+    SELECT *
+    INTO v_emp
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Number : ' || v_emp.EMPNO);
+    DBMS_OUTPUT.PUT_LINE('Employee Name   : ' || v_emp.ENAME);
+    DBMS_OUTPUT.PUT_LINE('Job             : ' || v_emp.JOB);
+    DBMS_OUTPUT.PUT_LINE('Manager         : ' || v_emp.MGR);
+    DBMS_OUTPUT.PUT_LINE('Hire Date       : ' || v_emp.HIREDATE);
+    DBMS_OUTPUT.PUT_LINE('Salary          : ' || v_emp.SAL);
+    DBMS_OUTPUT.PUT_LINE('Commission      : ' || v_emp.COMM);
+    DBMS_OUTPUT.PUT_LINE('Department No   : ' || v_emp.DEPTNO);
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Number : 7369
+Employee Name   : SMITH
+Job             : CLERK
+Manager         : 7902
+Hire Date       : 17-DEC-80
+Salary          : 800
+Commission      : 0
+Department No   : 20
+</pre>
+`;
+}
+
+
+function showQ15(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+
+<div class="sql-box">
+<pre>
+DECLARE
+emp_rec emp%ROWTYPE;
+
+BEGIN
+
+SELECT * INTO emp_rec
+FROM emp
+WHERE empno=7369;
+
+DBMS_OUTPUT.PUT_LINE(emp_rec.ename||emp_rec.sal||emp_rec.job);
+
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+    Employee Number : 7369
+Employee Name   : SMITH
+Job             : CLERK
+Manager         : 7902
+Hire Date       : 17-DEC-80
+Salary          : 800
+Commission      : 
+Department No   : 20
+</pre>
+`;
+}
+
+
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>
+Write a PL/SQL block to display employee name, salary, and job using %ROWTYPE.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_emp SCOTT.EMP%ROWTYPE;
+BEGIN
+    SELECT *
+    INTO v_emp
+    FROM SCOTT.EMP
+    WHERE EMPNO = 7369;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_emp.ENAME);
+    DBMS_OUTPUT.PUT_LINE('Salary        : ' || v_emp.SAL);
+    DBMS_OUTPUT.PUT_LINE('Job           : ' || v_emp.JOB);
+END;
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+Employee Name : SMITH
+Salary        : 800
+Job           : CLERK
+</pre>
+`;
+}
+
+
+
+function show18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p>Write a PL/SQL block to fetch employee details based on empno using %ROWTYPE.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+v_emp scott.emp%ROWTYPE;
+
+BEGIN
+
+SELECT *
+INTO v_emp
+FROM scott.emp
+WHERE empno=7369;
+
+DBMS_OUTPUT.PUT_LINE(v_emp.empno);
+DBMS_OUTPUT.PUT_LINE(v_emp.ename);
+DBMS_OUTPUT.PUT_LINE(v_emp.job);
+DBMS_OUTPUT.PUT_LINE(v_emp.sal);
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+7369
+SMITH
+CLERK
+800
+</pre>
+
+`;
+}
+
+function show19(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+<p>Write a PL/SQL block using SELECT, %TYPE, and output statement together.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+v_name scott.emp.ename%TYPE;
+v_sal scott.emp.sal%TYPE;
+
+BEGIN
+
+SELECT ename, sal
+INTO v_name, v_sal
+FROM scott.emp
+WHERE empno=7369;
+
+DBMS_OUTPUT.PUT_LINE(v_name);
+DBMS_OUTPUT.PUT_LINE(v_sal);
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+SMITH
+800
+</pre>
+
+`;
+}
+function show20(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+<p>Write a PL/SQL block to fetch employee details using %ROWTYPE and display all columns.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+v_emp scott.emp%ROWTYPE;
+
+BEGIN
+
+SELECT *
+INTO v_emp
+FROM scott.emp
+WHERE empno=7369;
+
+DBMS_OUTPUT.PUT_LINE(v_emp.empno);
+DBMS_OUTPUT.PUT_LINE(v_emp.ename);
+DBMS_OUTPUT.PUT_LINE(v_emp.job);
+DBMS_OUTPUT.PUT_LINE(v_emp.mgr);
+DBMS_OUTPUT.PUT_LINE(v_emp.sal);
+DBMS_OUTPUT.PUT_LINE(v_emp.deptno);
+
+END;
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+
+</pre>
+
+`;
+}
+
+
+</script>
+
+</body>
+</html>

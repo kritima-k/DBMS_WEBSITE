@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>VIEWS</title>
+<link rel="stylesheet" href="pages.css">
+
+</style>
+
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>VIEWS</h1>
+<h3>35 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+
+for(let i=1;i<=35;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+function showQ1(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 1</h2>
+
+<p>Create view to display  employee name salary deptno </p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW emp_view AS
+SELECT ENAME,SALARY,DEPTNO
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+
+function showQ2(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 2</h2>
+
+<p>Create view to display employee name and department name  by joining emp and dept table</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW emp_dept_view AS
+SELECT E.ENAME,D.DNAME
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ3(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 3</h2>
+
+<p>create a view to display employees working in department 10</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW dept10_view AS
+SELECT *
+FROM employee_data
+WHERE DEPTNO=10;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+function showQ4(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>create a view to display employee name ,job and annual salary (sal*12)</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW annual_sal_view AS
+SELECT ENAME,JOB,
+SALARY*12 ANNUAL_SAL
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+function showQ5(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 5</h2>
+
+<p> create a view to display Dept name and  location from dept table</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW dept_view AS
+SELECT DNAME,LOCATION
+FROM department_data;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+function showQ6(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 6</h2>
+
+<p>create a view to display employee name, department name, and location</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW emp_loc_view AS
+SELECT E.ENAME,D.DNAME,D.LOCATION
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ7(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 7</h2>
+
+<p> create a view to display employees earning more than 3000</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW high_sal_view AS
+SELECT *
+FROM employee_data
+WHERE SALARY>3000;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ8(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 8</h2>
+
+<p> create a view to display department wise  total salary</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW dept_sal_view AS
+SELECT DEPTNO,
+SUM(SALARY) TOTAL_SAL
+FROM employee_data
+GROUP BY DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ9(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 9</h2>
+
+<p>create a view to display only managers </p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW manager_view AS
+SELECT *
+FROM employee_data
+WHERE JOB='MANAGER';
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ10(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 10</h2>
+
+<p> create a view with Column alias for employee name and salary</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW alias_view
+(EMPLOYEE_NAME,SALARY)
+AS
+SELECT ENAME,SALARY
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ11(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 11</h2>
+
+<p> create a View for employee dept 20 with check option</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW dept20_view AS
+SELECT *
+FROM employee_data
+WHERE DEPTNO=20
+WITH CHECK OPTION;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ12(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 12</h2>
+
+<p>insert a new employee into the above view with department 20</p>
+
+<div class="sql-box">
+INSERT INTO dept20_view
+VALUES(2001,'RAHUL','CLERK','AMIT',
+SYSDATE,25000,NULL,20);
+</div>
+
+<h3>Output</h3>
+
+1 Row Inserted
+
+`;
+
+}
+
+function showQ13(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 13</h2>
+
+<p> Try inserting an employee with department 30 into same view (Invalid insert dept 30)</p>
+
+<div class="sql-box">
+INSERT INTO dept20_view
+VALUES(2002,'AMIT','CLERK','RAJ',
+SYSDATE,25000,NULL,30);
+</div>
+
+<h3>Output</h3>
+
+CHECK OPTION violation
+
+`;
+
+}
+
+function showQ14(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 14</h2>
+
+<p>update department number through the view from 20 to 30 . what happens</p>
+
+<div class="sql-box">
+UPDATE dept20_view
+SET DEPTNO=30
+WHERE EMPID=2001;
+</div>
+
+<h3>Output</h3>
+
+CHECK OPTION violation
+
+`;
+
+}
+
+function showQ15(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 15</h2>
+
+<p> Create a view for employees with salary > 200 and enforce condition using with check option </p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW sal_view AS
+SELECT *
+FROM employee_data
+WHERE SALARY>20000
+WITH CHECK OPTION;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ16(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 16</h2>
+
+<p> create Read only view </p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW readonly_view AS
+SELECT *
+FROM employee_data
+WITH READ ONLY;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ17(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 17</h2>
+
+<p> create Read only view to display employee name and department name.</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW readonly_join AS
+SELECT E.ENAME,D.DNAME
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO
+WITH READ ONLY;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ18(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 18</h2>
+
+<p> Try updating the read only view </p>
+
+<div class="sql-box">
+UPDATE readonly_view
+SET SALARY=30000
+WHERE EMPID=101;
+</div>
+
+<h3>Output</h3>
+
+Read Only View Error
+
+`;
+
+}
+
+function showQ19(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 19</h2>
+
+<p> Try inserting into read only view </p>
+
+<div class="sql-box">
+INSERT INTO readonly_view
+VALUES(2005,'POOJA','HR','RAJ',
+SYSDATE,24000,NULL,10);
+</div>
+
+<h3>Output</h3>
+
+Read Only View Error
+
+`;
+
+}
+
+function showQ20(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 20</h2>
+
+<p> Try deleting from read only view </p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW dept10_readonly AS
+SELECT *
+FROM employee_data
+WHERE DEPTNO=10
+WITH READ ONLY;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+}
+function showQ21(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 21</h2>
+
+<p> Create a materialized view to store employee name and salary</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_mv
+AS
+SELECT ENAME,SALARY
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ22(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 22</h2>
+
+<p> Create a materialized view to store employee name and department name using emp and dept tables </p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_dept_mv
+AS
+SELECT E.ENAME,D.DNAME
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ23(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 23</h2>
+<p> create a materialized  view with Refresh complete</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_complete_mv
+REFRESH COMPLETE
+AS
+SELECT *
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ24(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 24</h2>
+
+<p>  create a materialized  view with Refresh fast</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_fast_mv
+REFRESH FAST
+AS
+SELECT *
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ25(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 25</h2>
+
+<p> create a materialized  view with Refresh on commit</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_commit_mv
+REFRESH ON COMMIT
+AS
+SELECT *
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ26(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 26</h2>
+
+<p>Department wise total salary</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW dept_sal_mv
+AS
+SELECT DEPTNO,
+SUM(SALARY) TOTAL_SAL
+FROM employee_data
+GROUP BY DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ27(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 27</h2>
+
+<p>Build immediate</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_immediate_mv
+BUILD IMMEDIATE
+REFRESH COMPLETE
+AS
+SELECT *
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ28(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 28</h2>
+
+<p>Build deferred</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW emp_deferred_mv
+BUILD DEFERRED
+REFRESH COMPLETE
+AS
+SELECT *
+FROM employee_data;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ29(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 29</h2>
+
+<p>Manual refresh</p>
+
+<div class="sql-box">
+EXEC DBMS_MVIEW.REFRESH('EMP_MV');
+</div>
+
+<h3>Output</h3>
+
+Materialized View Refreshed
+
+`;
+
+}
+
+function showQ30(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 30</h2>
+
+<p>Drop materialized view</p>
+
+<div class="sql-box">
+DROP MATERIALIZED VIEW emp_mv;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Dropped
+
+`;
+
+
+
+}
+function showQ31(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 31</h2>
+
+<p>Join view with check option</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW emp_dept_check AS
+SELECT E.ENAME,E.SALARY,D.DNAME
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO
+AND E.SALARY>20000
+WITH CHECK OPTION;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ32(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 32</h2>
+
+<p>Read only join view</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW emp_readonly AS
+SELECT E.ENAME,D.DNAME,E.SALARY
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO
+WITH READ ONLY;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ33(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 33</h2>
+
+<p>Highest salary in each department</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW dept_highest AS
+SELECT DEPTNO,
+MAX(SALARY) MAX_SAL
+FROM employee_data
+GROUP BY DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+function showQ34(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 34</h2>
+
+<p>Materialized complex view</p>
+
+<div class="sql-box">
+CREATE MATERIALIZED VIEW dept_high_mv
+AS
+SELECT DEPTNO,
+MAX(SALARY) MAX_SAL
+FROM employee_data
+GROUP BY DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+Materialized View Created
+
+`;
+
+}
+
+function showQ35(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 35</h2>
+
+<p>Hide salary view</p>
+
+<div class="sql-box">
+CREATE OR REPLACE VIEW emp_secure AS
+SELECT E.ENAME,D.DNAME
+FROM employee_data E, department_data D
+WHERE E.DEPTNO=D.DEPTNO;
+</div>
+
+<h3>Output</h3>
+
+View Created
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>

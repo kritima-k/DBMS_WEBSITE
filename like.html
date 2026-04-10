@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>LIKE Pattern Queries</title>
+<link rel="stylesheet" href="pages.css">
+
+</head>
+
+<body>
+    <a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>Pattern Matching Operator (LIKE)</h1>
+<h3>SCOTT.EMP Queries (60 Questions)</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+for(let i=1;i<=60;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+(row[key] ?? "NULL")+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+
+function showQ1(){
+
+const data=[
+{ENAME:"ADAMS"},
+{ENAME:"ALLEN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+
+<p>Display employees whose name starts with A</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ2(){
+
+const data=[
+{ENAME:"SMITH"},
+{ENAME:"SCOTT"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+
+<p>Display employees whose name starts with S</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'S%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ3(){
+
+const data=[
+{ENAME:"ALLEN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+
+<p>Display employees whose name ends with N</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%N';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ4(){
+
+const data=[
+{ENAME:"MILLER"},
+{ENAME:"TURNER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+
+
+<p>Display employees whose name ends with R</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%R';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ5(){
+
+const data=[
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+
+<p>Display employees whose name contains LL</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '%LL%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ6(){
+
+const data=[
+{ENAME:"WARD"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+
+<p>Display employees whose name contains AR</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%AR%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ7(){
+
+const data=[
+{ENAME:"JONES", JOB:"MANAGER"},
+{ENAME:"BLAKE", JOB:"MANAGER"},
+{ENAME:"CLARK", JOB:"MANAGER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+
+<p>Display employees whose job starts with M</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE 'M%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ8(){
+
+const data=[
+{ENAME:"ALLEN", JOB:"SALESMAN"},
+{ENAME:"WARD", JOB:"SALESMAN"},
+{ENAME:"MARTIN", JOB:"SALESMAN"},
+{ENAME:"TURNER", JOB:"SALESMAN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+
+<p>Display employees whose job ends with AN</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE '%AN';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ9(){
+
+const data=[
+{ENAME:"SMITH", JOB:"CLERK"},
+{ENAME:"ADAMS", JOB:"CLERK"},
+{ENAME:"JAMES", JOB:"CLERK"},
+{ENAME:"MILLER", JOB:"CLERK"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+
+<p>Display employees whose job contains CL</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE '%CL%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ10(){
+
+const data=[
+{DEPTNO:10, DNAME:"ACCOUNTING", LOC:"NEW YORK"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+
+<p>Display departments whose location starts with N</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT *
+FROM SCOTT.DEPT
+WHERE LOC LIKE 'N%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ11(){
+
+const data=[
+{ENAME:"WARD"},
+{ENAME:"KING"},
+{ENAME:"FORD"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+
+<p>Display employees whose name has exactly 4 characters</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '____';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ12(){
+
+const data=[
+{ENAME:"SMITH"},
+{ENAME:"ALLEN"},
+{ENAME:"JONES"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"SCOTT"},
+{ENAME:"ADAMS"},
+{ENAME:"JAMES"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+
+<p>Display employees whose name has exactly 5 characters</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '_____';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ13(){
+
+const data=[
+{ENAME:"JAMES"},
+{ENAME:"MARTIN"},
+{ENAME:"WARD"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+
+<p>Display employees whose name has A as second character</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '_A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ14(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+
+<p>Display employees whose name has L as third character</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '__L%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ15(){
+
+const data=[
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+
+<p>Display employees whose job has exactly 6 characters</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE '______';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ16(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"MARTIN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+
+<p>Display employees whose name ends with N</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%N';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ17(){
+
+const data=[
+{JOB:"MANAGER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+
+<p>Display employees whose job ends with ER</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE '%ER';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ18(){
+
+const data=[
+{ENAME:"ALLEN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+
+<p>Display employees whose name starts with A and ends with N</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'A%N';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ19(){
+
+const data=[
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+
+<p>Display employees whose name has exactly 2 characters before E</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '__E%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ20(){
+
+const data=[
+{ENAME:"ADAMS"},
+{ENAME:"ALLEN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+
+<p>Display employees whose name has exactly 1 character after A</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'A_%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ21(){
+
+const data=[
+{ENAME:"ALLEN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 21</h2>
+
+<p>Display employees whose name starts with A and ends with N</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'A%N';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ22(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"JONES"},
+{ENAME:"BLAKE"},
+{ENAME:"TURNER"},
+{ENAME:"JAMES"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 22</h2>
+
+<p>Display employees whose name contains E anywhere</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%E%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ23(){
+
+const data=[
+{ENAME:"SMITH"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"TURNER"},
+{ENAME:"FORD"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+
+<p>Display employees whose name does not contain A</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME NOT LIKE '%A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ24(){
+
+const data=[
+{ENAME:"ALLEN",JOB:"SALESMAN"},
+{ENAME:"WARD",JOB:"SALESMAN"},
+{ENAME:"MARTIN",JOB:"SALESMAN"},
+{ENAME:"TURNER",JOB:"SALESMAN"},
+{ENAME:"BLAKE",JOB:"MANAGER"},
+{ENAME:"CLARK",JOB:"MANAGER"},
+{ENAME:"JONES",JOB:"MANAGER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+
+<p>Display employees whose job contains MAN</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE '%MAN%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ25(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"FORD"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 25</h2>
+
+<p>Display employees whose job does not start with C</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE JOB NOT LIKE 'C%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ26(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 26</h2>
+
+<p>Display employees whose name contains two L consecutively</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%LL%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ27(){
+
+const data=[
+{ENAME:"JONES"},
+{ENAME:"JAMES"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 27</h2>
+
+<p>Display employees whose name starts with J and has S anywhere</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'J%S%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ28(){
+
+const data=[
+{ENAME:"ALLEN", JOB:"SALESMAN"},
+{ENAME:"WARD", JOB:"SALESMAN"},
+{ENAME:"MARTIN", JOB:"SALESMAN"},
+{ENAME:"TUNNER", JOB:"SALESMAN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 28</h2>
+
+<p>Display employees whose job starts with S and ends with AN</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME,JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE 'S%AN';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ29(){
+
+const data=[
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 29</h2>
+
+<p>Display employees whose name contains A as second last character</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%A_';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ30(){
+
+const data=[
+{ENAME:"JAMES"},
+{ENAME:"BLAKE"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 30</h2>
+
+<p>Display employees whose name contains exactly one character between A and E</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%A_E%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ31(){
+
+const data=[
+{ENAME:"SCOTT",SAL:3000}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 31</h2>
+
+<p>Display employees whose name starts with S and salary > 2000</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, SAL
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'S%' AND SAL > 2000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ32(){
+
+const data=[
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 32</h2>
+
+<p>Display employees whose job ends with MAN and department is 20</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, JOB, DEPTNO
+FROM SCOTT.EMP
+WHERE JOB LIKE '%MAN' AND DEPTNO=20;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ33(){
+
+const data=[
+{ENAME:"BLAKE"},
+{ENAME:"CLERK"},
+{ENAME:"ADAMS"},
+{ENAME:"JAMES"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 33</h2>
+
+<p>Display employees whose name contains A and commission is NULL</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%A%' AND COMM IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ34(){
+
+const data=[
+{ENAME:"SMITH",SAL:800},
+{ENAME:"ADAMS",SAL:1100},
+{ENAME:"JAMES",SAL:950},
+{ENAME:"MILLER",SAL:1300}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 34</h2>
+
+<p>Display employees whose job starts with C and salary < 1500</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, SAL
+FROM SCOTT.EMP
+WHERE JOB LIKE 'C%' AND SAL < 1500;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ35(){
+
+const data=[
+{ENAME:"ADAMS"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 35</h2>
+
+<p>Display employees whose name ends with S and hired after 1981</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%S' 
+AND HIREDATE > '31-DEC-81';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ36(){
+
+const data=[
+{ENAME:"MARTIN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 36</h2>
+
+<p>Display employees whose name starts with M and department not 10</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'M%' AND DEPTNO <> 10;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ37(){
+
+const data=[
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"JONES"},
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 37</h2>
+
+<p>Display employees whose job contains ER and salary between 2000 and 3000</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE JOB LIKE '%ER%' 
+AND SAL BETWEEN 2000 AND 3000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ38(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"},
+{ENAME:"ADAMS"},
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 38</h2>
+
+<p>Display employees whose name starts with A or job starts with S</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'A%' OR JOB LIKE 'S%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ39(){
+
+const data=[
+{ENAME:"SMITH"},
+{ENAME:"MARTIN"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 39</h2>
+
+<p>Display employees whose name contains I and manager not null</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%I%' AND MGR IS NOT NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ40(){
+
+const data=[
+{ENAME:"MARTIN"},
+{ENAME:"ALLEN"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 40</h2>
+
+<p>Display employees whose name ends with N and commission not null</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%N' AND COMM IS NOT NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ41(){
+
+const data=[
+{NAME:"SCOTT"},
+{NAME:"SMITH"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 41</h2>
+
+<p>Display employee name starts with S ordered alphabetically</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME AS NAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'S%'
+ORDER BY ENAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ41(){
+
+const data=[
+{NAME:"SCOTT"},
+{NAME:"SMITH"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 41</h2>
+
+<p>Display employee name starts with S ordered alphabetically</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME AS NAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'S%'
+ORDER BY ENAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ42(){
+
+const data=[
+{ENAME:"JAMES",PAY:950},
+{ENAME:"ADAMS",PAY:1100},
+{ENAME:"WARD",PAY:1250},
+{ENAME:"MARTIN",PAY:1250},
+{ENAME:"ALLEN",PAY:1600},
+{ENAME:"CLARK",PAY:2450},
+{ENAME:"BLAKE",PAY:2850}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 42</h2>
+
+<p> Display employees whose Name contains A ordered by salary</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, SAL AS PAY
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%A%'
+ORDER BY SAL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ43(){
+
+const data=[
+{ENAME:"CLARK"},
+{ENAME:"BLAKE"},
+{ENAME:"JONES"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 43</h2>
+
+<p>display employees whose Job starts with M ordered by job and salary</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE JOB LIKE 'M%'
+ORDER BY JOB,SAL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ44(){
+
+const data=[
+{ENAME:"BLAKE"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 44</h2>
+
+<p>display employees whose Name ends with E ordered by hiredate</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%E'
+ORDER BY HIREDATE;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ45(){
+
+const data=[
+{ENAME:"JONES",ANNUAL:35700},
+{ENAME:"JAMES",ANNUAL:11400}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 45</h2>
+
+<p>display annual salary of the employees whose name start with</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, SAL*12
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'J%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ46(){
+
+const data=[
+{ENAME:"CLARK"},
+{ENAME:"MILLER"},
+{ENAME:"FORD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"},
+{ENAME:"WARD"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 46</h2>
+
+<p>display employees whose name contains  R , order by department number </p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%R%'
+ORDER BY DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ47(){
+
+const data=[
+{EMPLOYEE:"ALLEN"},
+{EMPLOYEE:"WARD"},
+{EMPLOYEE:"MARTIN"},
+{EMPLOYEE:"TURNER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 47</h2>
+
+<p> display employees whose Job ends AN</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE JOB LIKE '%AN';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ48(){
+
+const data=[
+{ENAME:"KING"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 48</h2>
+
+<p>display employees whose Name starts with K , order by desc </p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE 'K%'
+ORDER BY SAL DESC;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ49(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 49</h2>
+
+<p>Name contains L</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%L%'
+ORDER BY ENAME,SAL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ50(){
+
+const data=[
+{ENAME:"SMITH"},
+{ENAME:"ADAMS"},
+{ENAME:"JAMES"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 50</h2>
+
+<p>Job starts C</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE JOB LIKE 'C%'
+ORDER BY JOB;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ51(){
+
+const data=[
+{ENAME:"MILLER"},
+{ENAME:"TURNER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 51</h2>
+
+<p>Name has exactly 6 characters and ends with R</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '_____R';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ52(){
+
+const data=[
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"ADAMS"},
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 52</h2>
+
+<p>A as third character</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '__A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ53(){
+
+const data=[
+{ENAME:"JONES"},
+{ENAME:"ALLEN"},
+{ENAME:"TURNER"},
+{ENAME:"JAMES"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 53</h2>
+
+<p>E second character from end</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%E_';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ54(){
+
+const data=[
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"ADAMS"}
+
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 54</h2>
+
+<p>At least two characters before A</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '__%A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ55(){
+
+const data=[
+{RESULT:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 55</h2>
+
+<p> display employees whose Job contains exactly one A</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME, JOB
+FROM SCOTT.EMP
+WHERE JOB LIKE '%A%'
+AND JOB NOT LIKE '%A%A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ56(){
+
+const data=[
+{ENAME:"SMITH"},
+{ENAME:"WARD"},
+{ENAME:"JONES"},
+{ENAME:"MARTIN"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"TURNER"},
+{ENAME:"JAMES"},
+{ENAME:"FORD"},
+{ENAME:"MILLER"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 56</h2>
+
+<p> display employees whose Name does not start vowel</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME NOT LIKE 'A%'
+AND ENAME NOT LIKE 'E%'
+AND ENAME NOT LIKE 'I%'
+AND ENAME NOT LIKE 'O%'
+AND ENAME NOT LIKE 'U%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ57(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"},
+{ENAME:"SCOTT"},
+{ENAME:"FORD"},
+{ENAME:"KING"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 57</h2>
+
+<p> display employee whose Job  does not contain ER</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE JOB NOT LIKE '%ER%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ58(){
+
+const data=[
+{Result:"No rows selected"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 58</h2>
+
+<p> display employees whose Name start and end same character</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE SUBSTR(ENAME,1,1)=SUBSTR(ENAME,-1);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ59(){
+
+const data=[
+{ENAME:"ALLEN"},
+{ENAME:"BLAKE"},
+{ENAME:"JAMES"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 59</h2>
+
+<p> display employees whose Name contains A and E in any order</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%A%'
+AND ENAME LIKE '%E%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ60(){
+
+const data=[
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"JAMES"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 60</h2>
+
+<p>display employees whose name contain A but not as first character </p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE ENAME LIKE '%A%'
+AND ENAME NOT LIKE 'A%';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+</script>
+
+</body>
+
+</html>

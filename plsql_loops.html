@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PL/SQL LOOPS</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>PLSQL: LOOPS (LOOP, WHILE, FOR, EXIT, CONTINUE)</h1>
+<h3>32 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ15()">Q15</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="showQ17()">Q17</button>
+<button onclick="showQ18()">Q18</button>
+<button onclick="showQ19()">Q19</button>
+<button onclick="showQ20()">Q20</button>
+<button onclick="showQ21()">Q21</button>
+<button onclick="showQ22()">Q22</button>
+<button onclick="showQ27()">Q27</button>
+<button onclick="showQ28()">Q28</button>
+<button onclick="showQ29()">Q29</button>
+<button onclick="showQ30()">Q30</button>
+<button onclick="showQ31()">Q31</button>
+
+</div>
+
+<div class="content" id="output">
+<h2>Select a Question</h2>
+</div>
+
+</div>
+<script>
+
+function showQ1(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Print numbers from 1 to 5 using SIMPLE LOOP</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=1;
+BEGIN
+LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+i:=i+1;
+EXIT WHEN i>5;
+END LOOP;
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+</pre>
+
+`;
+}
+
+function showQ2(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p>Display numbers 10 to 1</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=10;
+BEGIN
+LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+i:=i-1;
+EXIT WHEN i=0;
+END LOOP;
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+</pre>
+
+`;
+}
+
+function showQ3(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p>Find the sum of numbers from 1 to 10 using SIMPLE LOOP</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=1;
+sum NUMBER:=0;
+BEGIN
+LOOP
+sum:=sum+i;
+i:=i+1;
+EXIT WHEN i>10;
+END LOOP;
+DBMS_OUTPUT.PUT_LINE('Sum='||sum);
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Sum = 55
+</pre>
+
+`;
+}
+
+function showQ4(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+<p>Display multiplication table of 5 using SIMPLE LOOP</p>
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=1;
+n NUMBER:=5;
+BEGIN
+LOOP
+DBMS_OUTPUT.PUT_LINE(n||' x '||i||'='||n*i);
+i:=i+1;
+EXIT WHEN i>10;
+END LOOP;
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50
+
+</pre>
+
+`;
+}
+
+function showQ5(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+<p>Print even numbers between 1 and 20 using SIMPLE LOOP</p>
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=2;
+BEGIN
+LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+i:=i+2;
+EXIT WHEN i>20;
+END LOOP;
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+</pre>
+
+`;
+}
+
+function showQ6(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Print numbers from 10 to 50 in steps of 10 using SIMPLE LOOP</p>
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=10;
+BEGIN
+LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+EXIT WHEN i>50;
+i:=i+10;
+END LOOP;
+END;
+
+</pre>
+</div>
+<h3>Output</h3>
+<pre>
+
+10
+20
+30
+40
+50
+60
+</pre>
+`;
+}
+
+function showQ7(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+<p>Print numbers from 1 to 10 using WHILE LOOP</p>
+<div class="sql-box">
+<pre>
+DECLARE
+i NUMBER:=1;
+BEGIN
+WHILE i<=10 LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+i:=i+1;
+END LOOP;
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre>
+
+`;
+}
+
+function showQ8(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+<p>Find the factorial of a number using WHILE LOOP</p>
+<div class="sql-box">
+<pre>
+DECLARE
+n NUMBER:=5;
+fact NUMBER:=1;
+BEGIN
+WHILE n>0 LOOP
+fact:=fact*n;
+n:=n-1;
+END LOOP;
+DBMS_OUTPUT.PUT_LINE('Factorial='||fact);
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Factorial = 120
+</pre>
+
+`;
+}
+
+function showQ9(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Write a PL/SQL block to display sum of digits of a number using WHILE LOOP.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+num NUMBER:=123;
+sum NUMBER:=0;
+BEGIN
+WHILE num>0 LOOP
+sum:=sum+MOD(num,10);
+num:=TRUNC(num/10);
+END LOOP;
+DBMS_OUTPUT.PUT_LINE(sum);
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+6
+</pre>
+
+`;
+}
+
+function showQ10(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+<p>Write a PL/SQL block to reverse a number using WHILE LOOP.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+num NUMBER:=123;
+rev NUMBER:=0;
+BEGIN
+WHILE num>0 LOOP
+rev:=rev*10+MOD(num,10);
+num:=TRUNC(num/10);
+END LOOP;
+DBMS_OUTPUT.PUT_LINE(rev);
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+321
+</pre>
+
+`;
+}
+
+function showQ11(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+<p> Write a PL/SQL block to check whether a number is palindrome using WHILE LOOP.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+num NUMBER:=121;
+rev NUMBER:=0;
+temp NUMBER;
+
+BEGIN
+temp:=num;
+
+WHILE num>0 LOOP
+rev:=rev*10+MOD(num,10);
+num:=TRUNC(num/10);
+END LOOP;
+
+IF temp=rev THEN
+DBMS_OUTPUT.PUT_LINE('Palindrome');
+ELSE
+DBMS_OUTPUT.PUT_LINE('Not Palindrome');
+END IF;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Palindrome
+</pre>
+
+`;
+}
+
+
+function showQ12(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>Fibonacci Series using WHILE LOOP</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+a NUMBER:=0;
+b NUMBER:=1;
+c NUMBER;
+i NUMBER:=1;
+
+BEGIN
+WHILE i<=10 LOOP
+DBMS_OUTPUT.PUT_LINE(a);
+c:=a+b;
+a:=b;
+b:=c;
+i:=i+1;
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+</pre>
+
+`;
+}
+
+
+function showQ13(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>Write a PL/SQL block to print numbers from 1 to 10 using FOR LOOP.</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..10 LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre>
+
+`;
+}
+
+
+function showQ14(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Reverse order using FOR LOOP</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN REVERSE 1..10 LOOP
+DBMS_OUTPUT.PUT_LINE(i);
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+</pre>
+
+`;
+}
+
+
+function showQ15(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+<p>Write a PL/SQL block to calculate sum of first 10 natural numbers using FOR LOOP.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+sum NUMBER:=0;
+
+BEGIN
+
+FOR i IN 1..10 LOOP
+sum:=sum+i;
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE(sum);
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+55
+</pre>
+
+`;
+}
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>Write a PL/SQL block to display multiplication table of 5 using FOR LOOP</p>
+
+<div class="sql-box">
+<pre>
+
+BEGIN
+
+FOR i IN 1..10 LOOP
+DBMS_OUTPUT.PUT_LINE('5 x '||i||' = '||5*i);
+END LOOP;
+
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50
+</pre>
+
+`;
+}
+
+
+function showQ17(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+<p>Write a PL/SQL block to print squares of numbers from 1 to 10.</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..10 LOOP
+DBMS_OUTPUT.PUT_LINE(i*i);
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+4
+9
+16
+25
+36
+49
+64
+81
+100
+</pre>
+
+`;
+}
+
+
+function showQ18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p>Write a PL/SQL block to display all odd numbers between 1 and 50.</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..50 LOOP
+IF MOD(i,2)!=0 THEN
+DBMS_OUTPUT.PUT_LINE(i);
+END IF;
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+23
+25
+27
+29
+31
+33
+35
+37
+39
+41
+43
+45
+47
+49
+</pre>
+
+`;
+}
+
+
+function showQ19(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+<p>
+Write a PL/SQL block to print a pattern using nested loops:</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..4 LOOP
+FOR j IN 1..i LOOP
+DBMS_OUTPUT.PUT('*');
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('');
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+*
+**
+***
+****
+</pre>
+
+`;
+}
+
+
+function showQ20(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+<p>Multiplication tables 1-5</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..5 LOOP
+
+FOR j IN 1..10 LOOP
+
+DBMS_OUTPUT.PUT_LINE(i||' x '||j||'='||i*j);
+
+END LOOP;
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1 x 1=1
+1 x 2=2
+1 x 3=3
+1 x 4=4
+1 x 5=5
+1 x 6=6
+1 x 7=7
+1 x 8=8
+1 x 9=9
+1 x 10=10
+
+2 x 1=2
+2 x 2=4
+2 x 3=6
+2 x 4=8
+2 x 5=10
+2 x 6=12
+2 x 7=14
+2 x 8=16
+2 x 9=18
+2 x 10=20
+
+3 x 1=3
+3 x 2=6
+3 x 3=9
+3 x 4=12
+3 x 5=15
+3 x 6=18
+3 x 7=21
+3 x 8=24
+3 x 9=27
+3 x 10=30
+4 x 1=4
+4 x 2=8
+4 x 3=12
+4 x 4=16
+4 x 5=20
+4 x 6=24
+4 x 7=28
+4 x 8=32
+4 x 9=36
+4 x 10=40
+
+5 x 1=5
+5 x 2=10
+5 x 3=15
+5 x 4=20
+5 x 5=25
+5 x 6=30
+5 x 7=35
+5 x 8=40
+5 x 9=45
+5 x 10=50
+</pre>
+`;
+}
+function showQ21(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 21</h2>
+<p>Display number pattern using nested loop</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..4 LOOP
+FOR j IN 1..i LOOP
+DBMS_OUTPUT.PUT(j);
+END LOOP;
+DBMS_OUTPUT.PUT_LINE('');
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+12
+123
+1234
+</pre>
+
+`;
+}
+
+
+function showQ22(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 22</h2>
+<p>Skip multiples of 4</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..20 LOOP
+IF MOD(i,4)=0 THEN
+CONTINUE;
+END IF;
+
+DBMS_OUTPUT.PUT_LINE(i);
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1 2 3 5 6 7 9 10 11 13 14 15 17 18 19
+</pre>
+
+`;
+}
+
+
+
+function showQ23(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+<p>Write a PL/SQL block to stop printing numbers once the sum exceeds 100.</p>
+
+<div class="sql-box">
+<pre>
+DECLARE
+sum NUMBER:=0;
+
+BEGIN
+
+FOR i IN 1..50 LOOP
+sum:=sum+i;
+
+EXIT WHEN sum>100;
+
+DBMS_OUTPUT.PUT_LINE(sum);
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+1
+3
+6
+10
+15
+21
+28
+36
+45
+55
+66
+78
+91
+</pre>
+
+`;
+}
+
+
+
+function showQ24(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+<p>Exit when divisible by 7</p>
+
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR i IN 1..20 LOOP
+
+DBMS_OUTPUT.PUT_LINE(i);
+
+EXIT WHEN MOD(i,7)=0;
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+6
+7
+</pre>
+
+`;
+}
+
+
+
+
+
+function showQ27(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 27</h2>
+<p>Write a PL/SQL block to display employees whose salary is greater than 3000 using loop.</p>
+<div class="sql-box">
+<pre>
+BEGIN
+
+FOR rec IN (SELECT * FROM emp)
+LOOP
+
+IF rec.sal > 3000 THEN
+DBMS_OUTPUT.PUT_LINE(rec.ename||' '||rec.sal);
+END IF;
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+KING 5000
+</pre>
+
+`;
+}
+
+
+
+function showQ28(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 28</h2>
+<p>Write a PL/SQL block to count total number of employees using loop.</p>
+<div class="sql-box">
+<pre>
+DECLARE
+count_emp NUMBER:=0;
+
+BEGIN
+
+FOR rec IN (SELECT * FROM emp)
+LOOP
+count_emp:=count_emp+1;
+END LOOP;
+
+DBMS_OUTPUT.PUT_LINE('Total Employees='||count_emp);
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Total Employees = 14
+</pre>
+
+`;
+}
+
+
+
+
+function showQ30(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 30</h2>
+<p></p>
+<div class="sql-box">
+<pre>
+DECLARE
+flag NUMBER;
+
+BEGIN
+
+FOR i IN 2..50 LOOP
+
+flag:=0;
+
+FOR j IN 2..i-1 LOOP
+IF MOD(i,j)=0 THEN
+flag:=1;
+END IF;
+END LOOP;
+
+IF flag=0 THEN
+DBMS_OUTPUT.PUT_LINE(i);
+END IF;
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+31
+37
+41
+43
+47
+</pre>
+
+`;
+}
+
+
+
+function showQ31(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 31</h2>
+<p>
+Write a PL/SQL block to simulate ATM withdrawal attempts (3 attempts using loop).</p>
+<div class="sql-box">
+<pre>
+DECLARE
+attempt NUMBER:=1;
+
+BEGIN
+
+WHILE attempt<=3 LOOP
+
+DBMS_OUTPUT.PUT_LINE('Attempt '||attempt);
+
+attempt:=attempt+1;
+
+END LOOP;
+
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Attempt 1
+Attempt 2
+Attempt 3
+</pre>
+
+`;
+}
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

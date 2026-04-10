@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>DCL & TCL</title>
+
+<link rel="stylesheet" href="pages.css">
+
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>DCL & TCL</h1>
+<h3>35 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+
+for(let i=1;i<=35;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function showQ1(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 1</h2>
+
+<p>Grant SELECT privilege on EMP table to a user named USER1.</p>
+
+<div class="sql-box">
+GRANT SELECT 
+ON scott_copy 
+TO USER1;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ2(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 2</h2>
+
+<p>Grant SELECT and INSERT privileges to USER2</p>
+
+<div class="sql-box">
+GRANT SELECT, INSERT
+ON scott_copy
+TO USER2;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ3(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 3</h2>
+
+<p>Grant all privileges on DEPT table to USER3.</p>
+
+<div class="sql-box">
+GRANT ALL
+ON dept_copy
+TO USER3;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ4(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>Grant SELECT with GRANT OPTION</p>
+
+<div class="sql-box">
+GRANT SELECT
+ON scott_copy
+TO USER4
+WITH GRANT OPTION;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ5(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 5</h2>
+
+<p>
+
+Grant UPDATE privilege only on SAL column of EMP table to USER5.</p>
+
+<div class="sql-box">
+GRANT UPDATE (SAL)
+ON scott_copy
+TO USER5;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ6(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 6</h2>
+
+<p>Grant DELETE privilege</p>
+
+<div class="sql-box">
+GRANT DELETE
+ON scott_copy
+TO USER6;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ7(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 7</h2>
+
+<p>Grant SELECT on EMP and DEPT</p>
+
+<div class="sql-box">
+GRANT SELECT ON scott_copy TO USER7;
+
+GRANT SELECT ON dept_copy TO USER7;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ8(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 8</h2>
+
+<p>Grant privilege to PUBLIC</p>
+
+<div class="sql-box">
+GRANT SELECT
+ON scott_copy
+TO PUBLIC;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ9(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 9</h2>
+
+<p>Grant INSERT with GRANT OPTION</p>
+
+<div class="sql-box">
+GRANT INSERT
+ON scott_copy
+TO USER8
+WITH GRANT OPTION;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+function showQ10(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 10</h2>
+
+<p>Grant UPDATE and DELETE</p>
+
+<div class="sql-box">
+GRANT UPDATE, DELETE
+ON scott_copy
+TO USER9;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+function showQ11(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 11</h2>
+
+<p>Revoke SELECT privilege from USER1</p>
+
+<div class="sql-box">
+REVOKE SELECT
+ON scott_copy
+FROM USER1;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ12(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 12</h2>
+
+<p>Revoke INSERT and UPDATE privileges</p>
+
+<div class="sql-box">
+REVOKE INSERT, UPDATE
+ON scott_copy
+FROM USER2;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ13(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 13</h2>
+
+<p>Revoke ALL privileges</p>
+
+<div class="sql-box">
+REVOKE ALL
+ON dept_copy
+FROM USER3;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ14(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 14</h2>
+
+<p>Revoke GRANT OPTION</p>
+
+<div class="sql-box">
+REVOKE GRANT OPTION FOR SELECT
+ON scott_copy
+FROM USER4;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ15(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 15</h2>
+
+<p>Revoke UPDATE on SAL column</p>
+
+<div class="sql-box">
+REVOKE UPDATE (SAL)
+ON scott_copy
+FROM USER5;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ16(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 16</h2>
+
+<p>Revoke DELETE privilege</p>
+
+<div class="sql-box">
+REVOKE DELETE
+ON scott_copy
+FROM USER6;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ17(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 17</h2>
+
+<p>Revoke PUBLIC privilege</p>
+
+<div class="sql-box">
+REVOKE SELECT
+ON scott_copy
+FROM PUBLIC;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ18(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 18</h2>
+
+<p>Revoke all privileges from USER9</p>
+
+<div class="sql-box">
+REVOKE ALL
+ON scott_copy
+FROM USER9;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+function showQ19(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 19</h2>
+
+<p>Insert employee and commit</p>
+
+<div class="sql-box">
+INSERT INTO scott_copy
+VALUES(9999,'RAHUL','CLERK',7902,
+SYSDATE,2000,NULL,10);
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+function showQ20(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 20</h2>
+
+<p>Update salary and commit</p>
+
+<div class="sql-box">
+UPDATE scott_copy
+SET SAL = 2500
+WHERE DEPTNO=10;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+function showQ21(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 21</h2>
+
+<p>Delete employees and commit</p>
+
+<div class="sql-box">
+DELETE FROM scott_copy
+WHERE SAL < 1000;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+function showQ22(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 22</h2>
+
+<p>Insert multiple records and commit</p>
+
+<div class="sql-box">
+INSERT INTO dept_copy VALUES(50,'HR','DELHI');
+INSERT INTO dept_copy VALUES(60,'IT','MUMBAI');
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+function showQ23(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 23</h2>
+
+<p>Update department location and commit</p>
+
+<div class="sql-box">
+UPDATE dept_copy
+SET LOC='PUNE'
+WHERE DEPTNO=10;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+function showQ24(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 24</h2>
+
+<p>Insert then rollback</p>
+
+<div class="sql-box">
+INSERT INTO scott_copy
+VALUES(9998,'AMIT','CLERK',7902,
+SYSDATE,1500,NULL,20);
+
+ROLLBACK;
+</div>
+
+<h3>Output</h3>
+
+Rollback Complete
+
+`;
+
+}
+
+function showQ25(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 25</h2>
+
+<p>Update and rollback</p>
+
+<div class="sql-box">
+UPDATE scott_copy
+SET SAL=3000
+WHERE DEPTNO=20;
+
+ROLLBACK;
+</div>
+
+<h3>Output</h3>
+
+Rollback Complete
+
+`;
+
+}
+
+function showQ26(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 26</h2>
+
+<p>Delete and rollback</p>
+
+<div class="sql-box">
+DELETE FROM scott_copy
+WHERE DEPTNO=30;
+
+ROLLBACK;
+</div>
+
+<h3>Output</h3>
+
+Rollback Complete
+
+`;
+
+}
+
+function showQ27(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 27</h2>
+
+<p>Perform multiple operations (INSERT, UPDATE, DELETE) and rollback all changes.</p>
+
+<div class="sql-box">
+    <pre>
+INSERT INTO scott_copy VALUES(9997,'RAJ','CLERK',7902,SYSDATE,1200,NULL,10);
+
+UPDATE scott_copy
+SET SAL=4000
+WHERE ENAME='RAJ';
+
+DELETE FROM scott_copy
+WHERE ENAME='RAJ';
+
+ROLLBACK;
+</pre>
+</div>
+
+<h3>Output</h3>
+
+Rollback Complete
+
+`;
+
+}
+
+function showQ28(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 28</h2>
+
+<p>Update and rollback before commit</p>
+
+<div class="sql-box">
+UPDATE dept_copy
+SET LOC='CHANDIGARH'
+WHERE DEPTNO=20;
+
+ROLLBACK;
+</div>
+
+<h3>Output</h3>
+
+Rollback Complete
+
+`;
+
+}
+
+function showQ29(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 29</h2>
+
+<p>Insert update commit after verification</p>
+
+<div class="sql-box">
+INSERT INTO scott_copy VALUES(9996,'ANIL','CLERK',7902,SYSDATE,2000,NULL,30);
+
+UPDATE scott_copy
+SET SAL=2500
+WHERE ENAME='ANIL';
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+function showQ30(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 30</h2>
+
+<p>Savepoint example</p>
+
+<div class="sql-box">
+INSERT INTO scott_copy VALUES(9995,'ROHAN','CLERK',7902,SYSDATE,1500,NULL,10);
+
+SAVEPOINT A;
+
+UPDATE scott_copy
+SET SAL=2000
+WHERE ENAME='ROHAN';
+
+ROLLBACK TO A;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+function showQ31(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 31</h2>
+
+<p>Create a transaction where some operations are committed and others are rolled back.k</p>
+
+<div class="sql-box">
+INSERT INTO scott_copy 
+VALUES(9994,'KARAN','CLERK',7902,SYSDATE,1800,NULL,10);
+
+SAVEPOINT A;
+
+UPDATE scott_copy
+SET SAL=2500
+WHERE ENAME='KARAN';
+
+ROLLBACK TO A;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+
+function showQ32(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 32</h2>
+
+<p>Demonstrate use of SAVEPOINT in EMP table operations.</p>
+
+<div class="sql-box">
+INSERT INTO scott_copy 
+VALUES(9993,'VIKAS','CLERK',7902,SYSDATE,1700,NULL,20);
+
+SAVEPOINT B;
+
+UPDATE scott_copy
+SET SAL=2200
+WHERE ENAME='VIKAS';
+
+ROLLBACK TO B;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Commit Complete
+
+`;
+
+}
+
+
+function showQ33(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 33</h2>
+
+<p>Perform update on EMP table and rollback to a specific SAVEPOINT.</p>
+
+<div class="sql-box">
+SAVEPOINT X;
+
+UPDATE scott_copy
+SET SAL=3500
+WHERE DEPTNO=10;
+
+ROLLBACK TO X;
+</div>
+
+<h3>Output</h3>
+
+Rollback Complete
+
+`;
+
+}
+
+
+function showQ34(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 34</h2>
+
+<p>
+Grant privileges to a user, perform DML operations, and commit changes </p>
+
+<div class="sql-box">
+GRANT SELECT
+ON scott_copy
+TO USER10;
+
+COMMIT;
+</div>
+
+<h3>Output</h3>
+
+Grant Succeeded
+
+`;
+
+}
+
+
+function showQ35(){
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 35</h2>
+
+<p>Revoke privileges and verify access restrictions using EMP table.</p>
+
+<div class="sql-box">
+REVOKE SELECT
+ON scott_copy
+FROM USER10;
+</div>
+
+<h3>Output</h3>
+
+Revoke Succeeded
+
+`;
+
+}
+
+</script>
+
+</body>
+
+</html>

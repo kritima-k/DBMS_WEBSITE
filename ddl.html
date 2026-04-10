@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>DDL Queries</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+<div class="header">
+<h1>DDL Queries (50 Questions)</h1>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+for(let i=1;i<=50;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+
+/* Question List */
+
+const questions=[
+
+"Create table STUDENT",
+"Create table EMPLOYEE",
+"Create table DEPARTMENT",
+"Create table BOOK",
+"Create table COURSE",
+"Create table PROJECT",
+"Create table CUSTOMER",
+"Create table SALES",
+"Create table EMP_COPY",
+"Create table EMP_BACKUP",
+
+"Add column EMAIL",
+"Add column PHONE",
+"Modify column SNAME",
+"Modify SALARY",
+"Add CITY PINCODE",
+"Rename SNAME",
+"Drop AGE",
+"Set NOT NULL",
+"Increase TITLE",
+"Add MANAGER_ID",
+
+"Drop STUDENT",
+"Drop CUSTOMER",
+"Drop PROJECT",
+"Remove SALES",
+"Drop COURSE",
+
+"Rename STUDENT",
+"Rename EMPLOYEE",
+"Rename CUSTOMER",
+"Rename BOOK",
+"Rename PROJECT",
+
+"Remove STUDENT records",
+"TRUNCATE EMPLOYEE",
+"Empty CUSTOMER",
+"Remove SALES data",
+"Clear PROJECT",
+
+"Create TRAINING",
+"Add TRAINER_NAME",
+"Modify TNAME",
+"Rename TRAINING",
+"Truncate TRAINING",
+
+"Drop TRAINING",
+"Create EMP_PROJECT",
+"Create PRODUCT",
+"Create ORDERS",
+"Create EMP_TEMP",
+
+"Create STUDENT_RECORD",
+"Create EMP_ARCHIVE",
+"Create DEPT_BACKUP",
+"Create SALES_DATA",
+"Create LOG_TABLE"
+
+];
+
+
+/* Question 1 Complete */
+
+function showQ1(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+
+<p>Create table STUDENT with SID, SNAME, AGE, COURSE</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE STUDENT
+(
+SID NUMBER,
+SNAME VARCHAR2(30),
+AGE NUMBER,
+COURSE VARCHAR2(20)
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+function showQ2(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+
+<p>Create table EMPLOYEE with columns: 
+EID NUMBER, 
+ENAME VARCHAR2(40), 
+SALARY NUMBER(8,2), 
+DEPTNO NUMBER
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE EMPLOYEE
+(
+EID NUMBER,
+ENAME VARCHAR2(40),
+SALARY NUMBER(8,2),
+DEPTNO NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+
+${createTable(data)}
+
+`;
+
+}
+function showQ3(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+
+<p>Create table DEPARTMENT with columns:
+DEPTNO NUMBER,
+DNAME VARCHAR2(30),
+LOCATION VARCHAR2(30)
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE DEPARTMENT
+(
+DEPTNO NUMBER,
+DNAME VARCHAR2(30),
+LOCATION VARCHAR2(30)
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ4(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+
+<p>Create table BOOK with columns:
+BOOK_ID NUMBER,
+TITLE VARCHAR2(50),
+AUTHOR VARCHAR2(40),
+PRICE NUMBER
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE BOOK
+(
+BOOK_ID NUMBER,
+TITLE VARCHAR2(50),
+AUTHOR VARCHAR2(40),
+PRICE NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ5(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+
+<p>Create table COURSE with columns:
+CID NUMBER,
+CNAME VARCHAR2(40),
+DURATION NUMBER
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE COURSE
+(
+CID NUMBER,
+CNAME VARCHAR2(40),
+DURATION NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ6(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+
+<p>Create table PROJECT with columns:
+PID NUMBER,
+PNAME VARCHAR2(50),
+START_DATE DATE,
+END_DATE DATE
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE PROJECT
+(
+PID NUMBER,
+PNAME VARCHAR2(50),
+START_DATE DATE,
+END_DATE DATE
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ7(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+
+<p>Create table CUSTOMER with columns:
+CID NUMBER,
+CNAME VARCHAR2(40),
+CITY VARCHAR2(30),
+PHONE NUMBER
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE CUSTOMER
+(
+CID NUMBER,
+CNAME VARCHAR2(40),
+CITY VARCHAR2(30),
+PHONE NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ8(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+
+<p>Create table SALES with columns:
+SALE_ID NUMBER,
+PRODUCT_NAME VARCHAR2(50),
+QUANTITY NUMBER,
+PRICE NUMBER
+</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE SALES
+(
+SALE_ID NUMBER,
+PRODUCT_NAME VARCHAR2(50),
+QUANTITY NUMBER,
+PRICE NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ9(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+
+<p>Create a table EMP_COPY from the existing EMP table (structure only)</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE EMP_COPY
+AS
+SELECT * FROM EMP
+WHERE 1=0;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ10(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+
+<p>Create a table EMP_BACKUP from EMP including data</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE EMP_BACKUP
+AS
+SELECT * FROM EMP;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ11(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+
+<p>Add a column EMAIL VARCHAR2(50) to the STUDENT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE STUDENT
+ADD EMAIL VARCHAR2(50);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ12(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+
+<p>Add a column PHONE NUMBER to the EMPLOYEE table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE EMPLOYEE
+ADD PHONE NUMBER;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ13(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+
+<p>Modify the column SNAME in STUDENT table to VARCHAR2(50)</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE STUDENT
+MODIFY SNAME VARCHAR2(50);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ14(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+
+<p>Modify the column SALARY in EMPLOYEE table to NUMBER(10,2)</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE EMPLOYEE
+MODIFY SALARY NUMBER(10,2);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ15(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+
+<p>Add two columns CITY VARCHAR2(30) and PINCODE NUMBER to CUSTOMER table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE CUSTOMER
+ADD (
+CITY VARCHAR2(30),
+PINCODE NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ16(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+
+<p>Rename the column SNAME to STUDENT_NAME in STUDENT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE STUDENT
+RENAME COLUMN SNAME TO STUDENT_NAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ17(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+
+<p>Drop the column AGE from STUDENT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE STUDENT
+DROP COLUMN AGE;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ18(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+
+<p>Set the column SALARY in EMPLOYEE table to NOT NULL</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE EMPLOYEE
+MODIFY SALARY NUMBER(10,2) NOT NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ19(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+
+<p>Increase the size of column TITLE in BOOK table to VARCHAR2(100)</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE BOOK
+MODIFY TITLE VARCHAR2(100);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ20(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+
+<p>Add a column MANAGER_ID NUMBER to EMPLOYEE table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE EMPLOYEE
+ADD MANAGER_ID NUMBER;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ21(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 21</h2>
+
+<p>Drop the table STUDENT</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE STUDENT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ22(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 22</h2>
+
+<p>Drop the table CUSTOMER from the database</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE CUSTOMER;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ23(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+
+<p>Drop the table PROJECT permanently</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE PROJECT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ23(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+
+<p>Drop the table PROJECT permanently</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE PROJECT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ24(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+
+<p>Remove the table SALES</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE SALES;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ25(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 25</h2>
+
+<p>Drop the table COURSE</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE COURSE;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ26(){
+
+const data=[
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 26</h2>
+
+<p>Rename the table STUDENT to STUDENTS</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+RENAME STUDENT TO STUDENTS;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ27(){
+
+const data=[
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 27</h2>
+
+<p>Rename the table EMPLOYEE to EMP_MASTER</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+RENAME EMPLOYEE TO EMP_MASTER;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ28(){
+
+const data=[
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 28</h2>
+
+<p>Rename the table CUSTOMER to CLIENT</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+RENAME CUSTOMER TO CLIENT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ29(){
+
+const data=[
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 29</h2>
+
+<p>Rename the table BOOK to BOOK_DETAILS</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+RENAME BOOK TO BOOK_DETAILS;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ30(){
+
+const data=[
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 30</h2>
+
+<p>Rename the table PROJECT to PROJECT_INFO</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+RENAME PROJECT TO PROJECT_INFO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ31(){
+
+const data=[
+{Result:"Table truncated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 31</h2>
+
+<p>Remove all records from the STUDENT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+TRUNCATE TABLE STUDENT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ32(){
+
+const data=[
+{Result:"Table truncated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 32</h2>
+
+<p>Delete all rows from EMPLOYEE table using TRUNCATE</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+TRUNCATE TABLE EMPLOYEE;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ33(){
+
+const data=[
+{Result:"Table truncated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 33</h2>
+
+<p>Empty the CUSTOMER table quickly</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+TRUNCATE TABLE CUSTOMER;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ34(){
+
+const data=[
+{Result:"Table truncated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 34</h2>
+
+<p>Remove all data from SALES table but keep structure</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+TRUNCATE TABLE SALES;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ35(){
+
+const data=[
+{Result:"Table truncated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 35</h2>
+
+<p>Clear the PROJECT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+TRUNCATE TABLE PROJECT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ36(){
+
+const data=[
+{Result:"Table created successfully"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 36</h2>
+
+<p>Create a table TRAINING with columns TID, TNAME, DURATION</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE TRAINING
+(
+TID NUMBER,
+TNAME VARCHAR2(40),
+DURATION NUMBER
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ37(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 37</h2>
+
+<p>Add column TRAINER_NAME VARCHAR2(40) to TRAINING table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE TRAINING
+ADD TRAINER_NAME VARCHAR2(40);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ38(){
+
+const data=[
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 38</h2>
+
+<p>Modify TNAME column size to VARCHAR2(60)</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+ALTER TABLE TRAINING
+MODIFY TNAME VARCHAR2(60);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ39(){
+
+const data=[
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 39</h2>
+
+<p>Rename the TRAINING table to TRAINING_PROGRAM</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+RENAME TRAINING TO TRAINING_PROGRAM;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ40(){
+
+const data=[
+{Result:"Table truncated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 40</h2>
+
+<p>Truncate the TRAINING_PROGRAM table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+TRUNCATE TABLE TRAINING_PROGRAM;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ41(){
+
+const data=[
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 41</h2>
+
+<p>Drop the TRAINING_PROGRAM table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DROP TABLE TRAINING_PROGRAM;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ42(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 42</h2>
+
+<p>Create EMP_PROJECT table and modify ROLE and add STATUS column</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE EMP_PROJECT
+(
+EMP_ID NUMBER,
+PROJECT_ID NUMBER,
+START_DATE DATE,
+END_DATE DATE,
+ROLE VARCHAR2(30)
+);
+
+ALTER TABLE EMP_PROJECT
+MODIFY ROLE VARCHAR2(50);
+
+ALTER TABLE EMP_PROJECT
+ADD STATUS VARCHAR2(20);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ43(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 43</h2>
+
+<p>Create PRODUCT table, rename column and modify datatype</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE PRODUCT
+(
+PID NUMBER,
+PNAME VARCHAR2(50),
+PRICE NUMBER,
+CATEGORY VARCHAR2(30)
+);
+
+ALTER TABLE PRODUCT
+RENAME COLUMN PNAME TO PRODUCT_NAME;
+
+ALTER TABLE PRODUCT
+MODIFY PRICE NUMBER(10,2);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ44(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table altered"},
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 44</h2>
+
+<p>Create ORDERS table and perform add, drop and modify operations</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE ORDERS
+(
+ORDER_ID NUMBER,
+CUSTOMER_ID NUMBER,
+ORDER_DATE DATE,
+TOTAL_AMOUNT NUMBER
+);
+
+ALTER TABLE ORDERS
+ADD STATUS VARCHAR2(20);
+
+ALTER TABLE ORDERS
+DROP COLUMN TOTAL_AMOUNT;
+
+ALTER TABLE ORDERS
+ADD TOTAL_AMOUNT NUMBER(10,2);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ45(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table renamed"},
+{Result:"Table truncated"},
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 45</h2>
+
+<p>Create EMP_TEMP table and perform operations</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE EMP_TEMP
+AS SELECT * FROM EMP
+WHERE SAL > 2000;
+
+RENAME EMP_TEMP TO EMP_HIGH_SALARY;
+
+TRUNCATE TABLE EMP_HIGH_SALARY;
+
+DROP TABLE EMP_HIGH_SALARY;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ46(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table altered"},
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 46</h2>
+
+<p>Create STUDENT_RECORD table and perform add, modify and rename operations</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE STUDENT_RECORD
+(
+SID NUMBER,
+SNAME VARCHAR2(40),
+COURSE VARCHAR2(30),
+MARKS NUMBER
+);
+
+ALTER TABLE STUDENT_RECORD
+ADD GRADE CHAR(1);
+
+ALTER TABLE STUDENT_RECORD
+MODIFY MARKS NUMBER(5,2);
+
+ALTER TABLE STUDENT_RECORD
+RENAME COLUMN COURSE TO COURSE_NAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ47(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 47</h2>
+
+<p>Create EMP_ARCHIVE table and perform add and rename operations</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE EMP_ARCHIVE
+AS SELECT * FROM EMP
+WHERE 1=0;
+
+ALTER TABLE EMP_ARCHIVE
+ADD ARCHIVE_DATE DATE;
+
+RENAME EMP_ARCHIVE TO EMP_HISTORY;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ48(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table altered"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 48</h2>
+
+<p>Create DEPT_BACKUP table and modify columns</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE DEPT_BACKUP
+AS SELECT * FROM DEPT;
+
+ALTER TABLE DEPT_BACKUP
+DROP COLUMN LOC;
+
+ALTER TABLE DEPT_BACKUP
+ADD LOCATION VARCHAR2(40);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ49(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table altered"},
+{Result:"Table altered"},
+{Result:"Table renamed"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 49</h2>
+
+<p>Create SALES_DATA table and perform add, modify and rename operations</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE SALES_DATA
+(
+SALE_ID NUMBER,
+PRODUCT_ID NUMBER,
+SALE_DATE DATE,
+AMOUNT NUMBER
+);
+
+ALTER TABLE SALES_DATA
+ADD REGION VARCHAR2(30);
+
+ALTER TABLE SALES_DATA
+MODIFY AMOUNT NUMBER(12,2);
+
+RENAME SALES_DATA TO REGIONAL_SALES_DATA;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ50(){
+
+const data=[
+{Result:"Table created"},
+{Result:"Table truncated"},
+{Result:"Table renamed"},
+{Result:"Table dropped"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 50</h2>
+
+<p>Create LOG_TABLE and perform truncate, rename and drop operations</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+CREATE TABLE LOG_TABLE
+(
+LOG_ID NUMBER,
+USER_NAME VARCHAR2(30),
+ACTION VARCHAR2(50),
+LOG_DATE DATE
+);
+
+TRUNCATE TABLE LOG_TABLE;
+
+RENAME LOG_TABLE TO SYSTEM_LOG;
+
+DROP TABLE SYSTEM_LOG;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>

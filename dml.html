@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>DML Queries</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+    <a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>DML Queries (30 Questions)</h1>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+for(let i=1;i<=30;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+/* Question List */
+
+const questions=[
+
+"Insert record into STUDENT",
+"Insert record into EMPLOYEE",
+"Insert into DEPT",
+"Insert into BOOK",
+"Insert multiple rows COURSE",
+"Insert data into EMP_COPY",
+"Insert salary > 3000",
+"Insert hired after 1981",
+"Insert into DEPT_BACKUP",
+"Insert into EMP_SALARY_RECORD",
+
+"Update salary SMITH",
+"Increase salary 10%",
+"Update ALLEN dept",
+"Update SALESMAN commission",
+"Update MILLER job",
+"Increase salary dept 10",
+"Update CLERK salary",
+"Update department 30 location",
+"Update NULL commission",
+"Update below average salary",
+
+"Delete SMITH",
+"Delete dept 30 employees",
+"Delete salary < 1000",
+"Delete hired before 1981",
+"Delete no commission",
+"Delete Chicago departments",
+"Delete CLERK",
+"Delete minimum salary",
+"Delete New York departments",
+"Delete NULL manager"
+
+];
+
+
+
+function showQ1(){
+
+const data=[
+{Result:"1 row inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+
+<p>Insert a record into STUDENT table with values:
+SID = 101, SNAME = 'RAHUL', AGE = 20, COURSE = 'MCA'</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO STUDENT
+VALUES(101,'RAHUL',20,'MCA');
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ2(){
+
+const data=[
+{Result:"1 row inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+
+<p>Insert a record into EMPLOYEE table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO EMPLOYEE
+VALUES(201,'ANITA',45000,10);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ3(){
+
+const data=[
+{Result:"1 row inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+
+<p>Insert a new department into DEPT table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO DEPT
+VALUES(50,'TRAINING','DELHI');
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ4(){
+
+const data=[
+{Result:"1 row inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+
+<p>Insert record into BOOK table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO BOOK(BOOK_ID,TITLE,PRICE)
+VALUES(101,'DATABASE SYSTEM',450);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ5(){
+
+const data=[
+{Result:"2 rows inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+
+<p>Insert multiple rows into COURSE table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO COURSE
+VALUES(1,'MCA',2);
+
+INSERT INTO COURSE
+VALUES(2,'BCA',3);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ6(){
+
+const data=[
+{Result:"Rows inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+
+<p>Insert data into EMP_COPY table from EMP table</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO EMP_COPY
+SELECT * FROM EMP;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ7(){
+
+const data=[
+{Result:"Rows inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+
+<p>Insert employees with salary greater than 3000</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO EMP_HIGH_SAL
+SELECT * FROM EMP
+WHERE SAL > 3000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ8(){
+
+const data=[
+{Result:"Rows inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+
+<p>Insert employees hired after 1981</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO EMP_NEW_HIRE
+SELECT * FROM EMP
+WHERE HIREDATE > '31-DEC-81';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ9(){
+
+const data=[
+{Result:"Rows inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+
+<p>Insert department numbers and names into DEPT_BACKUP</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO DEPT_BACKUP
+SELECT DEPTNO,DNAME
+FROM DEPT;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ10(){
+
+const data=[
+{Result:"Rows inserted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+
+<p>Insert employee names and salaries into EMP_SALARY_RECORD</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+INSERT INTO SCOTT.EMP_SALARY_RECORD
+SELECT ENAME,SAL
+FROM EMP;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ11(){
+
+const data=[
+{Result:"1 row updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+
+<p>Update salary of employee SMITH to 2000</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET SAL = 2000
+WHERE ENAME = 'SMITH';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ12(){
+
+const data=[
+{Result:"Rows updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+
+<p>Increase salary of all employees by 10%</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET SAL = SAL * 1.10;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ13(){
+
+const data=[
+{Result:"1 row updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+
+<p>Update department number of ALLEN to 20</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET DEPTNO = 20
+WHERE ENAME = 'ALLEN';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ14(){
+
+const data=[
+{Result:"Rows updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+
+<p>Update commission of SALESMAN to 500</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET COMM = 500
+WHERE JOB = 'SALESMAN';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ15(){
+
+const data=[
+{Result:"1 row updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+
+<p>Update job of MILLER to MANAGER</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET JOB = 'MANAGER'
+WHERE ENAME = 'MILLER';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ16(){
+
+const data=[
+{Result:"Rows updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+
+<p>Increase salary of employees in department 10 by 20%</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET SAL = SAL * 1.20
+WHERE DEPTNO = 10;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ17(){
+
+const data=[
+{Result:"Rows updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+
+<p>Update salary of CLERK to 1500</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET SAL = 1500
+WHERE JOB = 'CLERK';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ18(){
+
+const data=[
+{Result:"1 row updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+
+<p>Update location of department 30 to MUMBAI</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET LOC = 'MUMBAI'
+WHERE DEPTNO = 30;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ19(){
+
+const data=[
+{Result:"Rows updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+
+<p>Update NULL commission to 100</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET COMM = 100
+WHERE COMM IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ20(){
+
+const data=[
+{Result:"Rows updated"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+
+<p>Update salary of employees less than average salary</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+UPDATE SCOTT_COPY
+SET SAL = SAL + 500
+WHERE SAL < (SELECT AVG(SAL) FROM EMP);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ21(){
+
+const data=[
+{Result:"1 row deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 21</h2>
+
+<p>Delete employee SMITH</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE ENAME='SMITH';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ22(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 22</h2>
+
+<p>Delete employees in department 30</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE DEPTNO=30;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ23(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+
+<p>Delete employees with salary less than 1000</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE SAL < 1000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ24(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+
+<p>Delete employees hired before 1981</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE HIREDATE < TO_DATE('01-JAN-1981','DD-MON-YYYY');
+
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ25(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 25</h2>
+
+<p>Delete employees without commission</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE COMM IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ25(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 25</h2>
+
+<p>Delete employees without commission</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE COMM IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ27(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 27</h2>
+
+<p>Delete employees with job CLERK</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE JOB='CLERK';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ28(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 28</h2>
+
+<p>Delete employees earning minimum salary</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE SAL = (SELECT MIN(SAL) FROM EMP);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ29(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 29</h2>
+
+<p>Delete employees working in New York departments</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM SCOTT_COPY
+WHERE DEPTNO IN 
+(SELECT DEPTNO FROM DEPT WHERE LOC='NEW YORK');
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ30(){
+
+const data=[
+{Result:"Rows deleted"}
+];
+
+document.getElementById("output").innerHTML=`
+
+<h2>Question 30</h2>
+
+<p>Delete employees with NULL manager</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+DELETE FROM  SCOTT_COPY
+WHERE MGR IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+</script>
+
+
+</body>
+</html>

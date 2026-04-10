@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PL/SQL Programs</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+
+<div class="header">
+<h1>PLSQL: DECISION CONTROL STATEMENT: IF, IF-ELSE, IF-ELSIF-ELSE, CASE
+</h1>
+<h3>31 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+<button onclick="showQ1()">Q1</button>
+<button onclick="showQ2()">Q2</button>
+<button onclick="showQ3()">Q3</button>
+<button onclick="showQ4()">Q4</button>
+<button onclick="showQ5()">Q5</button>
+<button onclick="showQ6()">Q6</button>
+<button onclick="showQ7()">Q7</button>
+<button onclick="showQ8()">Q8</button>
+<button onclick="showQ9()">Q9</button>
+<button onclick="showQ10()">Q10</button>
+<button onclick="showQ11()">Q11</button>
+<button onclick="showQ12()">Q12</button>
+<button onclick="showQ13()">Q13</button>
+<button onclick="showQ14()">Q14</button>
+<button onclick="showQ15()">Q15</button>
+<button onclick="showQ16()">Q16</button>
+<button onclick="showQ17()">Q17</button>
+<button onclick="showQ18()">Q18</button>
+<button onclick="showQ19()">Q19</button>
+<button onclick="showQ20()">Q20</button>
+<button onclick="showQ21()">Q21</button>
+<button onclick="showQ22()">Q22</button>
+<button onclick="showQ23()">Q23</button>
+<button onclick="showQ24()">Q24</button>
+<button onclick="showQ25()">Q25</button>
+<button onclick="showQ27()">Q27</button>
+<button onclick="showQ28()">Q28</button>
+
+
+
+</div>
+
+<div class="content" id="output">
+<h2>Select a Question</h2>
+</div>
+
+</div>
+
+<script>
+
+
+function showQ1(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 1</h2>
+<p>Write a PL/SQL block to check if a number is positive. (IF Statement)</p>
+
+<div class="sql-box">
+    <PRE>
+
+DECLARE
+    v_num NUMBER := 10;
+BEGIN
+    IF v_num > 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Number is Positive');
+    END IF;
+END;
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Number is Positive
+</pre>
+`;
+}
+
+
+function showQ2(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 2</h2>
+<p> Write a PL/SQL block to check if an employee’s salary is greater than 3000.</p>
+
+<div class="sql-box">
+    <PRE>
+DECLARE
+    v_salary NUMBER := 3500;
+BEGIN
+    IF v_salary > 3000 THEN
+        DBMS_OUTPUT.PUT_LINE('Salary is greater than 3000');
+    END IF;
+END;
+</PRE>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary is greater than 3000
+</pre>
+`;
+}
+function showQ3(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 3</h2>
+<p>Write a PL/SQL block to check if a given number is even.</p>
+
+<div class="sql-box">
+<pre>
+
+
+
+DECLARE
+    v_num NUMBER := 8;
+BEGIN
+    IF MOD(v_num,2) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Number is Even');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Number is Even
+</pre>
+
+`;
+}
+
+function showQ4(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 4</h2>
+<p>Write a PL/SQL block to display a message if today is Monday.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_day VARCHAR2(10);
+BEGIN
+    v_day := TO_CHAR(SYSDATE,'DAY');
+
+    IF TRIM(v_day) = 'MONDAY' THEN
+        DBMS_OUTPUT.PUT_LINE('Today is Monday');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Today is tuesday
+</pre>
+
+`;
+}
+
+
+
+function showQ5(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 5</h2>
+<p>Write a PL/SQL block to check if number is divisible by 5.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_num NUMBER := 25;
+BEGIN
+    IF MOD(v_num,5)=0 THEN
+        DBMS_OUTPUT.PUT_LINE('Divisible by 5');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Divisible by 5
+</pre>
+
+`;
+}
+
+function showQ6(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 6</h2>
+<p>Write a PL/SQL block to check if a number is even or odd.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_num NUMBER := 7;
+BEGIN
+    IF MOD(v_num,2)=0 THEN
+        DBMS_OUTPUT.PUT_LINE('Even');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Odd');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Odd
+</pre>
+
+`;
+}
+
+function showQ7(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 7</h2>
+<p>Write a PL/SQL block to check if a number is positive or negative.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    v_num NUMBER := -5;
+BEGIN
+    IF v_num > 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Positive');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Negative');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Negative
+</pre>
+
+`;
+}
+function showQ8(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 8</h2>
+<p>Write a PL/SQL block to compare two numbers and display the greater one.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 20;
+BEGIN
+    IF a > b THEN
+        DBMS_OUTPUT.PUT_LINE('A is Greater');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('B is Greater');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+B is Greater
+</pre>
+
+`;
+}
+function showQ9(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 9</h2>
+<p>Write a PL/SQL block to check whether a student passed (marks ≥ 40) or failed..</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    marks NUMBER := 55;
+BEGIN
+    IF marks >= 40 THEN
+        DBMS_OUTPUT.PUT_LINE('Pass');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Fail');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Pass
+</pre>
+
+`;
+}
+function showQ10(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 10</h2>
+<p>Write a PL/SQL block to check if an employee’s salary is above or below average.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    salary NUMBER := 4500;
+    avg_salary NUMBER := 4000;
+BEGIN
+    IF salary > avg_salary THEN
+        DBMS_OUTPUT.PUT_LINE('Salary Above Average');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Salary Below Average');
+    END IF;
+END;
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Salary Above Average
+</pre>
+
+`;
+}
+
+function showQ11(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 11</h2>
+<p>Write a PL/SQL block using ELSIF to display grade based on marks.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    marks NUMBER := 75;
+BEGIN
+    IF marks >= 80 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade A');
+    ELSIF marks >= 60 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade B');
+    ELSIF marks >= 40 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade C');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Fail');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Grade B
+</pre>
+
+`;
+}
+
+function showQ12(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 12</h2>
+<p>Write a PL/SQL block to find greatest of three numbers using IF-ELSIF-ELSE.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 20;
+    c NUMBER := 15;
+BEGIN
+    IF a>b AND a>c THEN
+        DBMS_OUTPUT.PUT_LINE('A is Greatest');
+    ELSIF b>c THEN
+        DBMS_OUTPUT.PUT_LINE('B is Greatest');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('C is Greatest');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+B is Greatest
+</pre>
+
+`;
+}
+
+function showQ13(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 13</h2>
+<p>Write a PL/SQL block to check if a number is zero, positive, or negative.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    num NUMBER := 0;
+BEGIN
+    IF num > 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Positive');
+    ELSIF num < 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Negative');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Zero');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Zero
+</pre>
+
+`;
+}
+function showQ14(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 14</h2>
+<p>Write a PL/SQL block to categorize salary:* High (>5000)* Medium (3000–5000)* Low (<3000)
+
+(IF-ELSIF-ELSE)</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    salary NUMBER := 4200;
+BEGIN
+    IF salary > 5000 THEN
+        DBMS_OUTPUT.PUT_LINE('High');
+    ELSIF salary >= 3000 THEN
+        DBMS_OUTPUT.PUT_LINE('Medium');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Low');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Medium
+</pre>
+
+`;
+}
+function showQ15(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 15</h2>
+<p>Write a PL/SQL block to display bonus based on job role.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    job VARCHAR2(20) := 'MANAGER';
+BEGIN
+    IF job='MANAGER' THEN
+        DBMS_OUTPUT.PUT_LINE('Bonus 2000');
+    ELSIF job='CLERK' THEN
+        DBMS_OUTPUT.PUT_LINE('Bonus 1000');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Bonus 500');
+    END IF;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Bonus 2000
+</pre>
+
+`;
+}
+function showQ16(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 16</h2>
+<p>Write a PL/SQL block using CASE to display day of week based on number.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    day_num NUMBER := 2;
+BEGIN
+    CASE day_num
+        WHEN 1 THEN DBMS_OUTPUT.PUT_LINE('Sunday');
+        WHEN 2 THEN DBMS_OUTPUT.PUT_LINE('Monday');
+        WHEN 3 THEN DBMS_OUTPUT.PUT_LINE('Tuesday');
+        WHEN 4 THEN DBMS_OUTPUT.PUT_LINE('Wednesday');
+        WHEN 5 THEN DBMS_OUTPUT.PUT_LINE('Thursday');
+        WHEN 6 THEN DBMS_OUTPUT.PUT_LINE('Friday');
+        WHEN 7 THEN DBMS_OUTPUT.PUT_LINE('Saturday');
+    END CASE;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Monday
+</pre>
+
+`;
+}
+function showQ17(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 17</h2>
+<p>Write a PL/SQL block using CASE to display grade based on marks.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    marks NUMBER := 85;
+BEGIN
+    CASE
+        WHEN marks >= 80 THEN DBMS_OUTPUT.PUT_LINE('Grade A');
+        WHEN marks >= 60 THEN DBMS_OUTPUT.PUT_LINE('Grade B');
+        WHEN marks >= 40 THEN DBMS_OUTPUT.PUT_LINE('Grade C');
+        ELSE DBMS_OUTPUT.PUT_LINE('Fail');
+    END CASE;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Grade A
+</pre>
+
+`;
+}
+function showQ18(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 18</h2>
+<p>Write a PL/SQL block using CASE to check if a number is even or odd.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    num NUMBER := 8;
+BEGIN
+    CASE MOD(num,2)
+        WHEN 0 THEN DBMS_OUTPUT.PUT_LINE('Even');
+        ELSE DBMS_OUTPUT.PUT_LINE('Odd');
+    END CASE;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Even
+</pre>
+
+`;
+}
+function showQ19(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 19</h2>
+<p>Write a PL/SQL block using CASE to display department name based on department id.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    dept NUMBER := 20;
+BEGIN
+    CASE dept
+        WHEN 10 THEN DBMS_OUTPUT.PUT_LINE('ACCOUNTING');
+        WHEN 20 THEN DBMS_OUTPUT.PUT_LINE('RESEARCH');
+        WHEN 30 THEN DBMS_OUTPUT.PUT_LINE('SALES');
+        ELSE DBMS_OUTPUT.PUT_LINE('OTHER');
+    END CASE;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+RESEARCH
+</pre>
+
+`;
+}
+function showQ20(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 20</h2>
+<p>Write a PL/SQL block using CASE to categorize salary:</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    salary NUMBER := 4500;
+BEGIN
+    CASE
+        WHEN salary > 5000 THEN DBMS_OUTPUT.PUT_LINE('High');
+        WHEN salary >= 3000 THEN DBMS_OUTPUT.PUT_LINE('Medium');
+        ELSE DBMS_OUTPUT.PUT_LINE('Low');
+    END CASE;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+Medium
+</pre>
+
+`;
+}
+function showQ21(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 21</h2>
+<p>Write a PL/SQL block to print numbers from 1 to 10 but skip number 5.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+BEGIN
+    FOR i IN 1..10 LOOP
+        IF i = 5 THEN
+            CONTINUE;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+6
+7
+8
+9
+10
+</pre>
+
+`;
+}
+function showQ22(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 22</h2>
+<p>Write a PL/SQL block to print odd numbers from 1 to 20.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+BEGIN
+    FOR i IN 1..20 LOOP
+        IF MOD(i,2)=0 THEN
+            CONTINUE;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+</pre>
+
+`;
+}
+function showQ23(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 23</h2>
+<p>Write a PL/SQL block to print numbers from 1 to 15 but skip multiples of 3.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+BEGIN
+    FOR i IN 1..15 LOOP
+        IF MOD(i,3)=0 THEN
+            CONTINUE;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+4
+5
+7
+8
+10
+11
+13
+14
+</pre>
+
+`;
+}
+function showQ24(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 24</h2>
+<p>Write a PL/SQL block to print salaries from 1000 to 3000 but skip salaries less than 2000.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    salary NUMBER;
+BEGIN
+    FOR salary IN 1000..3000 LOOP
+        IF salary < 2000 THEN
+            CONTINUE;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE('Salary : ' || salary);
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+
+Salary : 2000
+Salary : 2001
+Salary : 2002
+Salary : 2003
+Salary : 2004
+Salary : 2005
+Salary : 2006
+Salary : 2007
+Salary : 2008
+Salary : 2009
+Salary : 2010
+Salary : 2011
+Salary : 2012
+Salary : 2013
+Salary : 2014
+Salary : 2015
+Salary : 2016
+Salary : 2017
+Salary : 2018
+Salary : 2019
+Salary : 2020
+Salary : 2021
+Salary : 2022
+Salary : 2023
+Salary : 2024
+Salary : 2025
+Salary : 2026
+Salary : 2027
+Salary : 2028
+Salary : 2029
+Salary : 2030
+Salary : 2031
+Salary : 2032
+Salary : 2033
+Salary : 2034
+Salary : 2035
+Salary : 2036
+Salary : 2037
+Salary : 2038
+Salary : 2039
+Salary : 2040
+Salary : 2041
+Salary : 2042
+Salary : 2043
+Salary : 2044
+Salary : 2045
+Salary : 2046
+Salary : 2047
+Salary : 2048
+Salary : 2049
+Salary : 2050
+Salary : 2051
+Salary : 2052
+Salary : 2053
+Salary : 2054
+Salary : 2055
+Salary : 2056
+Salary : 2057
+Salary : 2058
+Salary : 2059
+Salary : 2060
+Salary : 2061
+Salary : 2062
+Salary : 2063
+Salary : 2064
+Salary : 2065
+Salary : 2066
+Salary : 2067
+Salary : 2068
+Salary : 2069
+Salary : 2070
+Salary : 2071
+Salary : 2072
+Salary : 2073
+Salary : 2074
+Salary : 2075
+Salary : 2076
+Salary : 2077
+Salary : 2078
+Salary : 2079
+Salary : 2080
+Salary : 2081
+Salary : 2082
+Salary : 2083
+Salary : 2084
+Salary : 2085
+Salary : 2086
+Salary : 2087
+Salary : 2088
+Salary : 2089
+Salary : 2090
+Salary : 2091
+Salary : 2092
+Salary : 2093
+Salary : 2094
+Salary : 2095
+Salary : 2096
+Salary : 2097
+Salary : 2098
+Salary : 2099
+Salary : 2100
+Salary : 2101
+Salary : 2102
+Salary : 2103
+Salary : 2104
+Salary : 2105
+Salary : 2106
+Salary : 2107
+Salary : 2108
+Salary : 2109
+Salary : 2110
+Salary : 2111
+Salary : 2112
+Salary : 2113
+Salary : 2114
+Salary : 2115
+Salary : 2116
+Salary : 2117
+Salary : 2118
+Salary : 2119
+Salary : 2120
+Salary : 2121
+Salary : 2122
+Salary : 2123
+Salary : 2124
+Salary : 2125
+Salary : 2126
+Salary : 2127
+Salary : 2128
+Salary : 2129
+Salary : 2130
+Salary : 2131
+Salary : 2132
+Salary : 2133
+Salary : 2134
+Salary : 2135
+Salary : 2136
+Salary : 2137
+Salary : 2138
+Salary : 2139
+Salary : 2140
+Salary : 2141
+Salary : 2142
+Salary : 2143
+Salary : 2144
+Salary : 2145
+Salary : 2146
+Salary : 2147
+Salary : 2148
+Salary : 2149
+Salary : 2150
+Salary : 2151
+Salary : 2152
+Salary : 2153
+Salary : 2154
+Salary : 2155
+Salary : 2156
+Salary : 2157
+Salary : 2158
+Salary : 2159
+Salary : 2160
+Salary : 2161
+Salary : 2162
+Salary : 2163
+Salary : 2164
+Salary : 2165
+Salary : 2166
+Salary : 2167
+Salary : 2168
+Salary : 2169
+Salary : 2170
+Salary : 2171
+Salary : 2172
+Salary : 2173
+Salary : 2174
+Salary : 2175
+Salary : 2176
+Salary : 2177
+Salary : 2178
+Salary : 2179
+Salary : 2180
+Salary : 2181
+Salary : 2182
+Salary : 2183
+Salary : 2184
+Salary : 2185
+Salary : 2186
+Salary : 2187
+Salary : 2188
+Salary : 2189
+Salary : 2190
+Salary : 2191
+Salary : 2192
+Salary : 2193
+Salary : 2194
+Salary : 2195
+Salary : 2196
+Salary : 2197
+Salary : 2198
+Salary : 2199
+Salary : 2200
+Salary : 2201
+Salary : 2202
+Salary : 2203
+Salary : 2204
+Salary : 2205
+Salary : 2206
+Salary : 2207
+Salary : 2208
+Salary : 2209
+Salary : 2210
+Salary : 2211
+Salary : 2212
+Salary : 2213
+Salary : 2214
+Salary : 2215
+Salary : 2216
+Salary : 2217
+Salary : 2218
+Salary : 2219
+Salary : 2220
+Salary : 2221
+Salary : 2222
+Salary : 2223
+Salary : 2224
+Salary : 2225
+Salary : 2226
+Salary : 2227
+Salary : 2228
+Salary : 2229
+Salary : 2230
+Salary : 2231
+Salary : 2232
+Salary : 2233
+Salary : 2234
+Salary : 2235
+Salary : 2236
+Salary : 2237
+Salary : 2238
+Salary : 2239
+Salary : 2240
+Salary : 2241
+Salary : 2242
+Salary : 2243
+Salary : 2244
+Salary : 2245
+Salary : 2246
+Salary : 2247
+Salary : 2248
+Salary : 2249
+Salary : 2250
+Salary : 2251
+Salary : 2252
+Salary : 2253
+Salary : 2254
+Salary : 2255
+Salary : 2256
+Salary : 2257
+Salary : 2258
+Salary : 2259
+Salary : 2260
+Salary : 2261
+Salary : 2262
+Salary : 2263
+Salary : 2264
+Salary : 2265
+Salary : 2266
+Salary : 2267
+Salary : 2268
+Salary : 2269
+Salary : 2270
+Salary : 2271
+Salary : 2272
+Salary : 2273
+Salary : 2274
+Salary : 2275
+Salary : 2276
+Salary : 2277
+Salary : 2278
+Salary : 2279
+Salary : 2280
+Salary : 2281
+Salary : 2282
+Salary : 2283
+Salary : 2284
+Salary : 2285
+Salary : 2286
+Salary : 2287
+Salary : 2288
+Salary : 2289
+Salary : 2290
+Salary : 2291
+Salary : 2292
+Salary : 2293
+Salary : 2294
+Salary : 2295
+Salary : 2296
+Salary : 2297
+Salary : 2298
+Salary : 2299
+Salary : 2300
+Salary : 2301
+Salary : 2302
+Salary : 2303
+Salary : 2304
+Salary : 2305
+Salary : 2306
+Salary : 2307
+Salary : 2308
+Salary : 2309
+Salary : 2310
+Salary : 2311
+Salary : 2312
+Salary : 2313
+Salary : 2314
+Salary : 2315
+Salary : 2316
+Salary : 2317
+Salary : 2318
+Salary : 2319
+Salary : 2320
+Salary : 2321
+Salary : 2322
+Salary : 2323
+Salary : 2324
+Salary : 2325
+Salary : 2326
+Salary : 2327
+Salary : 2328
+Salary : 2329
+Salary : 2330
+Salary : 2331
+Salary : 2332
+Salary : 2333
+Salary : 2334
+Salary : 2335
+Salary : 2336
+Salary : 2337
+Salary : 2338
+Salary : 2339
+Salary : 2340
+Salary : 2341
+Salary : 2342
+Salary : 2343
+Salary : 2344
+Salary : 2345
+Salary : 2346
+Salary : 2347
+Salary : 2348
+Salary : 2349
+Salary : 2350
+Salary : 2351
+Salary : 2352
+Salary : 2353
+Salary : 2354
+Salary : 2355
+Salary : 2356
+Salary : 2357
+Salary : 2358
+Salary : 2359
+Salary : 2360
+Salary : 2361
+Salary : 2362
+Salary : 2363
+Salary : 2364
+Salary : 2365
+Salary : 2366
+Salary : 2367
+Salary : 2368
+Salary : 2369
+Salary : 2370
+Salary : 2371
+Salary : 2372
+Salary : 2373
+Salary : 2374
+Salary : 2375
+Salary : 2376
+Salary : 2377
+Salary : 2378
+Salary : 2379
+Salary : 2380
+Salary : 2381
+Salary : 2382
+Salary : 2383
+Salary : 2384
+Salary : 2385
+Salary : 2386
+Salary : 2387
+Salary : 2388
+Salary : 2389
+Salary : 2390
+Salary : 2391
+Salary : 2392
+Salary : 2393
+Salary : 2394
+Salary : 2395
+Salary : 2396
+Salary : 2397
+Salary : 2398
+Salary : 2399
+Salary : 2400
+Salary : 2401
+Salary : 2402
+Salary : 2403
+Salary : 2404
+Salary : 2405
+Salary : 2406
+Salary : 2407
+Salary : 2408
+Salary : 2409
+Salary : 2410
+Salary : 2411
+Salary : 2412
+Salary : 2413
+Salary : 2414
+Salary : 2415
+Salary : 2416
+Salary : 2417
+Salary : 2418
+Salary : 2419
+Salary : 2420
+Salary : 2421
+Salary : 2422
+Salary : 2423
+Salary : 2424
+Salary : 2425
+Salary : 2426
+Salary : 2427
+Salary : 2428
+Salary : 2429
+Salary : 2430
+Salary : 2431
+Salary : 2432
+Salary : 2433
+Salary : 2434
+Salary : 2435
+Salary : 2436
+Salary : 2437
+Salary : 2438
+Salary : 2439
+Salary : 2440
+Salary : 2441
+Salary : 2442
+Salary : 2443
+Salary : 2444
+Salary : 2445
+Salary : 2446
+Salary : 2447
+Salary : 2448
+Salary : 2449
+Salary : 2450
+Salary : 2451
+Salary : 2452
+Salary : 2453
+Salary : 2454
+Salary : 2455
+Salary : 2456
+Salary : 2457
+Salary : 2458
+Salary : 2459
+Salary : 2460
+Salary : 2461
+Salary : 2462
+Salary : 2463
+Salary : 2464
+Salary : 2465
+Salary : 2466
+Salary : 2467
+Salary : 2468
+Salary : 2469
+Salary : 2470
+Salary : 2471
+Salary : 2472
+Salary : 2473
+Salary : 2474
+Salary : 2475
+Salary : 2476
+Salary : 2477
+Salary : 2478
+Salary : 2479
+Salary : 2480
+Salary : 2481
+Salary : 2482
+Salary : 2483
+Salary : 2484
+Salary : 2485
+Salary : 2486
+Salary : 2487
+Salary : 2488
+Salary : 2489
+Salary : 2490
+Salary : 2491
+Salary : 2492
+Salary : 2493
+Salary : 2494
+Salary : 2495
+Salary : 2496
+Salary : 2497
+Salary : 2498
+Salary : 2499
+Salary : 2500
+Salary : 2501
+Salary : 2502
+Salary : 2503
+Salary : 2504
+Salary : 2505
+Salary : 2506
+Salary : 2507
+Salary : 2508
+Salary : 2509
+Salary : 2510
+Salary : 2511
+Salary : 2512
+Salary : 2513
+Salary : 2514
+Salary : 2515
+Salary : 2516
+Salary : 2517
+Salary : 2518
+Salary : 2519
+Salary : 2520
+Salary : 2521
+Salary : 2522
+Salary : 2523
+Salary : 2524
+Salary : 2525
+Salary : 2526
+Salary : 2527
+Salary : 2528
+Salary : 2529
+Salary : 2530
+Salary : 2531
+Salary : 2532
+Salary : 2533
+Salary : 2534
+Salary : 2535
+Salary : 2536
+Salary : 2537
+Salary : 2538
+Salary : 2539
+Salary : 2540
+Salary : 2541
+Salary : 2542
+Salary : 2543
+Salary : 2544
+Salary : 2545
+Salary : 2546
+Salary : 2547
+Salary : 2548
+Salary : 2549
+Salary : 2550
+Salary : 2551
+Salary : 2552
+Salary : 2553
+Salary : 2554
+Salary : 2555
+Salary : 2556
+Salary : 2557
+Salary : 2558
+Salary : 2559
+Salary : 2560
+Salary : 2561
+Salary : 2562
+Salary : 2563
+Salary : 2564
+Salary : 2565
+Salary : 2566
+Salary : 2567
+Salary : 2568
+Salary : 2569
+Salary : 2570
+Salary : 2571
+Salary : 2572
+Salary : 2573
+Salary : 2574
+Salary : 2575
+Salary : 2576
+Salary : 2577
+Salary : 2578
+Salary : 2579
+Salary : 2580
+Salary : 2581
+Salary : 2582
+Salary : 2583
+Salary : 2584
+Salary : 2585
+Salary : 2586
+Salary : 2587
+Salary : 2588
+Salary : 2589
+Salary : 2590
+Salary : 2591
+Salary : 2592
+Salary : 2593
+Salary : 2594
+Salary : 2595
+Salary : 2596
+Salary : 2597
+Salary : 2598
+Salary : 2599
+Salary : 2600
+Salary : 2601
+Salary : 2602
+Salary : 2603
+Salary : 2604
+Salary : 2605
+Salary : 2606
+Salary : 2607
+Salary : 2608
+Salary : 2609
+Salary : 2610
+Salary : 2611
+Salary : 2612
+Salary : 2613
+Salary : 2614
+Salary : 2615
+Salary : 2616
+Salary : 2617
+Salary : 2618
+Salary : 2619
+Salary : 2620
+Salary : 2621
+Salary : 2622
+Salary : 2623
+Salary : 2624
+Salary : 2625
+Salary : 2626
+Salary : 2627
+Salary : 2628
+Salary : 2629
+Salary : 2630
+Salary : 2631
+Salary : 2632
+Salary : 2633
+Salary : 2634
+Salary : 2635
+Salary : 2636
+Salary : 2637
+Salary : 2638
+Salary : 2639
+Salary : 2640
+Salary : 2641
+Salary : 2642
+Salary : 2643
+Salary : 2644
+Salary : 2645
+Salary : 2646
+Salary : 2647
+Salary : 2648
+Salary : 2649
+Salary : 2650
+Salary : 2651
+Salary : 2652
+Salary : 2653
+Salary : 2654
+Salary : 2655
+Salary : 2656
+Salary : 2657
+Salary : 2658
+Salary : 2659
+Salary : 2660
+Salary : 2661
+Salary : 2662
+Salary : 2663
+Salary : 2664
+Salary : 2665
+Salary : 2666
+Salary : 2667
+Salary : 2668
+Salary : 2669
+Salary : 2670
+Salary : 2671
+Salary : 2672
+Salary : 2673
+Salary : 2674
+Salary : 2675
+Salary : 2676
+Salary : 2677
+Salary : 2678
+Salary : 2679
+Salary : 2680
+Salary : 2681
+Salary : 2682
+Salary : 2683
+Salary : 2684
+Salary : 2685
+Salary : 2686
+Salary : 2687
+Salary : 2688
+Salary : 2689
+Salary : 2690
+Salary : 2691
+Salary : 2692
+Salary : 2693
+Salary : 2694
+Salary : 2695
+Salary : 2696
+Salary : 2697
+Salary : 2698
+Salary : 2699
+Salary : 2700
+Salary : 2701
+Salary : 2702
+Salary : 2703
+Salary : 2704
+Salary : 2705
+Salary : 2706
+Salary : 2707
+Salary : 2708
+Salary : 2709
+Salary : 2710
+Salary : 2711
+Salary : 2712
+Salary : 2713
+Salary : 2714
+Salary : 2715
+Salary : 2716
+Salary : 2717
+Salary : 2718
+Salary : 2719
+Salary : 2720
+Salary : 2721
+Salary : 2722
+Salary : 2723
+Salary : 2724
+Salary : 2725
+Salary : 2726
+Salary : 2727
+Salary : 2728
+Salary : 2729
+Salary : 2730
+Salary : 2731
+Salary : 2732
+Salary : 2733
+Salary : 2734
+Salary : 2735
+Salary : 2736
+Salary : 2737
+Salary : 2738
+Salary : 2739
+Salary : 2740
+Salary : 2741
+Salary : 2742
+Salary : 2743
+Salary : 2744
+Salary : 2745
+Salary : 2746
+Salary : 2747
+Salary : 2748
+Salary : 2749
+Salary : 2750
+Salary : 2751
+Salary : 2752
+Salary : 2753
+Salary : 2754
+Salary : 2755
+Salary : 2756
+Salary : 2757
+Salary : 2758
+Salary : 2759
+Salary : 2760
+Salary : 2761
+Salary : 2762
+Salary : 2763
+Salary : 2764
+Salary : 2765
+Salary : 2766
+Salary : 2767
+Salary : 2768
+Salary : 2769
+Salary : 2770
+Salary : 2771
+Salary : 2772
+Salary : 2773
+Salary : 2774
+Salary : 2775
+Salary : 2776
+Salary : 2777
+Salary : 2778
+Salary : 2779
+Salary : 2780
+Salary : 2781
+Salary : 2782
+Salary : 2783
+Salary : 2784
+Salary : 2785
+Salary : 2786
+Salary : 2787
+Salary : 2788
+Salary : 2789
+Salary : 2790
+Salary : 2791
+Salary : 2792
+Salary : 2793
+Salary : 2794
+Salary : 2795
+Salary : 2796
+Salary : 2797
+Salary : 2798
+Salary : 2799
+Salary : 2800
+Salary : 2801
+Salary : 2802
+Salary : 2803
+Salary : 2804
+Salary : 2805
+Salary : 2806
+Salary : 2807
+Salary : 2808
+Salary : 2809
+Salary : 2810
+Salary : 2811
+Salary : 2812
+Salary : 2813
+Salary : 2814
+Salary : 2815
+Salary : 2816
+Salary : 2817
+Salary : 2818
+Salary : 2819
+Salary : 2820
+Salary : 2821
+Salary : 2822
+Salary : 2823
+Salary : 2824
+Salary : 2825
+Salary : 2826
+Salary : 2827
+Salary : 2828
+Salary : 2829
+Salary : 2830
+Salary : 2831
+Salary : 2832
+Salary : 2833
+Salary : 2834
+Salary : 2835
+Salary : 2836
+Salary : 2837
+Salary : 2838
+Salary : 2839
+Salary : 2840
+Salary : 2841
+Salary : 2842
+Salary : 2843
+Salary : 2844
+Salary : 2845
+Salary : 2846
+Salary : 2847
+Salary : 2848
+Salary : 2849
+Salary : 2850
+Salary : 2851
+Salary : 2852
+Salary : 2853
+Salary : 2854
+Salary : 2855
+Salary : 2856
+Salary : 2857
+Salary : 2858
+Salary : 2859
+Salary : 2860
+Salary : 2861
+Salary : 2862
+Salary : 2863
+Salary : 2864
+Salary : 2865
+Salary : 2866
+Salary : 2867
+Salary : 2868
+Salary : 2869
+Salary : 2870
+Salary : 2871
+Salary : 2872
+Salary : 2873
+Salary : 2874
+Salary : 2875
+Salary : 2876
+Salary : 2877
+Salary : 2878
+Salary : 2879
+Salary : 2880
+Salary : 2881
+Salary : 2882
+Salary : 2883
+Salary : 2884
+Salary : 2885
+Salary : 2886
+Salary : 2887
+Salary : 2888
+Salary : 2889
+Salary : 2890
+Salary : 2891
+Salary : 2892
+Salary : 2893
+Salary : 2894
+Salary : 2895
+Salary : 2896
+Salary : 2897
+Salary : 2898
+Salary : 2899
+Salary : 2900
+Salary : 2901
+Salary : 2902
+Salary : 2903
+Salary : 2904
+Salary : 2905
+Salary : 2906
+Salary : 2907
+Salary : 2908
+Salary : 2909
+Salary : 2910
+Salary : 2911
+Salary : 2912
+Salary : 2913
+Salary : 2914
+Salary : 2915
+Salary : 2916
+Salary : 2917
+Salary : 2918
+Salary : 2919
+Salary : 2920
+Salary : 2921
+Salary : 2922
+Salary : 2923
+Salary : 2924
+Salary : 2925
+Salary : 2926
+Salary : 2927
+Salary : 2928
+Salary : 2929
+Salary : 2930
+Salary : 2931
+Salary : 2932
+Salary : 2933
+Salary : 2934
+Salary : 2935
+Salary : 2936
+Salary : 2937
+Salary : 2938
+Salary : 2939
+Salary : 2940
+Salary : 2941
+Salary : 2942
+Salary : 2943
+Salary : 2944
+Salary : 2945
+Salary : 2946
+Salary : 2947
+Salary : 2948
+Salary : 2949
+Salary : 2950
+Salary : 2951
+Salary : 2952
+Salary : 2953
+Salary : 2954
+Salary : 2955
+Salary : 2956
+Salary : 2957
+Salary : 2958
+Salary : 2959
+Salary : 2960
+Salary : 2961
+Salary : 2962
+Salary : 2963
+Salary : 2964
+Salary : 2965
+Salary : 2966
+Salary : 2967
+Salary : 2968
+Salary : 2969
+Salary : 2970
+Salary : 2971
+Salary : 2972
+Salary : 2973
+Salary : 2974
+Salary : 2975
+Salary : 2976
+Salary : 2977
+Salary : 2978
+Salary : 2979
+Salary : 2980
+Salary : 2981
+Salary : 2982
+Salary : 2983
+Salary : 2984
+Salary : 2985
+Salary : 2986
+Salary : 2987
+Salary : 2988
+Salary : 2989
+Salary : 2990
+Salary : 2991
+Salary : 2992
+Salary : 2993
+Salary : 2994
+Salary : 2995
+Salary : 2996
+Salary : 2997
+Salary : 2998
+Salary : 2999
+Salary : 3000
+
+</pre>
+
+`;
+}
+function showQ25(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 25</h2>
+<p>Write a PL/SQL block to exit loop when number reaches 5.</p>
+
+<div class="sql-box">
+<pre>
+
+DECLARE
+    i NUMBER := 1;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+        EXIT WHEN i = 5;
+        i := i + 1;
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+</pre>
+
+`;
+}
+function showQ27(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 27</h2>
+<p>Write a PL/SQL block to print numbers from 5 to 1 using a loop and exit when number is less than 0.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    num NUMBER := 5;
+BEGIN
+    LOOP
+        EXIT WHEN num < 0;
+        DBMS_OUTPUT.PUT_LINE(num);
+        num := num - 2;
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+5
+3
+1
+</pre>
+
+`;
+}
+function showQ28(){
+document.getElementById("output").innerHTML=`
+
+<h2>Question 28</h2>
+<p>Write a PL/SQL block to print numbers from 1 to 10.</p>
+<div class="sql-box">
+<pre>
+
+DECLARE
+    i NUMBER := 1;
+BEGIN
+    LOOP
+        EXIT WHEN i > 10;
+        DBMS_OUTPUT.PUT_LINE(i);
+        i := i + 1;
+    END LOOP;
+END;
+
+
+</pre>
+</div>
+
+<h3>Output</h3>
+<pre>
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre>
+
+`;
+}
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>JOINS: INNER, LEFT, RIGHT, FULL</title>
+<link rel="stylesheet" href="pages.css">
+
+</head>
+
+<body>
+<a href="index.html">
+<button class="back-btn">⬅ Back to Home</button>
+</a>
+<div class="header">
+<h1>JOINS: INNER, CARTESIAN, LEFT, RIGHT, FULL</h1>
+<h3>40 Questions</h3>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>Questions</h3>
+
+<script>
+
+for(let i=1;i<=40;i++){
+document.write(`<button onclick="showQ${i}()">Q${i}</button>`)
+}
+
+</script>
+
+</div>
+
+<div class="content" id="output">
+
+<h2>Select Question</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function createTable(data){
+
+let table="<table><tr>";
+
+for(let key in data[0]){
+table+="<th>"+key+"</th>";
+}
+
+table+="</tr>";
+
+data.forEach(row=>{
+table+="<tr>";
+
+for(let key in row){
+table+="<td>"+row[key]+"</td>";
+}
+
+table+="</tr>";
+});
+
+table+="</table>";
+
+return table;
+
+}
+
+function showQ1(){
+
+const data = [
+
+{ENAME:"SMITH", DNAME:"RESEARCH"},
+{ENAME:"ALLEN", DNAME:"SALES"},
+{ENAME:"WARD", DNAME:"SALES"},
+{ENAME:"JONES", DNAME:"RESEARCH"},
+{ENAME:"MARTIN", DNAME:"SALES"},
+{ENAME:"BLAKE", DNAME:"SALES"},
+{ENAME:"CLARK", DNAME:"ACCOUNTING"},
+{ENAME:"SCOTT", DNAME:"RESEARCH"},
+{ENAME:"KING", DNAME:"ACCOUNTING"},
+{ENAME:"TURNER", DNAME:"SALES"},
+{ENAME:"ADAMS", DNAME:"RESEARCH"},
+{ENAME:"JAMES", DNAME:"SALES"},
+{ENAME:"FORD", DNAME:"RESEARCH"},
+{ENAME:"MILLER", DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 1</h2>
+
+<p>Display employee name and department name</p>
+
+<h3>SQL Query</h3>
+
+<div class="sql-box">
+
+SELECT E.ENAME, D.DNAME  
+FROM SCOTT.EMP E  
+JOIN SCOTT.DEPT D  
+ON E.DEPTNO = D.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+function showQ2(){
+
+const data = [
+
+{ENAME:"SMITH",SAL:800,LOC:"DALLAS"},
+{ENAME:"ALLEN",SAL:1600,LOC:"CHICAGO"},
+{ENAME:"WARD",SAL:1250,LOC:"CHICAGO"},
+{ENAME:"JONES",SAL:2975,LOC:"DALLAS"},
+{ENAME:"MARTIN",SAL:1250,LOC:"CHICAGO"},
+{ENAME:"BLAKE",SAL:2850,LOC:"CHICAGO"},
+{ENAME:"CLARK",SAL:2450,LOC:"NEW YORK"},
+{ENAME:"SCOTT",SAL:3000,LOC:"DALLAS"},
+{ENAME:"KING",SAL:5000,LOC:"NEW YORK"},
+{ENAME:"TURNER",SAL:1500,LOC:"CHICAGO"},
+{ENAME:"ADAMS",SAL:1100,LOC:"DALLAS"},
+{ENAME:"JAMES",SAL:950,LOC:"CHICAGO"},
+{ENAME:"FORD",SAL:3000,LOC:"DALLAS"},
+{ENAME:"MILLER",SAL:1300,LOC:"NEW YORK"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 2</h2>
+
+<p>Display employee name, salary, and department location</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, E.SAL, D.LOC
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ3(){
+
+const data = [
+
+{ENAME:"CLARK",DNAME:"ACCOUNTING"},
+{ENAME:"KING",DNAME:"ACCOUNTING"},
+{ENAME:"MILLER",DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 3</h2>
+
+<p>Display employee name and department name for department 10</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO
+WHERE D.DEPTNO=10;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ4(){
+
+const data = [
+
+{ENAME:"JONES",DNAME:"RESEARCH"},
+{ENAME:"BLAKE",DNAME:"SALES"},
+{ENAME:"CLARK",DNAME:"ACCOUNTING"},
+{ENAME:"SCOTT",DNAME:"RESEARCH"},
+{ENAME:"KING",DNAME:"ACCOUNTING"},
+{ENAME:"FORD",DNAME:"RESEARCH"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>Display employee name and department name where salary > 2000</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO
+WHERE SAL>2000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ4(){
+
+const data = [
+
+{ENAME:"JONES",DNAME:"RESEARCH"},
+{ENAME:"BLAKE",DNAME:"SALES"},
+{ENAME:"CLARK",DNAME:"ACCOUNTING"},
+{ENAME:"SCOTT",DNAME:"RESEARCH"},
+{ENAME:"KING",DNAME:"ACCOUNTING"},
+{ENAME:"FORD",DNAME:"RESEARCH"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 4</h2>
+
+<p>Display employee name and department name where salary > 2000</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO
+WHERE SAL>2000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ5(){
+
+const data = [
+
+{ENAME:"SMITH",JOB:"CLERK",DNAME:"RESEARCH"},
+{ENAME:"ALLEN",JOB:"SALESMAN",DNAME:"SALES"},
+{ENAME:"WARD",JOB:"SALESMAN",DNAME:"SALES"},
+{ENAME:"JONES",JOB:"MANAGER",DNAME:"RESEARCH"},
+{ENAME:"MARTIN",JOB:"SALESMAN",DNAME:"SALES"},
+{ENAME:"BLAKE",JOB:"MANAGER",DNAME:"SALES"},
+{ENAME:"CLARK",JOB:"MANAGER",DNAME:"ACCOUNTING"},
+{ENAME:"SCOTT",JOB:"ANALYST",DNAME:"RESEARCH"},
+{ENAME:"KING",JOB:"PRESIDENT",DNAME:"ACCOUNTING"},
+{ENAME:"TURNER",JOB:"SALESMAN",DNAME:"SALES"},
+{ENAME:"ADAMS",JOB:"CLERK",DNAME:"RESEARCH"},
+{ENAME:"JAMES",JOB:"CLERK",DNAME:"SALES"},
+{ENAME:"FORD",JOB:"ANALYST",DNAME:"RESEARCH"},
+{ENAME:"MILLER",JOB:"CLERK",DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 5</h2>
+
+<p>Display employee name, job, and department name</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, E.JOB, D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ6(){
+
+const data = [
+
+{ENAME:"SMITH",LOC:"DALLAS"},
+{ENAME:"ADAMS",LOC:"DALLAS"},
+{ENAME:"JAMES",LOC:"CHICAGO"},
+{ENAME:"MILLER",LOC:"NEW YORK"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 6</h2>
+
+<p>Display employee name and department location for CLERKs</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, D.LOC
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE JOB='CLERK';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ7(){
+
+const data = [
+
+{ENAME:"CLARK",DNAME:"ACCOUNTING"},
+{ENAME:"KING",DNAME:"ACCOUNTING"},
+{ENAME:"MILLER",DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 7</h2>
+
+<p>Display employee name and department name working in NEW YORK</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE LOC='NEW YORK';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ8(){
+
+const data = [
+
+{ENAME:"SMITH",DEPTNO:20,DNAME:"RESEARCH"},
+{ENAME:"ALLEN",DEPTNO:30,DNAME:"SALES"},
+{ENAME:"WARD",DEPTNO:30,DNAME:"SALES"},
+{ENAME:"JONES",DEPTNO:20,DNAME:"RESEARCH"},
+{ENAME:"MARTIN",DEPTNO:30,DNAME:"SALES"},
+{ENAME:"BLAKE",DEPTNO:30,DNAME:"SALES"},
+{ENAME:"CLARK",DEPTNO:10,DNAME:"ACCOUNTING"},
+{ENAME:"SCOTT",DEPTNO:20,DNAME:"RESEARCH"},
+{ENAME:"KING",DEPTNO:10,DNAME:"ACCOUNTING"},
+{ENAME:"TURNER",DEPTNO:30,DNAME:"SALES"},
+{ENAME:"ADAMS",DEPTNO:20,DNAME:"RESEARCH"},
+{ENAME:"JAMES",DEPTNO:30,DNAME:"SALES"},
+{ENAME:"FORD",DEPTNO:20,DNAME:"RESEARCH"},
+{ENAME:"MILLER",DEPTNO:10,DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 8</h2>
+
+<p>Display employee name, department number, and department name</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME,E.DEPTNO,D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+ function showQ9(){
+
+const data = [
+
+{ENAME:"SCOTT",DNAME:"RESEARCH"},
+{ENAME:"KING",DNAME:"ACCOUNTING"},
+{ENAME:"FORD",DNAME:"RESEARCH"},
+{ENAME:"MILLER",DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 9</h2>
+
+<p>Display employees hired after 1981 with department name</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME,D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE HIREDATE>'31-DEC-81';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+ function showQ10(){
+
+const data = [
+
+{ENAME:"ALLEN",COMM:300,DNAME:"SALES"},
+{ENAME:"WARD",COMM:500,DNAME:"SALES"},
+{ENAME:"MARTIN",COMM:1400,DNAME:"SALES"},
+{ENAME:"TURNER",COMM:0,DNAME:"SALES"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 10</h2>
+
+<p>Display employees with commission along with department name</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME,E.COMM,D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE COMM IS NOT NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ11(){
+
+const data = [
+
+{ENAME:"ALLEN",SAL:1600,DNAME:"SALES"},
+{ENAME:"WARD",SAL:1250,DNAME:"SALES"},
+{ENAME:"MARTIN",SAL:1250,DNAME:"SALES"},
+{ENAME:"BLAKE",SAL:2850,DNAME:"SALES"},
+{ENAME:"CLARK",SAL:2450,DNAME:"ACCOUNTING"},
+{ENAME:"TURNER",SAL:1500,DNAME:"SALES"},
+{ENAME:"MILLER",SAL:1300,DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 11</h2>
+
+<p>Display employees whose salary is between 1500 and 3000 with department</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME,E.SAL,D.DNAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE SAL BETWEEN 1500 AND 3000;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ12(){
+
+const data = [
+
+{ENAME:"KING",DEPTNO:10}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 12</h2>
+
+<p>Display employees who are the only employee in their department</p>
+
+<div class="sql-box">
+
+SELECT ENAME,DEPTNO
+FROM SCOTT.EMP
+GROUP BY ENAME,DEPTNO
+HAVING COUNT(*)=1;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ13(){
+
+const data = [
+
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"},
+{ENAME:"JAMES"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 13</h2>
+
+<p>Display employees whose department has more than 3 employees</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE DEPTNO IN
+(
+SELECT DEPTNO
+FROM SCOTT.EMP
+GROUP BY DEPTNO
+HAVING COUNT(*)>3
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ14(){
+
+const data = [
+
+{DNAME:"ACCOUNTING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 14</h2>
+
+<p>Display departments where no employee earns more than 2000</p>
+
+<div class="sql-box">
+
+SELECT DNAME
+FROM SCOTT.DEPT
+WHERE DEPTNO NOT IN
+(
+SELECT DEPTNO
+FROM SCOTT.EMP
+WHERE SAL>2000
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ15(){
+
+const data = [
+
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"FORD"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 15</h2>
+
+<p>Display employees who earn more than at least one manager</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE SAL > ANY
+(
+SELECT SAL
+FROM SCOTT.EMP
+WHERE JOB='MANAGER'
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ16(){
+
+const data = [
+
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 16</h2>
+
+<p>Display employees who share same job and department</p>
+
+<div class="sql-box">
+
+SELECT E1.ENAME
+FROM SCOTT.EMP E1,SCOTT.EMP E2
+WHERE E1.JOB=E2.JOB
+AND E1.DEPTNO=E2.DEPTNO
+AND E1.EMPNO<>E2.EMPNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ17(){
+
+const data = [
+
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"FORD"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 17</h2>
+
+<p>Display employees working in same department as their manager</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME
+FROM SCOTT.EMP E,SCOTT.EMP M
+WHERE E.MGR=M.EMPNO
+AND E.DEPTNO=M.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ18(){
+
+const data = [
+
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 18</h2>
+
+<p>Display employees whose manager works in different department</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME
+FROM SCOTT.EMP E,SCOTT.EMP M
+WHERE E.MGR=M.EMPNO
+AND E.DEPTNO<>M.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ19(){
+
+const data = [
+
+{ENAME:"KING",SAL:5000,DEPTNO:10},
+{ENAME:"FORD",SAL:3000,DEPTNO:20},
+{ENAME:"BLAKE",SAL:2850,DEPTNO:30}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 19</h2>
+
+<p>Display employees who are highest paid in their department</p>
+
+<div class="sql-box">
+
+SELECT ENAME,SAL,DEPTNO
+FROM SCOTT.EMP E
+WHERE SAL=
+(
+SELECT MAX(SAL)
+FROM SCOTT.EMP
+WHERE DEPTNO=E.DEPTNO
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ20(){
+
+const data = [
+
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"FORD"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"KING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 20</h2>
+
+<p>Display employees earning more than their department average</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP E
+WHERE SAL >
+(
+SELECT AVG(SAL)
+FROM SCOTT.EMP
+WHERE DEPTNO=E.DEPTNO
+);
+
+</div>
+
+<h3>Output</h3>
+
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ21(){
+
+const data = [
+
+{DEPTNO:30,COUNT:6}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 21</h2>
+
+<p>Display department with maximum employees</p>
+
+<div class="sql-box">
+
+SELECT DEPTNO,COUNT(*)
+FROM SCOTT.EMP
+GROUP BY DEPTNO
+HAVING COUNT(*)=
+(
+SELECT MAX(COUNT(*))
+FROM SCOTT.EMP
+GROUP BY DEPTNO
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ22(){
+
+const data = [
+
+{DEPTNO:20,SUM:10875}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 22</h2>
+
+<p>Display department with highest total salary</p>
+
+<div class="sql-box">
+
+SELECT DEPTNO,SUM(SAL)
+FROM SCOTT.EMP
+GROUP BY DEPTNO
+HAVING SUM(SAL)=
+(
+SELECT MAX(SUM(SAL))
+FROM SCOTT.EMP
+GROUP BY DEPTNO
+);
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ23(){
+
+const data = [
+
+{DNAME:"ACCOUNTING",AVG:2916.67},
+{DNAME:"RESEARCH",AVG:2175},
+{DNAME:"SALES",AVG:1566.67}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 23</h2>
+
+<p>Display department name and average salary</p>
+
+<div class="sql-box">
+
+SELECT DNAME,AVG(SAL)
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+GROUP BY DNAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ24(){
+
+const data = [
+
+{DNAME:"ACCOUNTING",TOTAL:8750},
+{DNAME:"RESEARCH",TOTAL:10875},
+{DNAME:"SALES",TOTAL:9400}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 24</h2>
+
+<p>Display department name and total salary</p>
+
+<div class="sql-box">
+
+SELECT DNAME,SUM(SAL)
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+GROUP BY DNAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ25(){
+
+const data = [
+
+{DNAME:"ACCOUNTING",COUNT:3},
+{DNAME:"RESEARCH",COUNT:5},
+{DNAME:"SALES",COUNT:6}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 25</h2>
+
+<p>Display department name and number of employees</p>
+
+<div class="sql-box">
+
+SELECT DNAME,COUNT(*)
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+GROUP BY DNAME;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ26(){
+
+const data = [
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 26</h2>
+
+<p>Display employees not assigned to any department</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE DEPTNO IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+No rows selected
+
+`;
+
+}
+function showQ27(){
+
+const data = [
+
+{DNAME:"OPERATIONS"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 27</h2>
+
+<p>Display departments with no employees</p>
+
+<div class="sql-box">
+
+SELECT DNAME
+FROM SCOTT.DEPT D
+LEFT JOIN SCOTT.EMP E
+ON D.DEPTNO=E.DEPTNO
+WHERE EMPNO IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ28(){
+
+const data = [
+
+{DNAME:"ACCOUNTING"},
+{DNAME:"RESEARCH"},
+{DNAME:"SALES"},
+{DNAME:"OPERATIONS"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 28</h2>
+
+<p>Display all departments with employees</p>
+
+<div class="sql-box">
+
+SELECT DISTINCT DNAME
+FROM SCOTT.DEPT D
+LEFT JOIN SCOTT.EMP E
+ON D.DEPTNO=E.DEPTNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ29(){
+
+const data = [
+
+{ENAME:"SMITH"},
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"JONES"},
+{ENAME:"MARTIN"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"TURNER"},
+{ENAME:"ADAMS"},
+{ENAME:"JAMES"},
+{ENAME:"FORD"},
+{ENAME:"MILLER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 29</h2>
+
+<p>Display all employees with department name</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ30(){
+
+const data = [
+
+{ENAME:"CLARK"},
+{ENAME:"KING"},
+{ENAME:"MILLER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 30</h2>
+
+<p>Display employees whose manager works in department 10</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME
+FROM SCOTT.EMP E,SCOTT.EMP M
+WHERE E.MGR=M.EMPNO
+AND M.DEPTNO=10;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ31(){
+
+const data = [
+
+{ENAME:"ALLEN"},
+{ENAME:"WARD"},
+{ENAME:"MARTIN"},
+{ENAME:"TURNER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 31</h2>
+
+<p>Display employees working under the same manager</p>
+
+<div class="sql-box">
+
+SELECT E1.ENAME
+FROM SCOTT.EMP E1, SCOTT.EMP E2
+WHERE E1.MGR = E2.MGR
+AND E1.EMPNO <> E2.EMPNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+function showQ32(){
+
+const data = [
+
+{ENAME:"SCOTT"},
+{ENAME:"FORD"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 32</h2>
+
+<p>Display employees earning more than their manager</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME
+FROM SCOTT.EMP E, SCOTT.EMP M
+WHERE E.MGR = M.EMPNO
+AND E.SAL > M.SAL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ33(){
+
+const data = [
+
+{ENAME:"SMITH",MANAGER_SAL:3000},
+{ENAME:"ALLEN",MANAGER_SAL:2850},
+{ENAME:"WARD",MANAGER_SAL:2850},
+{ENAME:"JONES",MANAGER_SAL:5000}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 33</h2>
+
+<p>Display employee name and manager salary</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, M.SAL
+FROM SCOTT.EMP E, SCOTT.EMP M
+WHERE E.MGR = M.EMPNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ34(){
+
+const data = [
+
+{ENAME:"JONES"},
+{ENAME:"BLAKE"},
+{ENAME:"CLARK"},
+{ENAME:"KING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 34</h2>
+
+<p>Display employees who are managers</p>
+
+<div class="sql-box">
+
+SELECT DISTINCT M.ENAME
+FROM SCOTT.EMP E, SCOTT.EMP M
+WHERE E.MGR = M.EMPNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ35(){
+
+const data = [
+
+{ENAME:"KING"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 35</h2>
+
+<p>Display employees who do not have managers</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE MGR IS NULL;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ36(){
+
+const data = [
+
+{EMPLOYEE:"SMITH",MANAGER:"FORD"},
+{EMPLOYEE:"ALLEN",MANAGER:"BLAKE"},
+{EMPLOYEE:"WARD",MANAGER:"BLAKE"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 36</h2>
+
+<p>Display employee name and manager name</p>
+
+<div class="sql-box">
+
+SELECT E.ENAME, M.ENAME
+FROM SCOTT.EMP E, SCOTT.EMP M
+WHERE E.MGR = M.EMPNO;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ37(){
+
+const data = [
+
+{ENAME:"SMITH"},
+{ENAME:"JONES"},
+{ENAME:"SCOTT"},
+{ENAME:"ADAMS"},
+{ENAME:"FORD"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 37</h2>
+
+<p>Display employees whose department location is DALLAS</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO
+WHERE LOC='DALLAS';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ38(){
+
+const data = [
+
+{ENAME:"CLARK"},
+{ENAME:"KING"},
+{ENAME:"MILLER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 38</h2>
+
+<p>Display employees whose department is ACCOUNTING</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO = D.DEPTNO
+WHERE DNAME='ACCOUNTING';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ39(){
+
+const data = [
+
+{ENAME:"SMITH"},
+{ENAME:"JONES"},
+{ENAME:"CLARK"},
+{ENAME:"SCOTT"},
+{ENAME:"KING"},
+{ENAME:"ADAMS"},
+{ENAME:"FORD"},
+{ENAME:"MILLER"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 39</h2>
+
+<p>Display employees not working in department 30</p>
+
+<div class="sql-box">
+
+SELECT ENAME
+FROM SCOTT.EMP
+WHERE DEPTNO<>30;
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+function showQ40(){
+
+const data = [
+
+{ENAME:"JONES",LOC:"DALLAS"},
+{ENAME:"BLAKE",LOC:"CHICAGO"},
+{ENAME:"CLARK",LOC:"NEW YORK"}
+
+];
+
+document.getElementById("output").innerHTML = `
+
+<h2>Question 40</h2>
+
+<p>Display employees whose job is MANAGER with department location</p>
+
+<div class="sql-box">
+
+SELECT ENAME,LOC
+FROM SCOTT.EMP E
+JOIN SCOTT.DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE JOB='MANAGER';
+
+</div>
+
+<h3>Output</h3>
+
+${createTable(data)}
+
+`;
+
+}
+
+
+
+</script>
+
+</body>
+
+</html>
